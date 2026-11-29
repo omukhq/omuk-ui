@@ -11,6 +11,7 @@ import {
   useLayoutEffect,
   useState,
 } from 'react';
+import { type ChangeDetails, changeDetails } from './change';
 import { moveIndex } from './keys';
 import { mergeProps, type RenderProp, useRender } from './render';
 import { cn } from './utils';
@@ -20,9 +21,6 @@ import { cn } from './utils';
 
 type TabValue = unknown;
 type Orientation = 'horizontal' | 'vertical';
-
-/** Base UI's `eventDetails` for a tab change, the parts callers read. */
-type ValueChangeDetails = { reason: string; event: Event | undefined };
 
 type TabsState = {
   value: TabValue;
@@ -51,7 +49,7 @@ function partId(tabs: TabsState, part: 'tab' | 'panel', value: TabValue) {
 type TabsProps = Omit<ComponentPropsWithRef<'div'>, 'defaultValue'> & {
   value?: TabValue;
   defaultValue?: TabValue;
-  onValueChange?: (value: TabValue, eventDetails: ValueChangeDetails) => void;
+  onValueChange?: (value: TabValue, eventDetails: ChangeDetails) => void;
   orientation?: Orientation;
   render?: RenderProp;
 };
@@ -78,8 +76,9 @@ function Tabs({
   const id = useId();
   function select(next: TabValue, event?: Event) {
     if (Object.is(next, value)) return;
-    onValueChange?.(next, { reason: 'none', event });
-    setOwn(next);
+    const change = changeDetails('none', event);
+    onValueChange?.(next, change);
+    if (!change.isCanceled) setOwn(next);
   }
   const register = useCallback((tab: TabValue, disabled: boolean) => {
     const entry = { value: tab, disabled };

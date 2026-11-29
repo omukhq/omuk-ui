@@ -10,18 +10,15 @@
 // knows nothing of a submenu portalled outside its parent. We do the dismiss.
 import { type ReactNode, type RefObject, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { type ChangeDetails, changeDetails } from './change';
 import { type Box, boxOf, type Placement, place } from './position';
 import { isComposing } from './utils';
 
 export type InteractionType = 'mouse' | 'touch' | 'pen' | 'keyboard' | '';
 
-/** Base UI's `eventDetails`, the parts callers read. */
-export type OpenChangeDetails = {
-  reason: string;
-  event: Event | undefined;
+/** Base UI's `eventDetails` for an open change, the parts callers read. */
+export type OpenChangeDetails = ChangeDetails & {
   trigger: Element | undefined;
-  cancel: () => void;
-  readonly isCanceled: boolean;
 };
 
 export type PopupRootProps = {
@@ -80,19 +77,12 @@ export function usePopupRoot({
   function setOpen(next: boolean, reason: string, event?: AnyEvent) {
     if (next === open) return;
     const native = nativeOf(event);
-    let canceled = false;
-    onOpenChange?.(next, {
-      reason,
-      event: native,
-      trigger: trigger ?? undefined,
-      cancel() {
-        canceled = true;
-      },
-      get isCanceled() {
-        return canceled;
-      },
-    });
-    if (canceled) return;
+    const change: OpenChangeDetails = Object.assign(
+      changeDetails(reason, native),
+      { trigger: trigger ?? undefined },
+    );
+    onOpenChange?.(next, change);
+    if (change.isCanceled) return;
     setHow(interactionOf(native));
     setOwn(next);
   }

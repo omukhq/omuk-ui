@@ -13,11 +13,11 @@ import {
   useRef,
   useState,
 } from 'react';
+import { type ChangeDetails, changeDetails } from './change';
 import { useFieldControl } from './field-context';
 import { FormValue } from './form-value';
 import { isPrintable, moveIndex, typeahead } from './keys';
 import {
-  type OpenChangeDetails,
   PopupFrame,
   type PopupRoot,
   type PopupRootProps,
@@ -57,21 +57,7 @@ type Items =
   | readonly { items: readonly { value: unknown; label?: ReactNode }[] }[]
   | Record<string, ReactNode>;
 
-export type ChangeDetails = Omit<OpenChangeDetails, 'trigger'>;
-
-function details(reason: string, event: Event | undefined) {
-  let canceled = false;
-  return {
-    reason,
-    event,
-    cancel() {
-      canceled = true;
-    },
-    get isCanceled() {
-      return canceled;
-    },
-  };
-}
+export type { ChangeDetails };
 
 /** The label `items` gives a value, or the value itself (Base UI's rule). */
 function labelOf(
@@ -197,7 +183,7 @@ function Select<Value>({
 
   function choose(next: unknown, event: Event) {
     if (!isEqual(next, value)) {
-      const change = details('item-press', event);
+      const change = changeDetails('item-press', event);
       onValueChange?.(next as Value, change);
       if (!change.isCanceled) setOwn(next);
     }
