@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { filterCommands } from './command-filter';
 import { Dialog, DialogContent, DialogTitle } from './dialog';
+import { moveIndex } from './keys';
 import { MENU_SEPARATOR, ROW, SECTION_LABEL, SHORTCUT } from './recipes';
 import { cn, isComposing } from './utils';
 
@@ -111,19 +112,13 @@ function Command({
     // Every key belongs to the input method while it composes.
     if (isComposing(event.nativeEvent)) return;
     const index = active ? enabled.indexOf(active) : -1;
-    const last = enabled.length - 1;
-    if (event.key === 'ArrowDown') {
+    // Home and End alone move the caret in the field; with Ctrl, the list.
+    const next = moveIndex(event.key, index, enabled.length, {
+      homeEnd: event.ctrlKey,
+    });
+    if (next !== null) {
       event.preventDefault();
-      highlight(enabled[index >= last ? 0 : index + 1]);
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      highlight(enabled[index <= 0 ? last : index - 1]);
-    } else if (event.key === 'Home' && event.ctrlKey) {
-      event.preventDefault();
-      highlight(enabled[0]);
-    } else if (event.key === 'End' && event.ctrlKey) {
-      event.preventDefault();
-      highlight(enabled[last]);
+      highlight(enabled[next]);
     } else if (event.key === 'Enter' && active) {
       event.preventDefault();
       choose(active);

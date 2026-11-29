@@ -124,6 +124,9 @@ The toasts take the place of the `sonner` package, with the same calls (`toast.s
 ## Technical note
 
 - `package.json` lists one export for each file. Add the export with the file.
+- Keys: `keys.ts` has `moveIndex` (the arrow keys, Home and End in a list) and `typeahead` (type to find). Menu,
+  Select, Tabs, Radio group, Segmented, Combobox and Command use them. A new list must use them too. Calendar is a
+  grid and keeps its own keys.
 - Shared parts: `render.tsx` (the `render` prop), `popup.tsx` (open state, the stack that Escape and an outside press
   act on, the frame that shows, places and animates a popup), `position.ts` (side, flip, shift, the `--anchor-width`,
   `--available-height` and `--transform-origin` variables), `menu.tsx` (one menu for the dropdown and the context

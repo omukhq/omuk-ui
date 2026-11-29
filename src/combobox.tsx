@@ -27,6 +27,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from './input-group';
+import { moveIndex } from './keys';
 import {
   type OpenChangeDetails,
   PopupFrame,
@@ -432,19 +433,14 @@ function useInputProps(
     combobox.setOpen(true, 'list-navigation', event);
   }
 
-  function move(step: 1 | -1) {
+  function move(key: string) {
     const options = optionsOf(combobox.list.current);
-    if (!options.length) return;
     const at = options.findIndex(
       (option) => option.id === combobox.highlighted,
     );
-    const next =
-      at < 0
-        ? step === 1
-          ? 0
-          : options.length - 1
-        : (at + step + options.length) % options.length;
-    show(combobox, options[next]);
+    // Home and End move the caret in the field, not the highlight.
+    const next = moveIndex(key, at, options.length, { homeEnd: false });
+    if (next !== null) show(combobox, options[next]);
   }
 
   return mergeProps(
@@ -486,7 +482,7 @@ function useInputProps(
                     ? 'selected'
                     : 'first',
               );
-            } else move(event.key === 'ArrowDown' ? 1 : -1);
+            } else move(event.key);
             return;
           case 'Enter': {
             if (!isOpen) return;

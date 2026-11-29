@@ -11,6 +11,7 @@ import {
   useLayoutEffect,
   useState,
 } from 'react';
+import { moveIndex } from './keys';
 import { mergeProps, type RenderProp, useRender } from './render';
 import { cn } from './utils';
 
@@ -163,26 +164,6 @@ const ACTIVE: Record<ListVariant, string> = {
   line: 'border-b-accent text-foreground',
 };
 
-/** The tab the key moves to, or none. */
-function step(
-  tabs: HTMLElement[],
-  from: number,
-  key: string,
-  orientation: Orientation,
-  loop: boolean,
-) {
-  const back = orientation === 'horizontal' ? 'ArrowLeft' : 'ArrowUp';
-  const forward = orientation === 'horizontal' ? 'ArrowRight' : 'ArrowDown';
-  const last = tabs.length - 1;
-  if (key === 'Home') return tabs[0];
-  if (key === 'End') return tabs[last];
-  if (key !== back && key !== forward) return undefined;
-  const next = from + (key === forward ? 1 : -1);
-  if (next < 0) return loop ? tabs[last] : undefined;
-  if (next > last) return loop ? tabs[0] : undefined;
-  return tabs[next];
-}
-
 function TabsList({
   className,
   variant = 'default',
@@ -204,8 +185,14 @@ function TabsList({
     ];
     const from = all.indexOf(event.target as HTMLElement);
     if (from < 0) return;
-    const next = step(all, from, event.key, tabs.orientation, loopFocus);
+    const at = moveIndex(event.key, from, all.length, {
+      orientation: tabs.orientation,
+      loop: loopFocus,
+    });
+    const next = at === null ? undefined : all[at];
     if (!next) return;
+    // Also at the end without loopFocus: the arrow stays on the tab and
+    // does not scroll the page.
     event.preventDefault();
     next.focus();
     // A disabled tab takes the focus (as Base UI's does) but not the panel.

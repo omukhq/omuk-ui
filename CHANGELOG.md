@@ -4,6 +4,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Changed
+
+- Menu, Select, Tabs, Radio group, Segmented, Combobox and Command share one keyboard code (`src/keys.ts`): the
+  arrow keys, Home and End, and type to find. The keys work as before, with two small changes:
+  - Tabs with `loopFocus={false}`: an arrow at the end stays on the tab and no longer scrolls the page.
+  - Select's open list: type to find takes a space after a letter ("new y"), as the menu does.
+
 ## [1.0.0-alpha.33] - 2026-11-28
 
 ### Changed

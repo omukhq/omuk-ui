@@ -15,6 +15,7 @@ import {
 } from 'react';
 import { useFieldControl } from './field-context';
 import { FormValue } from './form-value';
+import { isPrintable, moveIndex, typeahead } from './keys';
 import {
   type OpenChangeDetails,
   PopupFrame,
@@ -162,38 +163,6 @@ type SelectProps<Value> = PopupRootProps & {
   children?: ReactNode;
 };
 
-/** Typing letters finds the next option that starts with them. */
-const TYPEAHEAD_RESET = 750;
-
-function matchNext<T>(
-  list: T[],
-  textOf: (item: T) => string,
-  typed: { text: string; at: number },
-  key: string,
-  now: number,
-  at: number,
-) {
-  if (now - typed.at > TYPEAHEAD_RESET) typed.text = '';
-  typed.text += key.toLowerCase();
-  typed.at = now;
-  // A repeated first letter steps on; more letters narrow from here.
-  const from = typed.text.length === 1 ? at + 1 : Math.max(at, 0);
-  const order = [...list.slice(from), ...list.slice(0, from)];
-  return order.find((item) =>
-    textOf(item).trim().toLowerCase().startsWith(typed.text),
-  );
-}
-
-function isTypeKey(event: KeyboardEvent) {
-  return (
-    event.key.length === 1 &&
-    event.key !== ' ' &&
-    !event.ctrlKey &&
-    !event.metaKey &&
-    !event.altKey
-  );
-}
-
 function Select<Value>({
   value: controlled,
   defaultValue = null,
@@ -238,7 +207,7 @@ function Select<Value>({
   function find(text: string, from: unknown) {
     const entries = entriesOf(items);
     const at = entries.findIndex((entry) => isEqual(entry.value, from));
-    return matchNext(
+    return typeahead(
       entries,
       (entry) => entry.text,
       typed.current,
@@ -411,8 +380,13 @@ function SelectTrigger({
           if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault();
             open(event, event.key === 'ArrowUp' ? 'last' : 'selected');
-          } else if (isTypeKey(event) && !select.readOnly) {
-            // Closed: typing chooses the next option that matches.
+          } else if (
+            isPrintable(event) &&
+            event.key !== ' ' &&
+            !select.readOnly
+          ) {
+            // Closed: typing chooses the next option that matches. Space
+            // opens the list (the button's click).
             const found = select.find(event.key, select.value);
             if (found !== undefined && !select.isEqual(found, select.value)) {
               select.choose(found, event.nativeEvent);
@@ -556,35 +530,25 @@ function SelectContent({
     const list = event.currentTarget;
     const options = enabled(optionsOf(list));
     const at = options.indexOf(document.activeElement as HTMLElement);
-    switch (event.key) {
-      case 'ArrowDown':
-        focusOption(options[Math.min(at + 1, options.length - 1)]);
-        break;
-      case 'ArrowUp':
-        focusOption(options[at < 0 ? options.length - 1 : Math.max(at - 1, 0)]);
-        break;
-      case 'Home':
-        focusOption(options[0]);
-        break;
-      case 'End':
-        focusOption(options.at(-1));
-        break;
-      case 'Tab':
-        select.setOpen(false, 'focus-out', event);
-        return;
-      default: {
-        if (!isTypeKey(event)) return;
-        const found = matchNext(
-          options,
-          (option) => option.textContent ?? '',
-          select.typed.current,
-          event.key,
-          event.timeStamp,
-          at,
-        );
-        if (!found) return;
-        focusOption(found);
-      }
+    // A listbox stops at its ends (WAI-ARIA): no wrap.
+    const next = moveIndex(event.key, at, options.length, { loop: false });
+    if (next !== null) {
+      focusOption(options[next]);
+    } else if (event.key === 'Tab') {
+      select.setOpen(false, 'focus-out', event);
+      return;
+    } else {
+      if (!isPrintable(event)) return;
+      const found = typeahead(
+        options,
+        (option) => option.textContent,
+        select.typed.current,
+        event.key,
+        event.timeStamp,
+        at,
+      );
+      if (!found) return;
+      focusOption(found);
     }
     event.preventDefault();
     event.stopPropagation();

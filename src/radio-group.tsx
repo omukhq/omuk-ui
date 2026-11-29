@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react';
 import { FormValue, resetWithForm } from './form-value';
+import { moveIndex } from './keys';
 import { useMergedRef } from './render';
 import { cn } from './utils';
 
@@ -32,9 +33,6 @@ const RadioGroupContext = createContext<RadioGroupState | null>(null);
  * (round at the ends) and pick it. The segmented control uses it too.
  */
 export function moveAndPick(event: KeyboardEvent<HTMLElement>) {
-  const back = event.key === 'ArrowUp' || event.key === 'ArrowLeft';
-  const forward = event.key === 'ArrowDown' || event.key === 'ArrowRight';
-  if (!back && !forward) return;
   const radios = [
     ...event.currentTarget.querySelectorAll<HTMLButtonElement>(
       '[role=radio]:not(:disabled)',
@@ -42,9 +40,14 @@ export function moveAndPick(event: KeyboardEvent<HTMLElement>) {
   ];
   const from = radios.indexOf(event.target as HTMLButtonElement);
   if (from < 0) return;
+  // WAI-ARIA radio group: no Home and End.
+  const at = moveIndex(event.key, from, radios.length, {
+    orientation: 'both',
+    homeEnd: false,
+  });
+  if (at === null) return;
   event.preventDefault();
-  const next =
-    radios[(from + (forward ? 1 : -1) + radios.length) % radios.length];
+  const next = radios[at];
   next?.focus();
   next?.click();
 }
