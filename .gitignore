@@ -3,5 +3,8 @@ node_modules/
 .DS_Store
 # Made from src/ by scripts/registry.ts (the site's build runs it).
 site/public/r/
+# Copies of agent-docs/ that the site serves (site/scripts/agent-docs.ts).
+site/public/agent-docs/
+site/public/llms.txt
 # The CLI's build (cli/package.json, prepublishOnly).
 cli/dist/

@@ -106,6 +106,21 @@ import { toast } from 'omuk-ui/sonner';
 
 There is no index file. Each component is a separate export (see `package.json`).
 
+### Docs for AI agents
+
+The package has short docs for AI agents in `agent-docs/`: one file for each component, with its import, examples,
+props, keys and notes. The files match the installed version. Add this line to your `AGENTS.md` (or `CLAUDE.md`):
+
+```md
+Omuk UI: read node_modules/omuk-ui/agent-docs/index.md, then the file of each component you use.
+```
+
+- An app that copies components with `omuk add` has no `node_modules/omuk-ui`. Point the agent to
+  `https://ui.omuk.dev/llms.txt` instead. `omuk init` prints the line.
+- The files come from the site's component pages (`site/scripts/agent-docs.ts`). Run `bun run agent-docs` after you
+  change a page. `bun run test` fails when a file is out of date, when a page is missing, or when a props table names
+  a prop that the component's source does not have.
+
 ### Let an AI agent use the page
 
 `omuk-ui/agent` lets an agent read the controls on the page and act on them, with no screenshots and no clicks by

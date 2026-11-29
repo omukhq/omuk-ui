@@ -84,6 +84,13 @@ export default function ButtonPage() {
                 'Shows the spinner over the hidden label and disables the button. The size stays the same. Sets data-loading.',
             },
             {
+              name: 'type',
+              type: "'button' | 'submit' | 'reset'",
+              default: "'button'",
+              description:
+                'As on a <button>, but a plain button by default: set type="submit" for the button that sends a form.',
+            },
+            {
               name: 'loadingLabel',
               type: 'string',
               default: "'Loading'",
