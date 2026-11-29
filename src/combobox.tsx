@@ -897,6 +897,28 @@ function ComboboxStatus({
   );
 }
 
+/**
+ * The field's name, for the list: a listbox needs one of its own, and the
+ * WAI-ARIA combobox names it after its field. From the field's aria-label,
+ * its <label>, or the text its aria-labelledby points to.
+ */
+function fieldName(trigger: HTMLElement | null) {
+  const field = trigger?.matches('input, button')
+    ? trigger
+    : trigger?.querySelector<HTMLElement>('input, button');
+  if (!field) return undefined;
+  const label = field.getAttribute('aria-label');
+  if (label) return label;
+  const fromLabel = (field as HTMLInputElement).labels?.[0]?.textContent;
+  if (fromLabel) return fromLabel.trim();
+  const ids = field.getAttribute('aria-labelledby')?.split(/\s+/) ?? [];
+  const text = ids
+    .map((id) => document.getElementById(id)?.textContent ?? '')
+    .join(' ')
+    .trim();
+  return text || undefined;
+}
+
 function ComboboxList({
   className,
   children,
@@ -916,6 +938,9 @@ function ComboboxList({
       ref: merged,
       role: 'listbox',
       id: `${combobox.id}-list`,
+      // The list draws only while open, after its field: the field is on
+      // the page to read the name from.
+      'aria-label': fieldName(combobox.trigger),
       'aria-multiselectable': combobox.multiple || undefined,
       'data-slot': 'combobox-list',
       'data-empty': combobox.empty ? '' : undefined,

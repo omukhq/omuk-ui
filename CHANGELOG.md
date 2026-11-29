@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ### Added
 
+- `omuk-ui/a11y`: `checkA11y` and `checkKeys`, the checks for the keyboard and the screen reader that the kit runs on
+  each component (names, references, states, Tab stops, popups, errors, arrow keys). Use them on your own parts.
+
+### Fixed
+
+- Combobox: the list has a name for a screen reader, the name of its field.
+
 - `omuk-ui/selection`: `useSelection` selects many items as a file manager does. Click picks one, Shift + click a
   range, Ctrl/Cmd + click one more, Shift + an arrow key grows the range, Ctrl/Cmd + A selects all. It gives props
   for a table (a checkbox in each row, one in the head) and for a list (a listbox of ListRows), and a live region

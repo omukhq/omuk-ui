@@ -106,6 +106,25 @@ import { toast } from 'omuk-ui/sonner';
 
 There is no index file. Each component is a separate export (see `package.json`).
 
+### Check your own parts
+
+`omuk-ui/a11y` has the checks that the kit runs on each component. Use them in your tests on the parts that you
+build from the components. They need a DOM (for example happy-dom):
+
+```tsx
+import { checkA11y, checkKeys } from 'omuk-ui/a11y';
+import { act } from 'react';
+
+expect(checkA11y(document.body)).toEqual([]);
+expect(await checkKeys(document.body, { act })).toEqual([]);
+```
+
+- `checkA11y` finds a control with no name, an id that a reference points to but that is not on the page, a lost
+  state, a tab outside a tab list, a widget with more than one Tab stop, and an invalid field with no message.
+- `checkKeys` presses the arrow keys and Home in each tab list, radio group, list and menu, and checks that the
+  focus moves.
+- The checks do not replace a test with a screen reader.
+
 ## Components
 
 | Group | Components |

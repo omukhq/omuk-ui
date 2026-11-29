@@ -140,8 +140,24 @@ The toasts take the place of the `sonner` package, with the same calls (`toast.s
 2. Use it with the keyboard only. Every action must work.
 3. Use it with a screen reader (VoiceOver on macOS). The role, the name and the state must be read correctly.
 4. Use it on a phone, with touch.
-5. Check that `bun run check` passes (the token test included).
-6. Write the component's compressed size in the pull request.
+5. Add the component to `src/a11y.test.tsx`, closed and open. The test runs `checkA11y` and `checkKeys`
+   (`src/a11y.ts`) on it.
+6. Check that `bun run check` passes (the token test included).
+7. Write the component's compressed size in the pull request.
+
+The automatic checks do not replace steps 2 and 3. They catch these problems:
+
+| Rule | What it checks |
+|---|---|
+| `name` | Each control, list and dialog has a name for a screen reader. |
+| `reference` | Each id in `aria-labelledby`, `aria-describedby`, `aria-controls`, `aria-activedescendant` and `for` is on the page. |
+| `unique-id` | No id is used twice. |
+| `state` | A checkbox, switch, radio or tab has its state (`aria-checked`, `aria-selected`). |
+| `context` | A tab is in a tab list, an option in a listbox, a menu item in a menu, a radio in a radio group. |
+| `one-tab-stop` | Tabs, radios and a list are one Tab stop. A menu or a list in a popup takes the focus when it opens. |
+| `popup` | A button that opens a popup has `aria-expanded`. |
+| `error` | An invalid field points to its error message. |
+| `arrow-keys`, `home-end` | The arrow keys move the focus (or `aria-activedescendant`) to another item; Home goes to the first. |
 
 ## Technical note
 

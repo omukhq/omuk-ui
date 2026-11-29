@@ -154,7 +154,15 @@ function ControlField<T extends Values>({
     options.length <= 4 && options.every((option) => option.length <= 7);
   return (
     <div className="flex flex-col gap-2">
-      {label}
+      {fits ? (
+        // A segmented control is a group, not a field: the label names it
+        // through aria-labelledby, and has no `for`.
+        <Label id={`${id}-label`} className="font-mono text-xs">
+          {control.name}
+        </Label>
+      ) : (
+        label
+      )}
       {fits ? (
         <Segmented
           aria-labelledby={`${id}-label`}
