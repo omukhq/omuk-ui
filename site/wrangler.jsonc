@@ -1,0 +1,18 @@
+// ui.omuk.dev on Cloudflare: the built site (dist) as static assets, with no
+// Worker code. `bun run build` makes dist; `bun run deploy` builds and deploys.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "omuk-ui",
+  "compatibility_date": "2026-11-29",
+  "assets": {
+    "directory": "./dist",
+    // /docs/table serves dist/docs/table/index.html, as the links and the
+    // sitemap write it; /docs/table/ redirects there.
+    "html_handling": "drop-trailing-slash",
+    // Any other path gets the app's index.html: the router draws the page.
+    "not_found_handling": "single-page-application"
+  },
+  "routes": [{ "pattern": "ui.omuk.dev", "custom_domain": true }],
+  // One public address: no workers.dev copy of the site.
+  "workers_dev": false
+}
