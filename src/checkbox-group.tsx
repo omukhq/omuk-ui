@@ -1,6 +1,7 @@
 'use client';
 
 import { type ComponentPropsWithRef, createContext, useState } from 'react';
+import { type ChangeDetails, changeDetails } from './change';
 import { resetWithForm } from './form-value';
 import { useMergedRef } from './render';
 import { cn } from './utils';
@@ -17,11 +18,11 @@ import { cn } from './utils';
 export type CheckboxGroupState = {
   value: readonly string[];
   /** Turns one value on or off. */
-  toggle: (value: string, on: boolean) => void;
+  toggle: (value: string, on: boolean, event?: Event) => void;
   /** The values a parent checkbox checks and clears. */
   allValues: readonly string[];
   /** Turns every value in `allValues` on, or all of them off. */
-  setAll: (on: boolean) => void;
+  setAll: (on: boolean, event?: Event) => void;
   disabled: boolean;
   /** The form field's name for every box in the group. */
   name?: string;
@@ -54,7 +55,7 @@ type CheckboxGroupProps = Omit<
   value?: readonly string[];
   /** The checked values at first, when the group keeps them. */
   defaultValue?: readonly string[];
-  onValueChange?: (value: string[]) => void;
+  onValueChange?: (value: string[], eventDetails: ChangeDetails) => void;
   /** Every value a `<Checkbox parent>` checks and clears. */
   allValues?: readonly string[];
   disabled?: boolean;
@@ -81,21 +82,25 @@ function CheckboxGroup({
   );
   const value = controlled ?? own;
 
-  function change(next: string[]) {
-    onValueChange?.(next);
-    setOwn(next);
+  function change(next: string[], event: Event | undefined) {
+    const details = changeDetails('none', event);
+    onValueChange?.(next, details);
+    if (!details.isCanceled) setOwn(next);
   }
 
-  function toggle(item: string, on: boolean) {
+  function toggle(item: string, on: boolean, event?: Event) {
     const has = value.includes(item);
     if (on === has) return;
-    change(on ? [...value, item] : value.filter((each) => each !== item));
+    change(
+      on ? [...value, item] : value.filter((each) => each !== item),
+      event,
+    );
   }
 
-  function setAll(on: boolean) {
+  function setAll(on: boolean, event?: Event) {
     // Keep any checked value that is not one of allValues.
     const others = value.filter((each) => !allValues.includes(each));
-    change(on ? [...others, ...allValues] : others);
+    change(on ? [...others, ...allValues] : others, event);
   }
 
   return (

@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { changeDetails } from './change';
 import {
   ModalBackdrop,
   ModalClose,
@@ -63,18 +64,10 @@ function Drawer({
 
   function close(event: Event) {
     if (!isOpen) return;
-    let canceled = false;
-    change(false, {
-      reason: 'swipe',
-      event,
-      trigger: undefined,
-      cancel() {
-        canceled = true;
-      },
-      get isCanceled() {
-        return canceled;
-      },
-    });
+    change(
+      false,
+      Object.assign(changeDetails('swipe', event), { trigger: undefined }),
+    );
   }
 
   return (

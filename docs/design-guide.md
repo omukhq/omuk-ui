@@ -68,6 +68,27 @@ The components mark their state with data attributes, and the class strings use 
 
 Animations use these attributes and stop under `prefers-reduced-motion`.
 
+## Change details
+
+Every change callback gets the same details as its second argument (`onValueChange`, `onCheckedChange`,
+`onOpenChange`, `onInputValueChange`). The shape is Base UI's `eventDetails`, made in one place
+(`src/change.ts`).
+
+| Field | What it is |
+|---|---|
+| `reason` | Why the value changed, for example `item-press`, `escape-key`, `outside-press`, `arrow-key`, `drag` |
+| `event` | The DOM event behind the change, if there is one |
+| `source` | Who made the change: `user` (a change with an event), `code` (no event) or `agent` |
+| `cancel()` | Stops the change. An uncontrolled component keeps its value. |
+| `isCanceled` | True after `cancel()` |
+
+- A new component must make its details with `changeDetails(reason, event)`. It must not make its own object.
+- A component must check `isCanceled` after the callback and keep its value when it is true.
+- `withSource('agent', () => …)` marks every change in the call as made by an agent.
+- `src/change.test.tsx` cancels a change in each component and checks that the value stays.
+
+The date picker's `onChange` keeps React Aria's shape (the value only). Its `onOpenChange` has the details.
+
 ## The `render` prop
 
 `render={<a href="…" />}` draws a trigger or an item as another element. The component merges its props and its ref

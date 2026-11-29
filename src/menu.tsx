@@ -19,6 +19,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { type ChangeDetails, changeDetails } from './change';
 import {
   type FinalFocus,
   namePopup,
@@ -695,10 +696,7 @@ export function MenuCheckboxItem({
 }: Omit<ItemProps, 'defaultChecked'> & {
   checked?: boolean;
   defaultChecked?: boolean;
-  onCheckedChange?: (
-    checked: boolean,
-    eventDetails: { reason: string; event: Event },
-  ) => void;
+  onCheckedChange?: (checked: boolean, eventDetails: ChangeDetails) => void;
 }) {
   const menu = useMenu();
   const [own, setOwn] = useState(defaultChecked);
@@ -723,11 +721,9 @@ export function MenuCheckboxItem({
           ? undefined
           : (event: React.MouseEvent<HTMLDivElement>) => {
               onClick?.(event);
-              onCheckedChange?.(!checked, {
-                reason: 'item-press',
-                event: event.nativeEvent,
-              });
-              setOwn(!checked);
+              const change = changeDetails('item-press', event.nativeEvent);
+              onCheckedChange?.(!checked, change);
+              if (!change.isCanceled) setOwn(!checked);
             },
       },
     ),
@@ -780,7 +776,7 @@ export function MenuRadioGroup({
   onValueChange?: (
     // biome-ignore lint/suspicious/noExplicitAny: Base UI's signature; callers type the value (`(next: ViewMode) => …`).
     value: any,
-    eventDetails: { reason: string; event: Event },
+    eventDetails: ChangeDetails,
   ) => void;
   disabled?: boolean;
   render?: RenderProp;
@@ -789,8 +785,9 @@ export function MenuRadioGroup({
   const value = controlled === undefined ? own : controlled;
   function select(next: unknown, event: Event) {
     if (Object.is(next, value)) return;
-    onValueChange?.(next, { reason: 'item-press', event });
-    setOwn(next);
+    const change = changeDetails('item-press', event);
+    onValueChange?.(next, change);
+    if (!change.isCanceled) setOwn(next);
   }
   return (
     <RadioGroupContext value={{ value, select, disabled }}>

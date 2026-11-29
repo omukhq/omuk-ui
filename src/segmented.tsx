@@ -9,6 +9,7 @@ import {
   useId,
   useState,
 } from 'react';
+import { type ChangeDetails, changeDetails } from './change';
 import { moveAndPick } from './radio-group';
 import { cn } from './utils';
 
@@ -36,7 +37,7 @@ const segmentedVariants = cva(
 
 type SegmentedState = {
   value: string | null;
-  pick: (value: string) => void;
+  pick: (value: string, event?: Event) => void;
 };
 
 const SegmentedContext = createContext<SegmentedState | null>(null);
@@ -48,7 +49,7 @@ type SegmentedProps = Omit<
   VariantProps<typeof segmentedVariants> & {
     value?: string | null;
     defaultValue?: string | null;
-    onValueChange?: (value: string) => void;
+    onValueChange?: (value: string, eventDetails: ChangeDetails) => void;
   };
 
 function Segmented({
@@ -64,10 +65,11 @@ function Segmented({
   const anchor = `--segmented-${useId().replace(/\W/g, '')}`;
   const [own, setOwn] = useState(defaultValue);
   const value = controlled === undefined ? own : controlled;
-  function pick(next: string) {
+  function pick(next: string, event?: Event) {
     if (next === value) return;
-    onValueChange?.(next);
-    setOwn(next);
+    const change = changeDetails('none', event);
+    onValueChange?.(next, change);
+    if (!change.isCanceled) setOwn(next);
   }
   return (
     <SegmentedContext value={{ value, pick }}>
@@ -107,7 +109,7 @@ function SegmentedItem({
         props.disabled && 'cursor-not-allowed text-muted',
         className,
       )}
-      onClick={() => segmented.pick(value)}
+      onClick={(event) => segmented.pick(value, event.nativeEvent)}
       {...props}
     />
   );

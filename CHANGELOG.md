@@ -4,6 +4,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Added
+
+- `omuk-ui/change`: one shape for the details that every change callback gets (`reason`, `event`, `source`,
+  `cancel()`, `isCanceled`). `source` is `user` (a change with an event), `code` (no event) or `agent`.
+  `withSource('agent', () => …)` marks the changes made inside the call.
+- Change details as the second argument of `onValueChange` in RadioGroup, CheckboxGroup, Segmented and Sortable,
+  and of DatePicker's `onOpenChange`. Sortable's reasons are `drag`, `arrow-key` and `escape-key`.
+
+### Changed
+
+- `cancel()` now works in every change callback: Tabs, Switch, Checkbox, the menu's checkbox and radio items,
+  RadioGroup, CheckboxGroup, Segmented, Sortable and Combobox's `onInputValueChange`. A cancelled change keeps an
+  uncontrolled component's value.
+- Each component's details type is now `ChangeDetails` from `omuk-ui/change`. Select and Combobox still export it.
+
 ## [1.0.0-alpha.33] - 2026-11-28
 
 ### Changed

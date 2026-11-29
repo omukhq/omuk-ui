@@ -2,6 +2,7 @@
 
 import { CheckIcon } from 'lucide-react';
 import { type ComponentPropsWithRef, type MouseEvent, useState } from 'react';
+import { type ChangeDetails, changeDetails } from './change';
 import { useFieldControl } from './field-context';
 import { resetWithForm } from './form-value';
 import { mergeProps, type RenderProp, useMergedRef, useRender } from './render';
@@ -23,9 +24,6 @@ import { cn } from './utils';
 // (`disabled:` against `aria-checked:`), whose order in the stylesheet would
 // decide which one wins.
 
-/** Base UI's `eventDetails` for a change, the parts callers read. */
-type CheckedChangeDetails = { reason: string; event: Event };
-
 type SwitchProps = Omit<
   ComponentPropsWithRef<'button'>,
   'value' | 'defaultChecked' | 'defaultValue' | 'onChange'
@@ -33,10 +31,7 @@ type SwitchProps = Omit<
   size?: 'sm' | 'md';
   checked?: boolean;
   defaultChecked?: boolean;
-  onCheckedChange?: (
-    checked: boolean,
-    eventDetails: CheckedChangeDetails,
-  ) => void;
+  onCheckedChange?: (checked: boolean, eventDetails: ChangeDetails) => void;
   readOnly?: boolean;
   required?: boolean;
   /** The form field's name. Without it, no native input is drawn. */
@@ -101,8 +96,9 @@ function Switch({
         onClick(event: MouseEvent) {
           if (readOnly || event.defaultPrevented) return;
           const next = !checked;
-          onCheckedChange?.(next, { reason: 'none', event: event.nativeEvent });
-          setOwn(next);
+          const change = changeDetails('none', event.nativeEvent);
+          onCheckedChange?.(next, change);
+          if (!change.isCanceled) setOwn(next);
         },
         children: (
           <span

@@ -7,6 +7,7 @@ import {
   use,
   useState,
 } from 'react';
+import { type ChangeDetails, changeDetails } from './change';
 import { FormValue, resetWithForm } from './form-value';
 import { useMergedRef } from './render';
 import { cn } from './utils';
@@ -21,7 +22,7 @@ import { cn } from './utils';
 
 type RadioGroupState = {
   value: string | null;
-  pick: (value: string) => void;
+  pick: (value: string, event?: Event) => void;
   disabled: boolean;
 };
 
@@ -55,7 +56,7 @@ type RadioGroupProps = Omit<
 > & {
   value?: string | null;
   defaultValue?: string | null;
-  onValueChange?: (value: string) => void;
+  onValueChange?: (value: string, eventDetails: ChangeDetails) => void;
   disabled?: boolean;
   /** The form field's name. Without it, no native input is drawn. */
   name?: string;
@@ -82,10 +83,11 @@ function RadioGroup({
     resetWithForm(() => setOwn(defaultValue)),
   );
   const value = controlled === undefined ? own : controlled;
-  function pick(next: string) {
+  function pick(next: string, event?: Event) {
     if (next === value) return;
-    onValueChange?.(next);
-    setOwn(next);
+    const change = changeDetails('none', event);
+    onValueChange?.(next, change);
+    if (!change.isCanceled) setOwn(next);
   }
   return (
     <RadioGroupContext value={{ value, pick, disabled }}>
@@ -153,7 +155,7 @@ function RadioGroupItem({
         disabled && 'cursor-not-allowed bg-hover inset-ring inset-ring-border',
         className,
       )}
-      onClick={() => group.pick(value)}
+      onClick={(event) => group.pick(value, event.nativeEvent)}
       {...props}
     >
       {checked && (

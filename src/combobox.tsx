@@ -20,6 +20,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from './button';
+import { type ChangeDetails, changeDetails } from './change';
 import { FormValue } from './form-value';
 import {
   InputGroup,
@@ -28,7 +29,6 @@ import {
   InputGroupInput,
 } from './input-group';
 import {
-  type OpenChangeDetails,
   PopupFrame,
   type PopupRoot,
   type PopupRootProps,
@@ -62,21 +62,7 @@ import { cn, isComposing } from './utils';
 // With ComboboxButton, the field is a button that shows the value, and the
 // search field sits in the list (Base UI's "input inside popup").
 
-export type ChangeDetails = Omit<OpenChangeDetails, 'trigger'>;
-
-function details(reason: string, event: Event | undefined): ChangeDetails {
-  let canceled = false;
-  return {
-    reason,
-    event,
-    cancel() {
-      canceled = true;
-    },
-    get isCanceled() {
-      return canceled;
-    },
-  };
-}
+export type { ChangeDetails };
 
 type Group<Item> = { items: readonly Item[] };
 
@@ -264,8 +250,9 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
     event: Event | undefined,
     reason = 'input-change',
   ) {
-    onInputValueChange?.(text, details(reason, event));
-    setOwnInput(text);
+    const change = changeDetails(reason, event);
+    onInputValueChange?.(text, change);
+    if (!change.isCanceled) setOwnInput(text);
   }
 
   const root = usePopupRoot({
@@ -287,7 +274,7 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
   if (root.status === 'closed' && highlighted !== null) setHighlighted(null);
 
   function commit(next: unknown, event: Event) {
-    const change = details('item-press', event);
+    const change = changeDetails('item-press', event);
     onValueChange?.(next as ValueOf<Value, Multiple>, change);
     if (!change.isCanceled) setOwn(next);
     return !change.isCanceled;
