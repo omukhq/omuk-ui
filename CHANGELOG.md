@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ### Added
 
+- `omuk-ui/selection`: `useSelection` selects many items as a file manager does. Click picks one, Shift + click a
+  range, Ctrl/Cmd + click one more, Shift + an arrow key grows the range, Ctrl/Cmd + A selects all. It gives props
+  for a table (a checkbox in each row, one in the head) and for a list (a listbox of ListRows), and a live region
+  for the count. `onValueChange` gets change details and can be cancelled.
+- ListRow: a selected option (`aria-selected`) takes the selected tint.
+
 - `omuk-ui/change`: one shape for the details that every change callback gets (`reason`, `event`, `source`,
   `cancel()`, `isCanceled`). `source` is `user` (a change with an event), `code` (no event) or `agent`.
   `withSource('agent', () => …)` marks the changes made inside the call.

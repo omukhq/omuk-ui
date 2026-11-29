@@ -119,6 +119,7 @@ into that element.
 | Date picker, Calendar | `date-picker.tsx`, `calendar.tsx` | Typed segments, a grid | Arrow keys step a part; the calendar's arrow keys move by day and week |
 | Sortable | `sortable.tsx` | Pointer events | Up and Down move the item from its handle; Escape ends a drag |
 | Table, pagination, card, field, label, button group, input group | Same names | Plain elements | Native |
+| Selection of many (`useSelection`) | `selection.tsx`, `selection-state.ts` | A checkbox in each table row; a listbox of ListRows | Arrows move; Shift + arrow grows the range; Space adds or removes; Ctrl/Cmd + A selects all. Click picks one, Shift + click a range, Ctrl/Cmd + click one more. |
 | Toasts | `sonner.tsx` | A small store and `aria-live` | The action and the close button are buttons. Pointer over the toasts stops their timers. |
 
 The toasts take the place of the `sonner` package, with the same calls (`toast.success(…)`).

@@ -88,6 +88,7 @@
     "./render": "./src/render.tsx",
     "./segmented": "./src/segmented.tsx",
     "./select": "./src/select.tsx",
+    "./selection": "./src/selection.tsx",
     "./separator": "./src/separator.tsx",
     "./skeleton": "./src/skeleton.tsx",
     "./sortable": "./src/sortable.tsx",

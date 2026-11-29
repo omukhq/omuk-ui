@@ -1,7 +1,9 @@
-import { DocSection, Example, Notes, PropsTable } from '../blocks';
+import { DocSection, Example, KeysTable, Notes, PropsTable } from '../blocks';
 import Invoices from '../examples/table/invoices';
 import invoicesSource from '../examples/table/invoices.tsx?raw';
 import TablePlayground from '../examples/table/playground';
+import SelectRows from '../examples/table/select-rows';
+import selectRowsSource from '../examples/table/select-rows.tsx?raw';
 import Totals from '../examples/table/totals';
 import totalsSource from '../examples/table/totals.tsx?raw';
 
@@ -31,6 +33,14 @@ export default function TablePage() {
         </Example>
       </DocSection>
       <DocSection
+        title="Select rows"
+        description="useSelection selects as a file manager does: a click picks one row, Shift + click a range, Ctrl or Cmd + click one more. Each row’s checkbox adds or removes it, and Shift + click on a checkbox fills the range. The status line is read out as it changes."
+      >
+        <Example source={selectRowsSource} align="start">
+          <SelectRows />
+        </Example>
+      </DocSection>
+      <DocSection
         title="Props"
         description="The parts are the table’s own elements: Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell and TableCaption. Each takes the props of its element."
       >
@@ -54,6 +64,53 @@ export default function TablePage() {
               description:
                 'TableHead and TableCell: text-right for numbers, w-0 for a column as narrow as its content.',
             },
+          ]}
+        />
+      </DocSection>
+      <DocSection
+        title="useSelection"
+        description="From omuk-ui/selection. It takes the props below and returns props to spread: rowProps(id) on a TableRow, checkboxProps(id) on its Checkbox, allProps() on the head’s Checkbox, statusProps() on the line that counts. It also returns value, count, isSelected(id), selectAll() and clear()."
+      >
+        <PropsTable
+          rows={[
+            {
+              name: 'items',
+              type: 'string[]',
+              description: 'Every row’s id, in the order shown.',
+            },
+            {
+              name: 'value',
+              type: 'string[]',
+              description:
+                'The selected ids, when the parent keeps them; with onValueChange.',
+            },
+            {
+              name: 'defaultValue',
+              type: 'string[]',
+              default: '[]',
+              description:
+                'The selected ids at first, when the hook keeps them.',
+            },
+            {
+              name: 'onValueChange',
+              type: '(value: string[], details) => void',
+              description:
+                'Called with the new ids, in the items’ order. details.reason is row-press, checkbox, arrow-key, select-all or clear; details.cancel() keeps the old ones.',
+            },
+          ]}
+        />
+      </DocSection>
+      <DocSection title="Keyboard">
+        <KeysTable
+          rows={[
+            ['Arrow Down + Arrow Up', 'Move between the rows’ checkboxes.'],
+            ['Space', 'Selects or clears the row of the checkbox.'],
+            [
+              'Shift + Arrow Down',
+              'Grows the range from the last row picked; Shift + Arrow Up shrinks it.',
+            ],
+            ['Home + End', 'Go to the first or the last row.'],
+            ['Ctrl + A', 'Selects every row (Cmd + A on a Mac).'],
           ]}
         />
       </DocSection>
