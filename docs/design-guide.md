@@ -68,6 +68,27 @@ The components mark their state with data attributes, and the class strings use 
 
 Animations use these attributes and stop under `prefers-reduced-motion`.
 
+## Change details
+
+Every change callback gets the same details as its second argument (`onValueChange`, `onCheckedChange`,
+`onOpenChange`, `onInputValueChange`). The shape is Base UI's `eventDetails`, made in one place
+(`src/change.ts`).
+
+| Field | What it is |
+|---|---|
+| `reason` | Why the value changed, for example `item-press`, `escape-key`, `outside-press`, `arrow-key`, `drag` |
+| `event` | The DOM event behind the change, if there is one |
+| `source` | Who made the change: `user` (a change with an event), `code` (no event) or `agent` |
+| `cancel()` | Stops the change. An uncontrolled component keeps its value. |
+| `isCanceled` | True after `cancel()` |
+
+- A new component must make its details with `changeDetails(reason, event)`. It must not make its own object.
+- A component must check `isCanceled` after the callback and keep its value when it is true.
+- `withSource('agent', () => …)` marks every change in the call as made by an agent.
+- `src/change.test.tsx` cancels a change in each component and checks that the value stays.
+
+The date picker's `onChange` keeps React Aria's shape (the value only). Its `onOpenChange` has the details.
+
 ## The `render` prop
 
 `render={<a href="…" />}` draws a trigger or an item as another element. The component merges its props and its ref
@@ -79,7 +100,7 @@ into that element.
 |---|---|---|---|
 | Button | `button.tsx` | `<button>` | Native |
 | Tooltip | `tooltip.tsx` | `popover="manual"`, `position.ts` | Shows on focus. Escape closes it. |
-| Tabs | `tabs.tsx` | `role="tablist"` | Arrow keys move, Home and End. Automatic activation. |
+| Tabs | `tabs.tsx` | `role="tablist"`; `hidden="until-found"` panels with `hiddenUntilFound` (not in Safari: plain `hidden`) | Arrow keys move, Home and End. Automatic activation. Find in page selects the tab of a match. |
 | Separator | `separator.tsx` | `<hr>` or `role="separator"` | None |
 | Skeleton | `skeleton.tsx` | `<div>` | None |
 | Input, Textarea | `input.tsx`, `textarea.tsx` | Native | Native |
@@ -98,6 +119,7 @@ into that element.
 | Date picker, Calendar | `date-picker.tsx`, `calendar.tsx` | Typed segments, a grid | Arrow keys step a part; the calendar's arrow keys move by day and week |
 | Sortable | `sortable.tsx` | Pointer events | Up and Down move the item from its handle; Escape ends a drag |
 | Table, pagination, card, field, label, button group, input group | Same names | Plain elements | Native |
+| Selection of many (`useSelection`) | `selection.tsx`, `selection-state.ts` | A checkbox in each table row; a listbox of ListRows | Arrows move; Shift + arrow grows the range; Space adds or removes; Ctrl/Cmd + A selects all. Click picks one, Shift + click a range, Ctrl/Cmd + click one more. |
 | Toasts | `sonner.tsx` | A small store and `aria-live` | The action and the close button are buttons. Pointer over the toasts stops their timers. |
 
 The toasts take the place of the `sonner` package, with the same calls (`toast.success(…)`).
@@ -118,12 +140,35 @@ The toasts take the place of the `sonner` package, with the same calls (`toast.s
 2. Use it with the keyboard only. Every action must work.
 3. Use it with a screen reader (VoiceOver on macOS). The role, the name and the state must be read correctly.
 4. Use it on a phone, with touch.
-5. Check that `bun run check` passes (the token test included).
-6. Write the component's compressed size in the pull request.
+5. Add the component to `src/a11y.test.tsx`, closed and open. The test runs `checkA11y` and `checkKeys`
+   (`src/a11y.ts`) on it.
+6. Check that `bun run check` passes (the token test included).
+7. Write the component's compressed size in the pull request.
+
+The automatic checks do not replace steps 2 and 3. They catch these problems:
+
+| Rule | What it checks |
+|---|---|
+| `name` | Each control, list and dialog has a name for a screen reader. |
+| `reference` | Each id in `aria-labelledby`, `aria-describedby`, `aria-controls`, `aria-activedescendant` and `for` is on the page. |
+| `unique-id` | No id is used twice. |
+| `state` | A checkbox, switch, radio or tab has its state (`aria-checked`, `aria-selected`). |
+| `context` | A tab is in a tab list, an option in a listbox, a menu item in a menu, a radio in a radio group. |
+| `one-tab-stop` | Tabs, radios and a list are one Tab stop. A menu or a list in a popup takes the focus when it opens. |
+| `popup` | A button that opens a popup has `aria-expanded`. |
+| `error` | An invalid field points to its error message. |
+| `arrow-keys`, `home-end` | The arrow keys move the focus (or `aria-activedescendant`) to another item; Home goes to the first. |
 
 ## Technical note
 
 - `package.json` lists one export for each file. Add the export with the file.
+- Agents: `agent.ts` reads the page with the names and roles of `a11y.ts` and acts with real events. A component
+  that passes the a11y checks works with the bridge: do not add agent code to a component.
+- Tests: one DOM (happy-dom) for the whole run, from `scripts/test-dom.ts` (`bunfig.toml`, `test.preload`). A test
+  file must not register its own: react-dom keeps the first window it finds.
+- Keys: `keys.ts` has `moveIndex` (the arrow keys, Home and End in a list) and `typeahead` (type to find). Menu,
+  Select, Tabs, Radio group, Segmented, Combobox and Command use them. A new list must use them too. Calendar is a
+  grid and keeps its own keys.
 - Shared parts: `render.tsx` (the `render` prop), `popup.tsx` (open state, the stack that Escape and an outside press
   act on, the frame that shows, places and animates a popup), `position.ts` (side, flip, shift, the `--anchor-width`,
   `--available-height` and `--transform-origin` variables), `menu.tsx` (one menu for the dropdown and the context

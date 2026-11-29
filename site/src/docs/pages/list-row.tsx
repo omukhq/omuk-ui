@@ -2,6 +2,8 @@ import { DocSection, Example, Notes, PropsTable } from '../blocks';
 import Outline from '../examples/list-row/outline';
 import outlineSource from '../examples/list-row/outline.tsx?raw';
 import ListRowPlayground from '../examples/list-row/playground';
+import SelectMany from '../examples/list-row/select-many';
+import selectManySource from '../examples/list-row/select-many.tsx?raw';
 import Sidebar from '../examples/list-row/sidebar';
 import sidebarSource from '../examples/list-row/sidebar.tsx?raw';
 
@@ -28,6 +30,14 @@ export default function ListRowPage() {
       >
         <Example source={outlineSource}>
           <Outline />
+        </Example>
+      </DocSection>
+      <DocSection
+        title="Select many"
+        description="useSelection (omuk-ui/selection) turns the rows into a listbox of many: listProps(name) on the list, optionProps(id) on each row. A click picks one row, Shift + click a range, Ctrl or Cmd + click one more. Space adds or removes the focused row, and Shift with an arrow key grows the range."
+      >
+        <Example source={selectManySource}>
+          <SelectMany />
         </Example>
       </DocSection>
       <DocSection

@@ -11,7 +11,9 @@ import {
   useLayoutEffect,
   useState,
 } from 'react';
-import { mergeProps, type RenderProp, useRender } from './render';
+import { type ChangeDetails, changeDetails } from './change';
+import { moveIndex } from './keys';
+import { mergeProps, type RenderProp, useMergedRef, useRender } from './render';
 import { cn } from './utils';
 
 // WAI-ARIA tabs: arrow keys move between tabs (and select, the automatic
@@ -19,9 +21,6 @@ import { cn } from './utils';
 
 type TabValue = unknown;
 type Orientation = 'horizontal' | 'vertical';
-
-/** Base UI's `eventDetails` for a tab change, the parts callers read. */
-type ValueChangeDetails = { reason: string; event: Event | undefined };
 
 type TabsState = {
   value: TabValue;
@@ -50,7 +49,7 @@ function partId(tabs: TabsState, part: 'tab' | 'panel', value: TabValue) {
 type TabsProps = Omit<ComponentPropsWithRef<'div'>, 'defaultValue'> & {
   value?: TabValue;
   defaultValue?: TabValue;
-  onValueChange?: (value: TabValue, eventDetails: ValueChangeDetails) => void;
+  onValueChange?: (value: TabValue, eventDetails: ChangeDetails) => void;
   orientation?: Orientation;
   render?: RenderProp;
 };
@@ -77,8 +76,9 @@ function Tabs({
   const id = useId();
   function select(next: TabValue, event?: Event) {
     if (Object.is(next, value)) return;
-    onValueChange?.(next, { reason: 'none', event });
-    setOwn(next);
+    const change = changeDetails('none', event);
+    onValueChange?.(next, change);
+    if (!change.isCanceled) setOwn(next);
   }
   const register = useCallback((tab: TabValue, disabled: boolean) => {
     const entry = { value: tab, disabled };
@@ -163,26 +163,6 @@ const ACTIVE: Record<ListVariant, string> = {
   line: 'border-b-accent text-foreground',
 };
 
-/** The tab the key moves to, or none. */
-function step(
-  tabs: HTMLElement[],
-  from: number,
-  key: string,
-  orientation: Orientation,
-  loop: boolean,
-) {
-  const back = orientation === 'horizontal' ? 'ArrowLeft' : 'ArrowUp';
-  const forward = orientation === 'horizontal' ? 'ArrowRight' : 'ArrowDown';
-  const last = tabs.length - 1;
-  if (key === 'Home') return tabs[0];
-  if (key === 'End') return tabs[last];
-  if (key !== back && key !== forward) return undefined;
-  const next = from + (key === forward ? 1 : -1);
-  if (next < 0) return loop ? tabs[last] : undefined;
-  if (next > last) return loop ? tabs[0] : undefined;
-  return tabs[next];
-}
-
 function TabsList({
   className,
   variant = 'default',
@@ -204,8 +184,14 @@ function TabsList({
     ];
     const from = all.indexOf(event.target as HTMLElement);
     if (from < 0) return;
-    const next = step(all, from, event.key, tabs.orientation, loopFocus);
+    const at = moveIndex(event.key, from, all.length, {
+      orientation: tabs.orientation,
+      loop: loopFocus,
+    });
+    const next = at === null ? undefined : all[at];
     if (!next) return;
+    // Also at the end without loopFocus: the arrow stays on the tab and
+    // does not scroll the page.
     event.preventDefault();
     next.focus();
     // A disabled tab takes the focus (as Base UI's does) but not the panel.
@@ -289,27 +275,58 @@ function TabsTrigger({
   );
 }
 
+/** The browser finds text in `hidden="until-found"` content (not Safari). */
+function canFindHidden() {
+  return (
+    typeof HTMLElement !== 'undefined' &&
+    'onbeforematch' in HTMLElement.prototype
+  );
+}
+
 function TabsContent({
   className,
   value,
   keepMounted = false,
+  hiddenUntilFound = false,
   render,
+  ref,
   ...props
 }: ComponentPropsWithRef<'div'> & {
   value: TabValue;
   keepMounted?: boolean;
+  /**
+   * The browser's Find in page searches the panel while it is hidden, and
+   * a match selects its tab. The panel stays on the page. Where the browser
+   * cannot (Safari), the panel is hidden as without it.
+   */
+  hiddenUntilFound?: boolean;
   render?: RenderProp;
 }) {
   const tabs = useTabs();
   const active = Object.is(tabs.value, value);
+  const findable = hiddenUntilFound && canFindHidden();
+  // React writes `hidden` as on or off only: the panel's own ref sets
+  // "until-found", and selects the tab when Find in page shows it.
+  function untilFound(node: HTMLDivElement | null) {
+    if (!node || !findable) return;
+    if (active) node.removeAttribute('hidden');
+    else node.setAttribute('hidden', 'until-found');
+    function found(event: Event) {
+      tabs.select(value, event);
+    }
+    node.addEventListener('beforematch', found);
+    return () => node.removeEventListener('beforematch', found);
+  }
+  const merged = useMergedRef(ref, untilFound);
   const element = useRender(
     'div',
     {
+      ref: merged,
       role: 'tabpanel',
       id: partId(tabs, 'panel', value),
       'aria-labelledby': partId(tabs, 'tab', value),
       tabIndex: 0,
-      hidden: !active,
+      hidden: findable ? undefined : !active,
       'data-slot': 'tabs-content',
       'data-orientation': tabs.orientation,
       // Takes the focus (Tab after the list): the one focus ring shows it.
@@ -321,7 +338,7 @@ function TabsContent({
     },
     render,
   );
-  return active || keepMounted ? element : null;
+  return active || keepMounted || hiddenUntilFound ? element : null;
 }
 
 export { Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants };

@@ -106,6 +106,81 @@ import { toast } from 'omuk-ui/sonner';
 
 There is no index file. Each component is a separate export (see `package.json`).
 
+### Docs for AI agents
+
+The package has short docs for AI agents in `agent-docs/`: one file for each component, with its import, examples,
+props, keys and notes. The files match the installed version. Add this line to your `AGENTS.md` (or `CLAUDE.md`):
+
+```md
+Omuk UI: read node_modules/omuk-ui/agent-docs/index.md, then the file of each component you use.
+```
+
+- An app that copies components with `omuk add` has no `node_modules/omuk-ui`. Point the agent to
+  `https://ui.omuk.dev/llms.txt` instead. `omuk init` prints the line.
+- The files come from the site's component pages (`site/scripts/agent-docs.ts`). Run `bun run agent-docs` after you
+  change a page. `bun run test` fails when a file is out of date, when a page is missing, or when a props table names
+  a prop that the component's source does not have.
+
+### Let an AI agent use the page
+
+`omuk-ui/agent` lets an agent read the controls on the page and act on them, with no screenshots and no clicks by
+position. Load it only where an agent works: it is not in any component's bundle (3 KB compressed).
+
+```ts
+import { createAgent } from 'omuk-ui/agent';
+
+const agent = createAgent({
+  // The app decides: return false to refuse a step.
+  allow: (step) => !(step.action === 'press' && step.ref === 'Delete project'),
+});
+
+agent.snapshot();
+// [{ ref: 'Project name', role: 'textbox', value: 'Untitled', actions: ['setValue', 'clear'] },
+//  { ref: 'Region', role: 'combobox', value: 'Europe', actions: ['choose'] }, …]
+
+await agent.act({
+  steps: [
+    { ref: 'Project name', action: 'setValue', args: ['Atlas'] },
+    { ref: 'Region', action: 'choose', args: ['United States'] },
+    { ref: 'Save', action: 'press' },
+  ],
+});
+
+await agent.undo(); // puts back the last value the agent changed
+```
+
+- The bridge reads the page as a screen reader does (each control's name, role, value and state) and acts as a person
+  does (a click, typed text). It works with every component and with your own parts that have the right roles.
+- Each change callback gets `source: 'agent'` in its details, and can cancel the change.
+- Actions: `press`, `setValue`, `clear`, `setChecked`, `toggle`, `choose` (an option of a select or a combobox, or an
+  item of a menu) and `close` (a dialog). Each control in the snapshot lists the actions it takes.
+- `act` runs the steps in order and stops at the first one that fails. Each result says why it failed.
+- To reach the bridge from an agent that drives the browser, put it on the page in development, for example
+  `window.omukAgent = createAgent()`.
+- `exposeAgent(agent)` gives the bridge to the browser's own agent through WebMCP, as three tools: `page_snapshot`,
+  `page_act` and `page_undo`. Only Chrome has WebMCP (an origin trial, or the `#enable-webmcp-testing` flag), and the
+  draft still changes. Where the browser has no WebMCP, `exposeAgent` does nothing and returns `false`. It returns a
+  function that takes the tools back.
+
+### Check your own parts
+
+`omuk-ui/a11y` has the checks that the kit runs on each component. Use them in your tests on the parts that you
+build from the components. They need a DOM (for example happy-dom):
+
+```tsx
+import { checkA11y, checkKeys } from 'omuk-ui/a11y';
+import { act } from 'react';
+
+expect(checkA11y(document.body)).toEqual([]);
+expect(await checkKeys(document.body, { act })).toEqual([]);
+```
+
+- `checkA11y` finds a control with no name, an id that a reference points to but that is not on the page, a lost
+  state, a tab outside a tab list, a widget with more than one Tab stop, and an invalid field with no message.
+- `checkKeys` presses the arrow keys and Home in each tab list, radio group, list and menu, and checks that the
+  focus moves.
+- The checks do not replace a test with a screen reader.
+
 ## Components
 
 | Group | Components |

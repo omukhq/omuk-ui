@@ -28,7 +28,8 @@
     "dev": "bun --cwd site dev",
     "registry": "bun scripts/registry.ts",
     "cli": "bun run --cwd cli build",
-    "test": "bun test && bun test ./scripts ./cli",
+    "agent-docs": "bun run --cwd site agent-docs",
+    "test": "bun test && bun test ./scripts ./cli && bun run --cwd site agent-docs --check",
     "typecheck": "tsc --noEmit -p .",
     "lint": "biome check",
     "format": "biome format --write",
@@ -44,6 +45,7 @@
     "!src/**/*.test.ts",
     "!src/**/*.test.tsx",
     "cli/dist/omuk.js",
+    "agent-docs",
     "CHANGELOG.md"
   ],
   "publishConfig": {
@@ -51,6 +53,8 @@
     "tag": "alpha"
   },
   "exports": {
+    "./a11y": "./src/a11y.ts",
+    "./agent": "./src/agent.ts",
     "./alert-dialog": "./src/alert-dialog.tsx",
     "./avatar": "./src/avatar.tsx",
     "./badge": "./src/badge.tsx",
@@ -58,6 +62,7 @@
     "./button-group": "./src/button-group.tsx",
     "./calendar": "./src/calendar.tsx",
     "./card": "./src/card.tsx",
+    "./change": "./src/change.ts",
     "./checkbox": "./src/checkbox.tsx",
     "./checkbox-group": "./src/checkbox-group.tsx",
     "./chip": "./src/chip.tsx",
@@ -87,6 +92,7 @@
     "./render": "./src/render.tsx",
     "./segmented": "./src/segmented.tsx",
     "./select": "./src/select.tsx",
+    "./selection": "./src/selection.tsx",
     "./separator": "./src/separator.tsx",
     "./skeleton": "./src/skeleton.tsx",
     "./sortable": "./src/sortable.tsx",
@@ -125,6 +131,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.12",
+    "@happy-dom/global-registrator": "^21.0.4",
     "@types/bun": "^1.4.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

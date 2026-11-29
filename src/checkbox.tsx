@@ -7,6 +7,7 @@ import {
   use,
   useState,
 } from 'react';
+import { type ChangeDetails, changeDetails } from './change';
 import { CheckboxGroupContext, parentState } from './checkbox-group';
 import { useFieldControl } from './field-context';
 import { resetWithForm } from './form-value';
@@ -36,19 +37,13 @@ const ON = 'bg-accent inset-ring-accent';
 const OFF =
   'cursor-not-allowed bg-hover text-muted inset-ring inset-ring-border';
 
-/** Base UI's `eventDetails` for a change, the parts callers read. */
-type CheckedChangeDetails = { reason: string; event: Event };
-
 type CheckboxProps = Omit<
   ComponentPropsWithRef<'button'>,
   'value' | 'defaultChecked' | 'defaultValue' | 'onChange'
 > & {
   checked?: boolean;
   defaultChecked?: boolean;
-  onCheckedChange?: (
-    checked: boolean,
-    eventDetails: CheckedChangeDetails,
-  ) => void;
+  onCheckedChange?: (checked: boolean, eventDetails: ChangeDetails) => void;
   /** Neither on nor off: `aria-checked="mixed"` and a dash. */
   indeterminate?: boolean;
   readOnly?: boolean;
@@ -186,9 +181,13 @@ function Checkbox({
           if (readOnly || event.defaultPrevented) return;
           // A mixed parent checks them all, as a click on an empty box.
           const next = indeterminate ? true : !checked;
-          onCheckedChange?.(next, { reason: 'none', event: event.nativeEvent });
-          if (group && parent) group.setAll(next);
-          else if (group && value !== undefined) group.toggle(value, next);
+          const change = changeDetails('none', event.nativeEvent);
+          onCheckedChange?.(next, change);
+          if (change.isCanceled) return;
+          if (group && parent) group.setAll(next, event.nativeEvent);
+          else if (group && value !== undefined) {
+            group.toggle(value, next, event.nativeEvent);
+          }
           setOwn(next);
         },
         children:

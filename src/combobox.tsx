@@ -20,6 +20,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { Button } from './button';
+import { type ChangeDetails, changeDetails } from './change';
 import { FormValue } from './form-value';
 import {
   InputGroup,
@@ -27,8 +28,8 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from './input-group';
+import { moveIndex } from './keys';
 import {
-  type OpenChangeDetails,
   PopupFrame,
   type PopupRoot,
   type PopupRootProps,
@@ -62,21 +63,7 @@ import { cn, isComposing } from './utils';
 // With ComboboxButton, the field is a button that shows the value, and the
 // search field sits in the list (Base UI's "input inside popup").
 
-export type ChangeDetails = Omit<OpenChangeDetails, 'trigger'>;
-
-function details(reason: string, event: Event | undefined): ChangeDetails {
-  let canceled = false;
-  return {
-    reason,
-    event,
-    cancel() {
-      canceled = true;
-    },
-    get isCanceled() {
-      return canceled;
-    },
-  };
-}
+export type { ChangeDetails };
 
 type Group<Item> = { items: readonly Item[] };
 
@@ -264,8 +251,9 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
     event: Event | undefined,
     reason = 'input-change',
   ) {
-    onInputValueChange?.(text, details(reason, event));
-    setOwnInput(text);
+    const change = changeDetails(reason, event);
+    onInputValueChange?.(text, change);
+    if (!change.isCanceled) setOwnInput(text);
   }
 
   const root = usePopupRoot({
@@ -287,7 +275,7 @@ function Combobox<Value, Multiple extends boolean | undefined = false>({
   if (root.status === 'closed' && highlighted !== null) setHighlighted(null);
 
   function commit(next: unknown, event: Event) {
-    const change = details('item-press', event);
+    const change = changeDetails('item-press', event);
     onValueChange?.(next as ValueOf<Value, Multiple>, change);
     if (!change.isCanceled) setOwn(next);
     return !change.isCanceled;
@@ -432,19 +420,14 @@ function useInputProps(
     combobox.setOpen(true, 'list-navigation', event);
   }
 
-  function move(step: 1 | -1) {
+  function move(key: string) {
     const options = optionsOf(combobox.list.current);
-    if (!options.length) return;
     const at = options.findIndex(
       (option) => option.id === combobox.highlighted,
     );
-    const next =
-      at < 0
-        ? step === 1
-          ? 0
-          : options.length - 1
-        : (at + step + options.length) % options.length;
-    show(combobox, options[next]);
+    // Home and End move the caret in the field, not the highlight.
+    const next = moveIndex(key, at, options.length, { homeEnd: false });
+    if (next !== null) show(combobox, options[next]);
   }
 
   return mergeProps(
@@ -486,7 +469,7 @@ function useInputProps(
                     ? 'selected'
                     : 'first',
               );
-            } else move(event.key === 'ArrowDown' ? 1 : -1);
+            } else move(event.key);
             return;
           case 'Enter': {
             if (!isOpen) return;
@@ -914,6 +897,28 @@ function ComboboxStatus({
   );
 }
 
+/**
+ * The field's name, for the list: a listbox needs one of its own, and the
+ * WAI-ARIA combobox names it after its field. From the field's aria-label,
+ * its <label>, or the text its aria-labelledby points to.
+ */
+function fieldName(trigger: HTMLElement | null) {
+  const field = trigger?.matches('input, button')
+    ? trigger
+    : trigger?.querySelector<HTMLElement>('input, button');
+  if (!field) return undefined;
+  const label = field.getAttribute('aria-label');
+  if (label) return label;
+  const fromLabel = (field as HTMLInputElement).labels?.[0]?.textContent;
+  if (fromLabel) return fromLabel.trim();
+  const ids = field.getAttribute('aria-labelledby')?.split(/\s+/) ?? [];
+  const text = ids
+    .map((id) => document.getElementById(id)?.textContent ?? '')
+    .join(' ')
+    .trim();
+  return text || undefined;
+}
+
 function ComboboxList({
   className,
   children,
@@ -933,6 +938,9 @@ function ComboboxList({
       ref: merged,
       role: 'listbox',
       id: `${combobox.id}-list`,
+      // The list draws only while open, after its field: the field is on
+      // the page to read the name from.
+      'aria-label': fieldName(combobox.trigger),
       'aria-multiselectable': combobox.multiple || undefined,
       'data-slot': 'combobox-list',
       'data-empty': combobox.empty ? '' : undefined,

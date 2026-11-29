@@ -19,6 +19,8 @@ import {
   useRef,
   useState,
 } from 'react';
+import { type ChangeDetails, changeDetails } from './change';
+import { isPrintable, moveIndex, typeahead } from './keys';
 import {
   type FinalFocus,
   namePopup,
@@ -298,9 +300,6 @@ function focusItem(item: HTMLElement | undefined) {
   item?.focus({ preventScroll: false });
 }
 
-/** Typing letters finds the next item that starts with them. */
-const TYPEAHEAD_RESET = 750;
-
 export type MenuPopupProps = ComponentPropsWithRef<'div'> & {
   side?: Side;
   sideOffset?: number;
@@ -366,62 +365,29 @@ export function MenuPopup({
     const at = items.indexOf(document.activeElement as HTMLElement);
     const back =
       document.documentElement.dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft';
-    switch (event.key) {
-      case 'ArrowDown':
-        focusItem(items[(at + 1) % items.length]);
-        break;
-      case 'ArrowUp':
-        focusItem(
-          items[
-            at < 0 ? items.length - 1 : (at - 1 + items.length) % items.length
-          ],
-        );
-        break;
-      case 'Home':
-        focusItem(items[0]);
-        break;
-      case 'End':
-        focusItem(items.at(-1));
-        break;
-      case back:
-        if (!sub) return;
-        closeSub('arrow');
-        break;
-      case 'Tab':
-        menu.closeAll('focus-out', event.nativeEvent);
-        break;
-      default: {
-        if (
-          event.key.length !== 1 ||
-          event.ctrlKey ||
-          event.metaKey ||
-          event.altKey
-        ) {
-          return;
-        }
-        const now = event.timeStamp;
-        const buffer = typed.current;
-        if (now - buffer.at > TYPEAHEAD_RESET) buffer.text = '';
-        // Space chooses the item (its own keys did that); it is part of a
-        // search only after a letter ("new f").
-        if (event.key === ' ' && buffer.text === '') return;
-        buffer.text += event.key.toLowerCase();
-        buffer.at = now;
-        // A repeated first letter steps on; more letters narrow from here.
-        // A disabled item is never found: it cannot be chosen.
-        const from = buffer.text.length === 1 ? at + 1 : Math.max(at, 0);
-        const order = [...items.slice(from), ...items.slice(0, from)];
-        const found = order.find(
-          (item) =>
-            !item.hasAttribute('data-disabled') &&
-            (item.textContent ?? '')
-              .trim()
-              .toLowerCase()
-              .startsWith(buffer.text),
-        );
-        if (!found) return;
-        focusItem(found);
-      }
+    const next = moveIndex(event.key, at, items.length);
+    if (next !== null) {
+      focusItem(items[next]);
+    } else if (event.key === back) {
+      if (!sub) return;
+      closeSub('arrow');
+    } else if (event.key === 'Tab') {
+      menu.closeAll('focus-out', event.nativeEvent);
+    } else {
+      if (!isPrintable(event)) return;
+      // Space alone chooses the item (its own keys did that). A disabled
+      // item is never found: it cannot be chosen.
+      const found = typeahead(
+        items,
+        (item) =>
+          item.hasAttribute('data-disabled') ? null : item.textContent,
+        typed.current,
+        event.key,
+        event.timeStamp,
+        at,
+      );
+      if (!found) return;
+      focusItem(found);
     }
     event.preventDefault();
     event.stopPropagation();
@@ -695,10 +661,7 @@ export function MenuCheckboxItem({
 }: Omit<ItemProps, 'defaultChecked'> & {
   checked?: boolean;
   defaultChecked?: boolean;
-  onCheckedChange?: (
-    checked: boolean,
-    eventDetails: { reason: string; event: Event },
-  ) => void;
+  onCheckedChange?: (checked: boolean, eventDetails: ChangeDetails) => void;
 }) {
   const menu = useMenu();
   const [own, setOwn] = useState(defaultChecked);
@@ -723,11 +686,9 @@ export function MenuCheckboxItem({
           ? undefined
           : (event: React.MouseEvent<HTMLDivElement>) => {
               onClick?.(event);
-              onCheckedChange?.(!checked, {
-                reason: 'item-press',
-                event: event.nativeEvent,
-              });
-              setOwn(!checked);
+              const change = changeDetails('item-press', event.nativeEvent);
+              onCheckedChange?.(!checked, change);
+              if (!change.isCanceled) setOwn(!checked);
             },
       },
     ),
@@ -780,7 +741,7 @@ export function MenuRadioGroup({
   onValueChange?: (
     // biome-ignore lint/suspicious/noExplicitAny: Base UI's signature; callers type the value (`(next: ViewMode) => …`).
     value: any,
-    eventDetails: { reason: string; event: Event },
+    eventDetails: ChangeDetails,
   ) => void;
   disabled?: boolean;
   render?: RenderProp;
@@ -789,8 +750,9 @@ export function MenuRadioGroup({
   const value = controlled === undefined ? own : controlled;
   function select(next: unknown, event: Event) {
     if (Object.is(next, value)) return;
-    onValueChange?.(next, { reason: 'item-press', event });
-    setOwn(next);
+    const change = changeDetails('item-press', event);
+    onValueChange?.(next, change);
+    if (!change.isCanceled) setOwn(next);
   }
   return (
     <RadioGroupContext value={{ value, select, disabled }}>

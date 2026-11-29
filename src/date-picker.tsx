@@ -17,7 +17,12 @@ import { type FieldKind, type HourCycle, hourCycleOf } from './date/locale';
 import { useFieldControl } from './field-context';
 import { FormValue } from './form-value';
 import { InputGroupButton } from './input-group';
-import { PopupFrame, popupState, usePopupRoot } from './popup';
+import {
+  type OpenChangeDetails,
+  PopupFrame,
+  popupState,
+  usePopupRoot,
+} from './popup';
 import { FIELD_SIZE, type FieldSize, POP, SURFACE } from './recipes';
 import { cn } from './utils';
 
@@ -89,7 +94,7 @@ type CalendarOptions = {
   firstDayOfWeek?: number;
   isOpen?: boolean;
   defaultOpen?: boolean;
-  onOpenChange?: (open: boolean) => void;
+  onOpenChange?: (open: boolean, eventDetails: OpenChangeDetails) => void;
   /** Close on a pick. Default: yes, except for a date with a time. */
   shouldCloseOnSelect?: boolean;
 };
@@ -396,7 +401,7 @@ function SinglePicker(props: DateModeProps | TimeModeProps) {
   const root = usePopupRoot({
     open: dateProps?.isOpen,
     defaultOpen: dateProps?.defaultOpen,
-    onOpenChange: (open) => dateProps?.onOpenChange?.(open),
+    onOpenChange: dateProps?.onOpenChange,
   });
   const placeholder = placeholderOf(props.placeholderValue, props.timeZone);
   const label =
@@ -529,7 +534,7 @@ function RangePicker(props: RangeModeProps) {
   const root = usePopupRoot({
     open: props.isOpen,
     defaultOpen: props.defaultOpen,
-    onOpenChange: (open) => props.onOpenChange?.(open),
+    onOpenChange: props.onOpenChange,
   });
   const placeholder = placeholderOf(props.placeholderValue, props.timeZone);
   const label = props['aria-label'] ?? 'Dates';

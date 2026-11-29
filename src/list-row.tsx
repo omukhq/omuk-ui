@@ -20,6 +20,13 @@ import { cn } from './utils';
 const CURRENT_ROW =
   'aria-[current]:bg-selected aria-[current]:font-medium aria-[current]:hover:bg-selected aria-[current]:hover:bg-linear-to-r aria-[current]:hover:from-hover aria-[current]:hover:to-hover [&[aria-current]_svg]:text-foreground';
 
+/**
+ * A selected option in a list of many (useSelection's optionProps): the
+ * same tint as the current row, at the normal weight.
+ */
+const SELECTED_ROW =
+  'aria-selected:bg-selected aria-selected:hover:bg-selected aria-selected:hover:bg-linear-to-r aria-selected:hover:from-hover aria-selected:hover:to-hover';
+
 /** The step in for each level of the tree, from the top level down. */
 const LEVELS = [
   '',
@@ -56,6 +63,7 @@ function ListRow({
       className: cn(
         "flex h-8 w-full min-w-0 items-center gap-2 rounded-md px-3 text-left text-sm text-foreground outline-none transition-colors select-none hover:bg-hover focus-visible:focus-ring disabled:text-muted [&_svg]:shrink-0 [&_svg]:text-muted [&_svg:not([class*='size-'])]:size-4",
         CURRENT_ROW,
+        SELECTED_ROW,
         LEVELS[Math.min(level, LEVELS.length - 1)],
         className,
       ),

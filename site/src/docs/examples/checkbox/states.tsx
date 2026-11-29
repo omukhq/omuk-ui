@@ -18,11 +18,20 @@ export default function CheckboxStates() {
           Disabled and on
         </Label>
       </div>
-      <div className="flex items-center gap-2">
-        <Checkbox id={`${id}-invalid`} aria-invalid />
-        <Label htmlFor={`${id}-invalid`} className="font-normal">
-          I have saved the recovery codes
-        </Label>
+      <div className="flex flex-col gap-1">
+        <div className="flex items-center gap-2">
+          <Checkbox
+            id={`${id}-invalid`}
+            aria-invalid
+            aria-describedby={`${id}-error`}
+          />
+          <Label htmlFor={`${id}-invalid`} className="font-normal">
+            I have saved the recovery codes
+          </Label>
+        </div>
+        <p id={`${id}-error`} className="pl-6 text-xs text-danger">
+          Save the codes before you go on.
+        </p>
       </div>
     </div>
   );

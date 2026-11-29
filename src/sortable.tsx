@@ -13,6 +13,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { type ChangeDetails, changeDetails } from './change';
 import { landing, move, type Span, shifts } from './sortable-order';
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip';
 import { cn } from './utils';
@@ -57,12 +58,12 @@ type SortableState = {
   follow: (event: PointerEvent<HTMLElement>) => void;
   drop: (event: PointerEvent<HTMLElement>) => void;
   cancel: () => void;
-  step: (value: string, by: -1 | 1) => void;
+  step: (value: string, by: -1 | 1, event?: Event) => void;
   /** The item picked up with the keyboard, and where it was. */
   grabbed: { value: string; from: number } | null;
   grab: (value: string) => void;
   /** Puts the picked-up item down; `back` returns it to where it was. */
-  release: (back: boolean) => void;
+  release: (back: boolean, event?: Event) => void;
 };
 
 const SortableContext = createContext<SortableState | null>(null);
@@ -84,7 +85,7 @@ type SortableProps = Omit<
   value?: readonly string[];
   defaultValue?: readonly string[];
   /** The new order, after a drop or a key press that moved an item. */
-  onValueChange?: (order: string[]) => void;
+  onValueChange?: (order: string[], eventDetails: ChangeDetails) => void;
   /** An item's name for the announcement; its `label` by default. */
   describe?: (value: string) => string;
 };
@@ -119,12 +120,20 @@ function Sortable({
     return describe?.(value) ?? labels.current.get(value) ?? value;
   }
 
-  function commit(from: number, to: number, verb = 'moved to') {
+  function commit(
+    from: number,
+    to: number,
+    reason: string,
+    event: Event | undefined,
+    verb = 'moved to',
+  ) {
     if (from === to) return;
     const next = move(order, from, to);
     const name = nameOf(order[from] ?? '');
+    const change = changeDetails(reason, event);
+    onValueChange?.(next, change);
+    if (change.isCanceled) return;
     setOwn(next);
-    onValueChange?.(next);
     setAnnouncement(`${name} ${verb} position ${to + 1} of ${next.length}`);
   }
 
@@ -183,16 +192,16 @@ function Sortable({
       if (!drag || event.pointerId !== drag.pointerId) return;
       // In one render: the new order, and no offsets or animation.
       endDrag();
-      commit(drag.from, drag.to);
+      commit(drag.from, drag.to, 'drag', event.nativeEvent);
     },
     cancel() {
       endDrag();
     },
-    step(value, by) {
+    step(value, by, event) {
       const from = order.indexOf(value);
       const to = from + by;
       if (from < 0 || to < 0 || to >= order.length) return;
-      commit(from, to);
+      commit(from, to, 'arrow-key', event);
     },
     grabbed,
     grab(value) {
@@ -203,12 +212,12 @@ function Sortable({
         `${nameOf(value)} picked up, position ${from + 1} of ${order.length}. Press Up or Down to move, Space to drop, Escape to cancel.`,
       );
     },
-    release(back) {
+    release(back, event) {
       if (!grabbed) return;
       setGrabbed(null);
       const at = order.indexOf(grabbed.value);
       if (back && at !== grabbed.from) {
-        commit(at, grabbed.from, 'returned to');
+        commit(at, grabbed.from, 'escape-key', event, 'returned to');
         return;
       }
       setAnnouncement(
@@ -317,7 +326,7 @@ function SortableHandle({
       // Only the pick-up ends: a dialog around the list stays open.
       event.preventDefault();
       event.stopPropagation();
-      sortable.release(true);
+      sortable.release(true, event.nativeEvent);
       return;
     }
     if (!grabbed) return;
@@ -325,7 +334,7 @@ function SortableHandle({
     if (!by) return;
     event.preventDefault();
     const handle = event.currentTarget;
-    sortable.step(value, by);
+    sortable.step(value, by, event.nativeEvent);
     // React moves the item's node to its new place; keep the focus on it.
     requestAnimationFrame(() => handle.focus());
   }

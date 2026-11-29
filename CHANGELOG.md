@@ -4,6 +4,48 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Added
+
+- `omuk-ui/change`: one shape for the details that every change callback gets (`reason`, `event`, `source`,
+  `cancel()`, `isCanceled`). `source` is `user` (a change with an event), `code` (no event) or `agent`.
+  `withSource('agent', () => …)` marks the changes made inside the call.
+- Change details as the second argument of `onValueChange` in RadioGroup, CheckboxGroup, Segmented and Sortable,
+  and of DatePicker's `onOpenChange`. Sortable's reasons are `drag`, `arrow-key` and `escape-key`.
+- Docs for AI agents in the package: `agent-docs/index.md` and one file for each component, with its import,
+  examples, props, keys and notes. The site serves them at `/agent-docs/` and the index at `/llms.txt`.
+  `omuk init` prints a line for the app's `AGENTS.md`.
+- `omuk-ui/selection`: `useSelection` selects many items as a file manager does. Click picks one, Shift + click a
+  range, Ctrl/Cmd + click one more, Shift + an arrow key grows the range, Ctrl/Cmd + A selects all. It gives props
+  for a table (a checkbox in each row, one in the head) and for a list (a listbox of ListRows), and a live region
+  for the count. `onValueChange` gets change details and can be cancelled.
+- ListRow: a selected option (`aria-selected`) takes the selected tint.
+- `omuk-ui/a11y`: `checkA11y` and `checkKeys`, the checks for the keyboard and the screen reader that the kit runs on
+  each component (names, references, states, Tab stops, popups, errors, arrow keys). Use them on your own parts.
+- `omuk-ui/agent`: `createAgent` lets an AI agent read the page's controls (`snapshot`) and act on them (`act`), with
+  an `allow` rule for the app and `undo` for the agent's changes. Each change has `source: 'agent'`. It reads the
+  page as a screen reader does, so no component carries code for it.
+- `exposeAgent` (`omuk-ui/agent`): gives the agent bridge to the browser's own agent through WebMCP
+  (`document.modelContext`). Where the browser has no WebMCP, it does nothing.
+- TabsContent `hiddenUntilFound`: the browser's Find in page searches the panels that are not selected, and a match
+  selects its tab (`hidden="until-found"` and `beforematch`). Safari does not support it yet: there the panels stay
+  hidden as before.
+
+### Changed
+
+- `cancel()` now works in every change callback: Tabs, Switch, Checkbox, the menu's checkbox and radio items,
+  RadioGroup, CheckboxGroup, Segmented, Sortable and Combobox's `onInputValueChange`. A cancelled change keeps an
+  uncontrolled component's value.
+- Each component's details type is now `ChangeDetails` from `omuk-ui/change`. Select and Combobox still export it.
+- Menu, Select, Tabs, Radio group, Segmented, Combobox and Command share one keyboard code (`src/keys.ts`): the
+  arrow keys, Home and End, and type to find. The keys work as before, with two small changes:
+  - Tabs with `loopFocus={false}`: an arrow at the end stays on the tab and no longer scrolls the page.
+  - Select's open list: type to find takes a space after a letter ("new y"), as the menu does.
+
+### Fixed
+
+- Combobox: the list has a name for a screen reader, the name of its field.
+- Input: its docs said 36 tall; it is 32. Button's docs list `type` (default `'button'`).
+
 ## [1.0.0-alpha.33] - 2026-11-28
 
 ### Changed

@@ -1,3 +1,5 @@
 [test]
-# The kit's tests need no setup: no env files, no database, no server code.
+# The kit's tests need no env files, no database and no server code. One DOM
+# (happy-dom) for the whole run: scripts/test-dom.ts.
 root = "src"
+preload = ["./scripts/test-dom.ts"]
