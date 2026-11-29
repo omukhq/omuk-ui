@@ -4,8 +4,8 @@
 // The site is one app, but a link preview, a search engine or a visitor
 // with JavaScript off reads the HTML first. So dist/docs/<slug>/index.html
 // is the built index.html with that page's title, description and address.
-// Vercel serves a file before it applies a rewrite, so /docs/button gets its
-// own file, and the app takes over from there.
+// Cloudflare serves a file before its single-page fallback (wrangler.jsonc),
+// so /docs/button gets its own file, and the app takes over from there.
 //
 // Each file also holds the page itself, rendered (entry-server.tsx): the
 // browser draws it with the HTML and the CSS, before the script has loaded

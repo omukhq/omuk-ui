@@ -15,7 +15,7 @@ const KIT = join(import.meta.dirname, '../src');
 
 /**
  * The packages the kit's files import. They live in site/node_modules (the
- * kit's own node_modules may not be installed, as on Vercel): `dedupe`
+ * kit's own node_modules may not be installed, as on Cloudflare's build): `dedupe`
  * resolves them from here, for the kit's files too. One React for all.
  */
 const SHARED = [
