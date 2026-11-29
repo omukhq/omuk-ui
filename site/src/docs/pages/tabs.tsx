@@ -1,4 +1,6 @@
 import { DocSection, Example, KeysTable, Notes, PropsTable } from '../blocks';
+import Find from '../examples/tabs/find';
+import findSource from '../examples/tabs/find.tsx?raw';
 import Line from '../examples/tabs/line';
 import lineSource from '../examples/tabs/line.tsx?raw';
 import TabsPlayground from '../examples/tabs/playground';
@@ -28,6 +30,14 @@ export default function TabsPage() {
       >
         <Example source={trackSource} align="start">
           <Track />
+        </Example>
+      </DocSection>
+      <DocSection
+        title="Found by Find in page"
+        description="With hiddenUntilFound, the browser’s Find in page searches the panels that are not selected, and a match selects its tab. Try ⌘F or Ctrl+F for a city named in the Regions tab. In Safari, which cannot do this yet, the panels stay hidden as usual."
+      >
+        <Example source={findSource} align="start">
+          <Find />
         </Example>
       </DocSection>
       <DocSection
@@ -95,6 +105,13 @@ export default function TabsPage() {
               default: 'false',
               description:
                 'TabsContent: keeps the panel in the page, hidden, while another tab is selected.',
+            },
+            {
+              name: 'hiddenUntilFound',
+              type: 'boolean',
+              default: 'false',
+              description:
+                'TabsContent: keeps the panel in the page, and the browser’s Find in page can show it, which selects its tab. Put padding and borders on a box inside the panel, not on the panel. Not for private content.',
             },
           ]}
         />

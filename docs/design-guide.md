@@ -100,7 +100,7 @@ into that element.
 |---|---|---|---|
 | Button | `button.tsx` | `<button>` | Native |
 | Tooltip | `tooltip.tsx` | `popover="manual"`, `position.ts` | Shows on focus. Escape closes it. |
-| Tabs | `tabs.tsx` | `role="tablist"` | Arrow keys move, Home and End. Automatic activation. |
+| Tabs | `tabs.tsx` | `role="tablist"`; `hidden="until-found"` panels with `hiddenUntilFound` (not in Safari: plain `hidden`) | Arrow keys move, Home and End. Automatic activation. Find in page selects the tab of a match. |
 | Separator | `separator.tsx` | `<hr>` or `role="separator"` | None |
 | Skeleton | `skeleton.tsx` | `<div>` | None |
 | Input, Textarea | `input.tsx`, `textarea.tsx` | Native | Native |

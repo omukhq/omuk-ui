@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ### Added
 
+- TabsContent `hiddenUntilFound`: the browser's Find in page searches the panels that are not selected, and a match
+  selects its tab (`hidden="until-found"` and `beforematch`). Safari does not support it yet: there the panels stay
+  hidden as before.
+- `exposeAgent` (`omuk-ui/agent`): gives the agent bridge to the browser's own agent through WebMCP
+  (`document.modelContext`). Where the browser has no WebMCP, it does nothing.
+
 - `omuk-ui/agent`: `createAgent` lets an AI agent read the page's controls (`snapshot`) and act on them (`act`), with
   an `allow` rule for the app and `undo` for the agent's changes. Each change has `source: 'agent'`. It reads the
   page as a screen reader does, so no component carries code for it.

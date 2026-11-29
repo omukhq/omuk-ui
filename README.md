@@ -142,6 +142,10 @@ await agent.undo(); // puts back the last value the agent changed
 - `act` runs the steps in order and stops at the first one that fails. Each result says why it failed.
 - To reach the bridge from an agent that drives the browser, put it on the page in development, for example
   `window.omukAgent = createAgent()`.
+- `exposeAgent(agent)` gives the bridge to the browser's own agent through WebMCP, as three tools: `page_snapshot`,
+  `page_act` and `page_undo`. Only Chrome has WebMCP (an origin trial, or the `#enable-webmcp-testing` flag), and the
+  draft still changes. Where the browser has no WebMCP, `exposeAgent` does nothing and returns `false`. It returns a
+  function that takes the tools back.
 
 ### Check your own parts
 

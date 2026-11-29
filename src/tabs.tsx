@@ -13,7 +13,7 @@ import {
 } from 'react';
 import { type ChangeDetails, changeDetails } from './change';
 import { moveIndex } from './keys';
-import { mergeProps, type RenderProp, useRender } from './render';
+import { mergeProps, type RenderProp, useMergedRef, useRender } from './render';
 import { cn } from './utils';
 
 // WAI-ARIA tabs: arrow keys move between tabs (and select, the automatic
@@ -275,27 +275,58 @@ function TabsTrigger({
   );
 }
 
+/** The browser finds text in `hidden="until-found"` content (not Safari). */
+function canFindHidden() {
+  return (
+    typeof HTMLElement !== 'undefined' &&
+    'onbeforematch' in HTMLElement.prototype
+  );
+}
+
 function TabsContent({
   className,
   value,
   keepMounted = false,
+  hiddenUntilFound = false,
   render,
+  ref,
   ...props
 }: ComponentPropsWithRef<'div'> & {
   value: TabValue;
   keepMounted?: boolean;
+  /**
+   * The browser's Find in page searches the panel while it is hidden, and
+   * a match selects its tab. The panel stays on the page. Where the browser
+   * cannot (Safari), the panel is hidden as without it.
+   */
+  hiddenUntilFound?: boolean;
   render?: RenderProp;
 }) {
   const tabs = useTabs();
   const active = Object.is(tabs.value, value);
+  const findable = hiddenUntilFound && canFindHidden();
+  // React writes `hidden` as on or off only: the panel's own ref sets
+  // "until-found", and selects the tab when Find in page shows it.
+  function untilFound(node: HTMLDivElement | null) {
+    if (!node || !findable) return;
+    if (active) node.removeAttribute('hidden');
+    else node.setAttribute('hidden', 'until-found');
+    function found(event: Event) {
+      tabs.select(value, event);
+    }
+    node.addEventListener('beforematch', found);
+    return () => node.removeEventListener('beforematch', found);
+  }
+  const merged = useMergedRef(ref, untilFound);
   const element = useRender(
     'div',
     {
+      ref: merged,
       role: 'tabpanel',
       id: partId(tabs, 'panel', value),
       'aria-labelledby': partId(tabs, 'tab', value),
       tabIndex: 0,
-      hidden: !active,
+      hidden: findable ? undefined : !active,
       'data-slot': 'tabs-content',
       'data-orientation': tabs.orientation,
       // Takes the focus (Tab after the list): the one focus ring shows it.
@@ -307,7 +338,7 @@ function TabsContent({
     },
     render,
   );
-  return active || keepMounted ? element : null;
+  return active || keepMounted || hiddenUntilFound ? element : null;
 }
 
 export { Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants };

@@ -534,3 +534,116 @@ export function createAgent({ root = document, allow }: AgentOptions = {}) {
     },
   };
 }
+
+export type Agent = ReturnType<typeof createAgent>;
+
+/** A tool as WebMCP's registerTool takes it (the draft of November 2026). */
+type WebMcpTool = {
+  name: string;
+  description: string;
+  inputSchema: object;
+  execute: (input: Record<string, unknown>) => Promise<unknown>;
+};
+
+type ModelContext = {
+  registerTool: (tool: WebMcpTool) => unknown;
+  unregisterTool?: (name: string) => unknown;
+};
+
+/**
+ * The browser's WebMCP entry point: `document.modelContext` now,
+ * `navigator.modelContext` in older Chrome builds. None in most browsers.
+ */
+function modelContext(): ModelContext | null {
+  const holders = [
+    typeof document === 'undefined' ? undefined : document,
+    typeof navigator === 'undefined' ? undefined : navigator,
+  ] as ({ modelContext?: ModelContext } | undefined)[];
+  for (const holder of holders) {
+    if (typeof holder?.modelContext?.registerTool === 'function') {
+      return holder.modelContext;
+    }
+  }
+  return null;
+}
+
+/** An MCP tool result: the value as JSON text. */
+function reply(value: unknown) {
+  return { content: [{ type: 'text', text: JSON.stringify(value) }] };
+}
+
+/**
+ * Gives the bridge to the browser's own agent through WebMCP, as three
+ * tools: page_snapshot, page_act and page_undo. A progressive enhancement:
+ * where the browser has no WebMCP (most do not, in 2026), it does nothing
+ * and returns false. Call the returned function to take the tools back.
+ */
+export function exposeAgent(
+  agent: Agent,
+  { prefix = 'page' }: { prefix?: string } = {},
+): false | (() => void) {
+  const context = modelContext();
+  if (!context) return false;
+  const tools: WebMcpTool[] = [
+    {
+      name: `${prefix}_snapshot`,
+      description:
+        'List the controls on this page: each one’s ref, role, name, value, options and the actions it takes.',
+      inputSchema: { type: 'object', properties: {} },
+      async execute() {
+        return reply(agent.snapshot());
+      },
+    },
+    {
+      name: `${prefix}_act`,
+      description: `Run actions on the page’s controls, in order; it stops at the first one that fails. Take the refs and actions from ${prefix}_snapshot.`,
+      inputSchema: {
+        type: 'object',
+        properties: {
+          steps: {
+            type: 'array',
+            items: {
+              type: 'object',
+              properties: {
+                ref: { type: 'string' },
+                action: {
+                  type: 'string',
+                  enum: [
+                    'press',
+                    'setValue',
+                    'clear',
+                    'setChecked',
+                    'toggle',
+                    'choose',
+                    'close',
+                  ],
+                },
+                args: { type: 'array' },
+              },
+              required: ['ref', 'action'],
+            },
+          },
+        },
+        required: ['steps'],
+      },
+      async execute(input) {
+        const steps = Array.isArray(input.steps)
+          ? (input.steps as AgentStep[])
+          : [];
+        return reply(await agent.act({ steps }));
+      },
+    },
+    {
+      name: `${prefix}_undo`,
+      description: `Put back the value of the last change made with ${prefix}_act.`,
+      inputSchema: { type: 'object', properties: {} },
+      async execute() {
+        return reply(await agent.undo());
+      },
+    },
+  ];
+  for (const tool of tools) context.registerTool(tool);
+  return () => {
+    for (const tool of tools) context.unregisterTool?.(tool.name);
+  };
+}
