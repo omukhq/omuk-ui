@@ -4,6 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Added
+
+- Docs for AI agents in the package: `agent-docs/index.md` and one file for each component, with its import,
+  examples, props, keys and notes. The site serves them at `/agent-docs/` and the index at `/llms.txt`.
+  `omuk init` prints a line for the app's `AGENTS.md`.
+
 ## [1.0.0-alpha.33] - 2026-11-28
 
 ### Changed

@@ -28,7 +28,8 @@
     "dev": "bun --cwd site dev",
     "registry": "bun scripts/registry.ts",
     "cli": "bun run --cwd cli build",
-    "test": "bun test && bun test ./scripts ./cli",
+    "agent-docs": "bun run --cwd site agent-docs",
+    "test": "bun test && bun test ./scripts ./cli && bun run --cwd site agent-docs --check",
     "typecheck": "tsc --noEmit -p .",
     "lint": "biome check",
     "format": "biome format --write",
@@ -44,6 +45,7 @@
     "!src/**/*.test.ts",
     "!src/**/*.test.tsx",
     "cli/dist/omuk.js",
+    "agent-docs",
     "CHANGELOG.md"
   ],
   "publishConfig": {

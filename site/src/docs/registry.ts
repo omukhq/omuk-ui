@@ -97,7 +97,7 @@ export const DOCS: DocEntry[] = [
     group: 'Forms',
     file: 'input',
     description:
-      'A text field, 36 tall, with one edge, one focus ring and a red edge when it is invalid.',
+      'A text field, 32 tall, with one edge, one focus ring and a red edge when it is invalid.',
     load: () => import('./pages/input'),
   },
   {

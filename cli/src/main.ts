@@ -230,6 +230,10 @@ Add these lines to your Tailwind stylesheet, after @import "tailwindcss"
   @import "<path to>/${design}/theme.css";
   @import "<path to>/${design}/fonts.css";
 
+For an AI agent, add this line to AGENTS.md (or CLAUDE.md):
+
+  Omuk UI components are in ${config.dir}. Docs for each: https://ui.omuk.dev/llms.txt
+
 Then add a component: omuk add button`);
 }
 
