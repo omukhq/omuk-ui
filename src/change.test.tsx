@@ -2,44 +2,12 @@
 // cancelled change keeps an uncontrolled component's value. The tests draw
 // each component in happy-dom, press it, cancel in the callback, and check
 // that nothing moved.
+// The DOM comes from scripts/test-dom.ts (bunfig.toml, test.preload).
 
-import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test';
-import { GlobalRegistrator } from '@happy-dom/global-registrator';
+import { afterEach, expect, test } from 'bun:test';
 import type { ReactNode } from 'react';
 import type { ChangeDetails } from './change';
 
-beforeAll(() => {
-  GlobalRegistrator.register();
-  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  stubPopover();
-});
-afterAll(() => GlobalRegistrator.unregister());
-
-/**
- * happy-dom has no popover API. The stub keeps an "open" mark on the
- * element and answers `:popover-open` from it, which is all popup.tsx asks.
- */
-function stubPopover() {
-  const open = new WeakSet<Element>();
-  const proto = HTMLElement.prototype as HTMLElement & Record<string, unknown>;
-  proto.showPopover = function showPopover(this: HTMLElement) {
-    open.add(this);
-  };
-  proto.hidePopover = function hidePopover(this: HTMLElement) {
-    open.delete(this);
-  };
-  const matches = Element.prototype.matches;
-  function patched(this: Element, selector: string): boolean {
-    if (selector === ':popover-open') return open.has(this);
-    return matches.call(this, selector);
-  }
-  Object.assign(Element.prototype, { matches: patched });
-  if (!('getAnimations' in Element.prototype)) {
-    Object.assign(Element.prototype, { getAnimations: () => [] });
-  }
-}
-
-// Loaded after the DOM exists: react-dom reads `window` when it loads.
 async function react() {
   const { act } = await import('react');
   const { createRoot } = await import('react-dom/client');

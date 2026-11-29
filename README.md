@@ -106,6 +106,43 @@ import { toast } from 'omuk-ui/sonner';
 
 There is no index file. Each component is a separate export (see `package.json`).
 
+### Let an AI agent use the page
+
+`omuk-ui/agent` lets an agent read the controls on the page and act on them, with no screenshots and no clicks by
+position. Load it only where an agent works: it is not in any component's bundle (3 KB compressed).
+
+```ts
+import { createAgent } from 'omuk-ui/agent';
+
+const agent = createAgent({
+  // The app decides: return false to refuse a step.
+  allow: (step) => !(step.action === 'press' && step.ref === 'Delete project'),
+});
+
+agent.snapshot();
+// [{ ref: 'Project name', role: 'textbox', value: 'Untitled', actions: ['setValue', 'clear'] },
+//  { ref: 'Region', role: 'combobox', value: 'Europe', actions: ['choose'] }, …]
+
+await agent.act({
+  steps: [
+    { ref: 'Project name', action: 'setValue', args: ['Atlas'] },
+    { ref: 'Region', action: 'choose', args: ['United States'] },
+    { ref: 'Save', action: 'press' },
+  ],
+});
+
+await agent.undo(); // puts back the last value the agent changed
+```
+
+- The bridge reads the page as a screen reader does (each control's name, role, value and state) and acts as a person
+  does (a click, typed text). It works with every component and with your own parts that have the right roles.
+- Each change callback gets `source: 'agent'` in its details, and can cancel the change.
+- Actions: `press`, `setValue`, `clear`, `setChecked`, `toggle`, `choose` (an option of a select or a combobox, or an
+  item of a menu) and `close` (a dialog). Each control in the snapshot lists the actions it takes.
+- `act` runs the steps in order and stops at the first one that fails. Each result says why it failed.
+- To reach the bridge from an agent that drives the browser, put it on the page in development, for example
+  `window.omukAgent = createAgent()`.
+
 ### Check your own parts
 
 `omuk-ui/a11y` has the checks that the kit runs on each component. Use them in your tests on the parts that you

@@ -2,39 +2,10 @@
 // happy-dom as an app would use it, closed and open, then read as a screen
 // reader would and driven with its keys. A component that loses a name, a
 // link between its parts or a key fails here.
+// The DOM comes from scripts/test-dom.ts (bunfig.toml, test.preload).
 
-import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test';
-import { GlobalRegistrator } from '@happy-dom/global-registrator';
+import { afterEach, expect, test } from 'bun:test';
 import type { ReactNode } from 'react';
-
-beforeAll(() => {
-  GlobalRegistrator.register();
-  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  stubPopover();
-});
-afterAll(() => GlobalRegistrator.unregister());
-
-/** happy-dom has no popover API: an "open" mark and `:popover-open`. */
-function stubPopover() {
-  const open = new WeakSet<Element>();
-  Object.assign(HTMLElement.prototype, {
-    showPopover(this: HTMLElement) {
-      open.add(this);
-    },
-    hidePopover(this: HTMLElement) {
-      open.delete(this);
-    },
-  });
-  const matches = Element.prototype.matches;
-  function patched(this: Element, selector: string): boolean {
-    if (selector === ':popover-open') return open.has(this);
-    return matches.call(this, selector);
-  }
-  Object.assign(Element.prototype, { matches: patched });
-  if (!('getAnimations' in Element.prototype)) {
-    Object.assign(Element.prototype, { getAnimations: () => [] });
-  }
-}
 
 let unmount: (() => Promise<void>) | null = null;
 afterEach(async () => {

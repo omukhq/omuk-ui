@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ### Added
 
+- `omuk-ui/agent`: `createAgent` lets an AI agent read the page's controls (`snapshot`) and act on them (`act`), with
+  an `allow` rule for the app and `undo` for the agent's changes. Each change has `source: 'agent'`. It reads the
+  page as a screen reader does, so no component carries code for it.
+
 - `omuk-ui/a11y`: `checkA11y` and `checkKeys`, the checks for the keyboard and the screen reader that the kit runs on
   each component (names, references, states, Tab stops, popups, errors, arrow keys). Use them on your own parts.
 

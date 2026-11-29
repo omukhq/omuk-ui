@@ -80,7 +80,7 @@ function describe(element: Element) {
 }
 
 /** Not seen by a screen reader: hidden, inert, or under aria-hidden. */
-function isHidden(element: Element) {
+export function isHidden(element: Element) {
   return (
     element.closest('[hidden], [inert], [aria-hidden=true]') !== null ||
     (element instanceof HTMLDialogElement && !element.open)

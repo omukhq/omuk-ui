@@ -1,20 +1,13 @@
 // useSelection in a table (a checkbox in each row) and in a list (a
 // listbox of ListRows), drawn in happy-dom and driven with presses and keys.
+// The DOM comes from scripts/test-dom.ts (bunfig.toml, test.preload).
 
-import { afterAll, afterEach, beforeAll, expect, test } from 'bun:test';
-import { GlobalRegistrator } from '@happy-dom/global-registrator';
+import { afterEach, expect, test } from 'bun:test';
 import type { ReactNode } from 'react';
 import type { ChangeDetails } from './change';
 
-beforeAll(() => {
-  GlobalRegistrator.register();
-  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-});
-afterAll(() => GlobalRegistrator.unregister());
-
 const IDS = ['a', 'b', 'c', 'd'];
 
-// Loaded after the DOM exists: react-dom reads `window` when it loads.
 async function kit() {
   const { act } = await import('react');
   const { createRoot } = await import('react-dom/client');

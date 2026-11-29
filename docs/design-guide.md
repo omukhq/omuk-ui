@@ -162,6 +162,10 @@ The automatic checks do not replace steps 2 and 3. They catch these problems:
 ## Technical note
 
 - `package.json` lists one export for each file. Add the export with the file.
+- Agents: `agent.ts` reads the page with the names and roles of `a11y.ts` and acts with real events. A component
+  that passes the a11y checks works with the bridge: do not add agent code to a component.
+- Tests: one DOM (happy-dom) for the whole run, from `scripts/test-dom.ts` (`bunfig.toml`, `test.preload`). A test
+  file must not register its own: react-dom keeps the first window it finds.
 - Keys: `keys.ts` has `moveIndex` (the arrow keys, Home and End in a list) and `typeahead` (type to find). Menu,
   Select, Tabs, Radio group, Segmented, Combobox and Command use them. A new list must use them too. Calendar is a
   grid and keeps its own keys.

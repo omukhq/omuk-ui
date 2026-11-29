@@ -52,6 +52,7 @@
   },
   "exports": {
     "./a11y": "./src/a11y.ts",
+    "./agent": "./src/agent.ts",
     "./alert-dialog": "./src/alert-dialog.tsx",
     "./avatar": "./src/avatar.tsx",
     "./badge": "./src/badge.tsx",
