@@ -224,6 +224,10 @@ All eight features are done. They are in `main` since 2026-11-30, through pull r
 | 7 | Browser tools for agents (WebMCP) | `exposeAgent` in `omuk-ui/agent` |
 | 8 | Find in page opens hidden content | TabsContent `hiddenUntilFound` |
 
+The website ui.omuk.dev shows these features. Cloudflare hosts the website since 2026-11-30 (pull request 14).
+Each push to `main` builds and deploys the website. The website also gives the docs for agents at `/llms.txt`
+and `/agent-docs/`.
+
 These checks are still open:
 
 - Test the selection, the Combobox list and the tab panels with VoiceOver.
@@ -251,3 +255,6 @@ These checks are still open:
   only (the Baseline rule in `CLAUDE.md`).
 - Feature 8: the hidden state is `hidden="until-found"` with the `beforematch` event. Check its Baseline status
   before the work.
+- Website: Cloudflare Workers static assets (`site/wrangler.jsonc`, custom domain `ui.omuk.dev`). Workers Builds
+  runs `bun run build` and `npx wrangler deploy` in `site/` on each push to `main`. The first build (commit
+  `e9702af`) deployed version `9a058a95`.
