@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+## [1.0.0-alpha.34] - 2026-12-01
+
 ### Added
 
 - `omuk-ui/change`: one shape for the details that every change callback gets (`reason`, `event`, `source`,
