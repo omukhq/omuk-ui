@@ -4,6 +4,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+## [1.0.0-alpha.35] - 2026-12-12
+
+### Fixed
+
+- Avatar: the picture loads with no referrer (`referrerPolicy="no-referrer"`). Google refused a profile picture
+  (`lh3.googleusercontent.com`) that came with the page's address, so the avatar showed a broken image.
+
 ## [1.0.0-alpha.34] - 2026-12-01
 
 ### Added

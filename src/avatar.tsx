@@ -106,7 +106,15 @@ function Avatar({
       {...props}
     >
       {src ? (
-        <img src={src} alt="" className="size-full object-cover" />
+        // No referrer: Google refuses a profile picture
+        // (lh3.googleusercontent.com) when the page's address comes with
+        // the request, and a picture needs no page address.
+        <img
+          src={src}
+          alt=""
+          referrerPolicy="no-referrer"
+          className="size-full object-cover"
+        />
       ) : size === 'sm' && typeof children === 'string' ? (
         // 16 holds one letter: the first of the initials (owner, 18 Nov 2026).
         firstLetter(children)

@@ -1,11 +1,11 @@
 # Omuk UI, for agents
 
-React 19 components and design tokens for Tailwind CSS 4, built on native HTML. Version 1.0.0-alpha.33.
+React 19 components and design tokens for Tailwind CSS 4, built on native HTML. Version 1.0.0-alpha.35.
 One file below for each component: its import, examples, props, keys and notes.
 
 ## Set up
 
-Install the package (`bun add omuk-ui@1.0.0-alpha.33`), or copy components into the app with `npx omuk-ui add <name>`.
+Install the package (`bun add omuk-ui@1.0.0-alpha.35`), or copy components into the app with `npx omuk-ui add <name>`.
 Load the tokens and fonts in the main stylesheet:
 
 ```css
