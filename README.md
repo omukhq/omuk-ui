@@ -297,14 +297,16 @@ Each release is a Git tag and the same version on npm. The version in `package.j
 
 To release:
 
-1. Run `bun run check`.
-2. Set the new version in `package.json` and add its section to `CHANGELOG.md`.
-3. Commit, then tag the commit `v<version>`.
-4. Push the commit and the tag.
-5. Run `bun publish --auth-type=web`, and approve the staged version on npmjs.com. It publishes with the `alpha`
-   dist-tag (`publishConfig` in `package.json`). It builds the `omuk` command first (`prepublishOnly`), which ships
-   inside the package; `cli/` is not published on its own (`"private": true`).
-6. Run `bun scripts/update-apps.ts` to move the apps that use Omuk UI to the new version. Run it with `--dry-run`
+1. Write the release's notes under `## [Unreleased]` in `CHANGELOG.md`, and commit them.
+2. Run `bun run release <version>` on `main` (for example `bun run release 1.0.0-alpha.36`). It sets the version
+   in `package.json`, moves the Unreleased notes under the version, makes the agent docs again, runs
+   `bun run check`, commits, tags `v<version>` and pushes (`scripts/release.ts`).
+3. GitHub publishes the tag to npm (`.github/workflows/publish.yml`, the Actions tab shows the run). It uses npm
+   Trusted Publishing: npm trusts that workflow (the package's settings on npmjs.com), so no npm token is kept
+   anywhere, and the package gets a provenance statement. It publishes with the `alpha` dist-tag
+   (`publishConfig` in `package.json`). It builds the `omuk` command first (`prepublishOnly`), which ships inside
+   the package; `cli/` is not published on its own (`"private": true`).
+4. Run `bun scripts/update-apps.ts` to move the apps that use Omuk UI to the new version. Run it with `--dry-run`
    first to see what it will do. For each app's repo, it:
    - makes a branch;
    - sets the version and runs `bun install`;

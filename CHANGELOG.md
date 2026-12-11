@@ -4,6 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Changed
+
+- Releases publish from GitHub with npm Trusted Publishing and a provenance statement. `bun run release <version>`
+  makes the release commit and its tag; the tag starts the publish. Version 1.0.0-alpha.35 was tagged but never
+  published to npm: this version holds its Avatar fix.
+
 ## [1.0.0-alpha.35] - 2026-12-12
 
 ### Fixed
