@@ -3,7 +3,7 @@
 Alerts, dialogs and drawers opened from code. `open` gives the answer as a promise, and an alert stays open while its action runs.
 
 ```ts
-import { PromptProvider } from 'omuk-ui/prompt';
+import { preloadPrompts, PromptProvider } from 'omuk-ui/prompt';
 ```
 
 Source: `src/prompt.tsx`. Page: https://ui.omuk.dev/docs/prompt

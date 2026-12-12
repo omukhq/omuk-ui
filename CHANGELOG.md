@@ -4,6 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Added
+
+- `preloadPrompts()` (`omuk-ui/prompt`): loads the prompts' dialog and drawer code before a prompt opens. Load it
+  with a prompt's content in a click, so the click's loader covers both and the prompt shows as soon as it opens.
+  Before, the first prompt of a page waited for that code after the app's loader had stopped.
+
 ## [1.0.0-alpha.36] - 2026-12-11
 
 ### Changed

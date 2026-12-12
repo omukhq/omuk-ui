@@ -47,6 +47,19 @@ function loadViews(): Promise<Views> {
   return loading;
 }
 
+/**
+ * Loads the prompts' dialog and drawer code now, before a prompt opens. An
+ * app that loads a prompt's content in a click (a form's code) loads this
+ * with it, in the same wait: the click's loader then covers both, and the
+ * prompt shows the moment it opens.
+ *
+ *   const [{ RenameForm }] = await Promise.all([import('./rename-form'), preloadPrompts()]);
+ *   void prompt.open({ type: 'modal', title: 'Rename', content: … });
+ */
+export async function preloadPrompts(): Promise<void> {
+  await loadViews();
+}
+
 function subscribeViews(listener: () => void) {
   listeners.add(listener);
   return () => listeners.delete(listener);
