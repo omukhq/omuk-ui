@@ -60,7 +60,7 @@ function DialogContent({
       <DialogOverlay />
       <ModalPopup
         data-slot="dialog-content"
-        className={cn(MODAL, 'max-w-md', className)}
+        className={cn(MODAL, 'max-w-lg', className)}
         {...props}
       >
         {children}

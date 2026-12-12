@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Changed
+
+- A dialog is a little wider by default: `max-w-lg` (32rem), not `max-w-md` (28rem). A form in it had room for
+  little more than its fields. A `className` with its own `max-w-*` still sets the width.
+
 ## [1.0.0-alpha.37] - 2026-12-12
 
 ### Added
