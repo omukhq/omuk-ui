@@ -4,6 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Fixed
+
+- Tooltip: it opens again on hover and keyboard focus. It read its trigger from the native event's
+  `currentTarget`, which is React's root (the document, in a Next.js app) or null after the hover wait, and threw
+  `trigger?.getAttribute is not a function`. It now asks its own trigger element.
+
 ## [1.0.0-alpha.39] - 2026-12-13
 
 ### Added

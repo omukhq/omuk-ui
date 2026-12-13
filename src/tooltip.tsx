@@ -174,9 +174,11 @@ function TooltipTrigger({
   }
   const group = timing?.group;
   function show(event: Event) {
-    const trigger = event.currentTarget as HTMLElement | null;
+    // The trigger itself, not the event's currentTarget: React hands over
+    // the native event, whose currentTarget is React's root (the document,
+    // in a Next.js app) or null once the hover wait has passed.
     // Its own menu or popover is open: the name would cover it.
-    if (trigger?.getAttribute('aria-expanded') === 'true') return;
+    if (own.current?.getAttribute('aria-expanded') === 'true') return;
     if (group) {
       // The one before, open or fading out, goes at once.
       if (group.last && group.last !== tooltip.member) {
