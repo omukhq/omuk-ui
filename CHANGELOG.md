@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+## [1.0.0-alpha.40] - 2026-12-13
+
 ### Fixed
 
 - Tooltip: it opens again on hover and keyboard focus. It read its trigger from the native event's
