@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+## [1.0.0-alpha.39] - 2026-12-13
+
 ### Added
 
 - Loading bar (`omuk-ui/loading-bar`): a thin bar at the window's top while a click waits (a link to a page, a menu
