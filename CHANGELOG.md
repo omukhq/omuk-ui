@@ -4,6 +4,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Added
+
+- Loading bar (`omuk-ui/loading-bar`): a thin bar at the window's top while a click waits (a link to a page, a menu
+  item, a key). `whileBusy(promise)` shows it until the promise settles; `<LoadingBar />` draws it, one in each
+  layout. It creeps on as nextjs-toploader's does, then fills and fades; a wait under 150 ms shows nothing. Its CSS
+  is the `loading-bar` utility in `theme.css`. From Markpad, where links, menus and commands use it.
+
 ## [1.0.0-alpha.38] - 2026-12-12
 
 ### Changed

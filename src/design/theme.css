@@ -475,6 +475,62 @@
     animation: none;
   }
 }
+/* The loading bar (loading-bar.tsx): a thin accent bar across the window's
+   top, as nextjs-toploader draws it. Its value creeps on, then fills; the
+   value slides to each step in 200 ms, and the full bar stays 200 ms, then
+   fades in 200 ms. It fades in after 150 ms, so a fast load shows nothing.
+   Fixed, so it moves nothing. Reduced motion: the value jumps. */
+@keyframes loading-bar-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes loading-bar-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@utility loading-bar {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 100;
+  display: block;
+  width: 100%;
+  height: --spacing(0.5);
+  appearance: none;
+  border: 0;
+  pointer-events: none;
+  background: transparent;
+  animation: loading-bar-in 150ms 150ms ease-out both;
+  &[data-done] {
+    animation: loading-bar-out 200ms 200ms linear both;
+  }
+  &::-webkit-progress-bar {
+    background: transparent;
+  }
+  &::-webkit-progress-value {
+    background-color: var(--color-accent);
+    transition: inline-size 200ms ease;
+  }
+  &::-moz-progress-bar {
+    background-color: var(--color-accent);
+    transition: inline-size 200ms ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &::-webkit-progress-value,
+    &::-moz-progress-bar {
+      transition: none;
+    }
+  }
+}
+
 /* The spinner (spinner.tsx): the ring turns, and the arc grows, travels
    and shrinks, as the SVG animation it had. Reduced motion: the ring turns
    slowly, the arc stays still (Modern Web Guidance, spinner: slower, not

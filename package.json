@@ -80,6 +80,7 @@
     "./input-otp": "./src/input-otp.tsx",
     "./label": "./src/label.tsx",
     "./list-row": "./src/list-row.tsx",
+    "./loading-bar": "./src/loading-bar.tsx",
     "./menu": "./src/menu.tsx",
     "./modal": "./src/modal.tsx",
     "./option-text": "./src/option-text.tsx",

@@ -89,6 +89,7 @@ The classes take these names: `bg-<colour>`, `text-<colour>`, `border-<colour>`,
 
 - [Toast](toast.md): A short message at the bottom of the window. Up to three in a stack; an error stays until it is closed. `import { Toaster, toast } from 'omuk-ui/sonner';`
 - [Spinner](spinner.md): Work in progress, in a known place: a button, a save state, a block. `import { Spinner } from 'omuk-ui/spinner';`
+- [Loading bar](loading-bar.md): A thin bar at the window’s top while a click waits: a link to a page, a menu item, a key. `import { LoadingBar, whileBusy } from 'omuk-ui/loading-bar';`
 - [Skeleton](skeleton.md): The shape of the content while it loads, so the page does not move when it comes. `import { Skeleton } from 'omuk-ui/skeleton';`
 - [Status](status.md): A word and a dot in one colour: live, check this, failed. `import { Status } from 'omuk-ui/status';`
 

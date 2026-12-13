@@ -319,6 +319,16 @@ export const DOCS: DocEntry[] = [
       'Work in progress, in a known place: a button, a save state, a block.',
   },
   {
+    slug: 'loading-bar',
+    name: 'Loading bar',
+    group: 'Feedback',
+    file: 'loading-bar',
+    imports: 'LoadingBar, whileBusy',
+    load: () => import('./pages/loading-bar'),
+    description:
+      'A thin bar at the window’s top while a click waits: a link to a page, a menu item, a key.',
+  },
+  {
     slug: 'skeleton',
     name: 'Skeleton',
     group: 'Feedback',
