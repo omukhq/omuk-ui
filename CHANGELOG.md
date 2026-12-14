@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+## [1.0.0-alpha.42] - 2026-12-14
+
 ### Changed (breaking)
 
 - The npm package is `@omuk/ui`. `omuk-ui` gets no new versions. Imports are `@omuk/ui/…` (`@omuk/ui/button`), and
