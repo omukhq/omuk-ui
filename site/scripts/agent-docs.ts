@@ -4,7 +4,7 @@
 //   agent-docs/index.md      every component, its import, and the setup
 //   agent-docs/<slug>.md     one page: its examples, props, keys and notes
 //
-// The package ships agent-docs/ (node_modules/omuk-ui/agent-docs/). The
+// The package ships agent-docs/ (node_modules/@omuk/ui/agent-docs/). The
 // site serves the same files at /agent-docs/ and the index at /llms.txt,
 // for apps that copy components with the omuk command.
 //
@@ -145,9 +145,9 @@ function exportsOf(file: string) {
 
 function fullImport(file: string) {
   const names = exportsOf(file);
-  const line = `import { ${names.join(', ')} } from 'omuk-ui/${file}';`;
+  const line = `import { ${names.join(', ')} } from '@omuk/ui/${file}';`;
   if (line.length <= 100) return line;
-  return `import {\n${names.map((name) => `  ${name},`).join('\n')}\n} from 'omuk-ui/${file}';`;
+  return `import {\n${names.map((name) => `  ${name},`).join('\n')}\n} from '@omuk/ui/${file}';`;
 }
 
 /** The token names in theme.css, for the classes an agent may use. */
@@ -218,33 +218,33 @@ One file below for each component: its import, examples, props, keys and notes.
 
 ## Set up
 
-Install the package (\`bun add omuk-ui@${pkg.version}\`), or copy components into the app with \`npx omuk-ui add <name>\`.
+Install the package (\`bun add @omuk/ui@${pkg.version}\`), or copy components into the app with \`npx @omuk/ui add <name>\`.
 Load the tokens and fonts in the main stylesheet:
 
 \`\`\`css
 @import "tailwindcss";
-@import "../node_modules/omuk-ui/src/design/theme.css";
-@import "../node_modules/omuk-ui/src/design/fonts.css";
-@source "../node_modules/omuk-ui/src";
+@import "../node_modules/@omuk/ui/src/design/theme.css";
+@import "../node_modules/@omuk/ui/src/design/fonts.css";
+@source "../node_modules/@omuk/ui/src";
 \`\`\`
 
 ## Rules
 
-- Import each component from its own path: \`import { Button } from 'omuk-ui/button'\`. There is no index file.
+- Import each component from its own path: \`import { Button } from '@omuk/ui/button'\`. There is no index file.
   Components copied with \`omuk add\` import from the app's folder instead (for example \`@/components/ui/button\`).
 - Style with the token classes below and Tailwind's spacing and size scale (\`gap-2\`, \`p-4\`, \`max-w-md\`). Write no
   hex, RGB, pixel or font-name value, and no arbitrary value (\`[…]\`) without a token in it.
 - A component is controlled with \`value\` and \`onValueChange\` (\`checked\`, \`open\`), or keeps its own state with
-  \`defaultValue\`. Each change callback gets the details as its second argument (\`omuk-ui/change\`): \`reason\`,
+  \`defaultValue\`. Each change callback gets the details as its second argument (\`@omuk/ui/change\`): \`reason\`,
   \`event\`, \`source\` (\`user\`, \`code\` or \`agent\`) and \`cancel()\`, which keeps the old value.
-- To select many rows or list items, use \`useSelection\` (\`omuk-ui/selection\`), not your own click handlers.
-- To check a part you built for the keyboard and a screen reader, use \`checkA11y\` and \`checkKeys\` (\`omuk-ui/a11y\`)
+- To select many rows or list items, use \`useSelection\` (\`@omuk/ui/selection\`), not your own click handlers.
+- To check a part you built for the keyboard and a screen reader, use \`checkA11y\` and \`checkKeys\` (\`@omuk/ui/a11y\`)
   in its tests.
-- To drive a page yourself, ask for the agent bridge (\`omuk-ui/agent\`): \`snapshot()\` lists the controls, and
+- To drive a page yourself, ask for the agent bridge (\`@omuk/ui/agent\`): \`snapshot()\` lists the controls, and
   \`act()\` runs actions on them by name, with no screenshots.
 - A \`Button\` is \`type="button"\` unless you set \`type="submit"\`.
-- In a form, put each control in a \`Field\` with a \`FieldLabel\` (\`omuk-ui/field\`).
-- A modal or a confirmation goes through \`usePrompt\` (\`omuk-ui/prompt\`), not Dialog in a feature.
+- In a form, put each control in a \`Field\` with a \`FieldLabel\` (\`@omuk/ui/field\`).
+- A modal or a confirmation goes through \`usePrompt\` (\`@omuk/ui/prompt\`), not Dialog in a feature.
 
 ## Tokens
 

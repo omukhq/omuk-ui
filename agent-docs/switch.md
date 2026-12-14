@@ -3,7 +3,7 @@
 A setting that takes effect at once: on or off, with no Save button.
 
 ```ts
-import { Switch } from 'omuk-ui/switch';
+import { Switch } from '@omuk/ui/switch';
 ```
 
 Source: `src/switch.tsx`. Page: https://ui.omuk.dev/docs/switch
@@ -13,8 +13,8 @@ Source: `src/switch.tsx`. Page: https://ui.omuk.dev/docs/switch
 A switch acts at once: save the change in onCheckedChange, with no Save button. Off, it looks like an empty checkbox; on, the knob grows, slides and shows a tick.
 
 ```tsx
-import { Label } from 'omuk-ui/label';
-import { Switch } from 'omuk-ui/switch';
+import { Label } from '@omuk/ui/label';
+import { Switch } from '@omuk/ui/switch';
 import { useId, useState } from 'react';
 
 export default function SwitchBasic() {
@@ -42,8 +42,8 @@ import {
   FieldDescription,
   FieldGroup,
   FieldLabel,
-} from 'omuk-ui/field';
-import { Switch } from 'omuk-ui/switch';
+} from '@omuk/ui/field';
+import { Switch } from '@omuk/ui/switch';
 import { useId } from 'react';
 
 const SETTINGS = [
@@ -92,8 +92,8 @@ export default function SwitchSettings() {
 The default track is 44 by 24; sm is 36 by 20, for a row in a table. Disabled has the hover fill, a thin edge and a pale knob, and a Label after it turns muted.
 
 ```tsx
-import { Label } from 'omuk-ui/label';
-import { Switch } from 'omuk-ui/switch';
+import { Label } from '@omuk/ui/label';
+import { Switch } from '@omuk/ui/switch';
 import { useId } from 'react';
 
 export default function SwitchStates() {

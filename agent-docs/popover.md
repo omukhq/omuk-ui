@@ -11,7 +11,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from 'omuk-ui/popover';
+} from '@omuk/ui/popover';
 ```
 
 Source: `src/popover.tsx`. Page: https://ui.omuk.dev/docs/popover
@@ -21,8 +21,7 @@ Source: `src/popover.tsx`. Page: https://ui.omuk.dev/docs/popover
 A title, a description and a ×. The title and the description name the panel for a screen reader. The panel pads nothing itself: its content does.
 
 ```tsx
-import { InfoIcon } from 'lucide-react';
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import {
   Popover,
   PopoverClose,
@@ -31,7 +30,8 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from 'omuk-ui/popover';
+} from '@omuk/ui/popover';
+import { InfoIcon } from 'lucide-react';
 
 export default function PopoverDetails() {
   return (
@@ -67,16 +67,16 @@ export default function PopoverDetails() {
 The focus goes to the first field when it opens. With open and onOpenChange, the form closes the popover when it is sent.
 
 ```tsx
-import { PencilIcon } from 'lucide-react';
-import { Button } from 'omuk-ui/button';
-import { Input } from 'omuk-ui/input';
-import { Label } from 'omuk-ui/label';
+import { Button } from '@omuk/ui/button';
+import { Input } from '@omuk/ui/input';
+import { Label } from '@omuk/ui/label';
 import {
   Popover,
   PopoverContent,
   PopoverTitle,
   PopoverTrigger,
-} from 'omuk-ui/popover';
+} from '@omuk/ui/popover';
+import { PencilIcon } from 'lucide-react';
 import { type FormEvent, useState } from 'react';
 
 export default function PopoverRename() {

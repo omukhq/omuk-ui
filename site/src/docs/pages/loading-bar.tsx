@@ -5,7 +5,7 @@ import menuItemSource from '../examples/loading-bar/menu-item.tsx?raw';
 // An app's Link, as text: it wraps the router's own Link, which this site
 // does not have. `pageShown()` stands for the router's word that the new
 // page shows.
-const LINK_SOURCE = `import { whileBusy } from 'omuk-ui/loading-bar';
+const LINK_SOURCE = `import { whileBusy } from '@omuk/ui/loading-bar';
 
 // In Next.js: a promise the next page's commit resolves.
 // In TanStack Router: router.load().

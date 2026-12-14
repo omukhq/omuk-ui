@@ -1,4 +1,4 @@
-# Publishes omuk-ui to npm when a release tag (v1.2.3) is pushed.
+# Publishes @omuk/ui to npm when a release tag (v1.2.3) is pushed.
 # `bun run release <version>` makes the tag (scripts/release.ts).
 #
 # npm Trusted Publishing: npm trusts this workflow of this repo (set on

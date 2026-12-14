@@ -3,7 +3,7 @@
 A text field for several lines. It grows with its text, down and never sideways.
 
 ```ts
-import { Textarea } from 'omuk-ui/textarea';
+import { Textarea } from '@omuk/ui/textarea';
 ```
 
 Source: `src/textarea.tsx`. Page: https://ui.omuk.dev/docs/textarea
@@ -13,8 +13,8 @@ Source: `src/textarea.tsx`. Page: https://ui.omuk.dev/docs/textarea
 It starts 64 tall, about two lines, and grows with its text, down and never sideways. Add a line to see it grow.
 
 ```tsx
-import { Label } from 'omuk-ui/label';
-import { Textarea } from 'omuk-ui/textarea';
+import { Label } from '@omuk/ui/label';
+import { Textarea } from '@omuk/ui/textarea';
 import { useId } from 'react';
 
 export default function TextareaBasic() {
@@ -39,8 +39,8 @@ export default function TextareaBasic() {
 Set aria-invalid, as on an input: the edge turns red. Link the hint with aria-describedby, so a screen reader reads the count too.
 
 ```tsx
-import { Label } from 'omuk-ui/label';
-import { Textarea } from 'omuk-ui/textarea';
+import { Label } from '@omuk/ui/label';
+import { Textarea } from '@omuk/ui/textarea';
 import { useId, useState } from 'react';
 
 const LIMIT = 80;
@@ -78,7 +78,7 @@ export default function TextareaInvalid() {
 A long line with no space in it, such as a key, wraps at any character and keeps the field in its container. Disabled has the hover fill and muted text.
 
 ```tsx
-import { Textarea } from 'omuk-ui/textarea';
+import { Textarea } from '@omuk/ui/textarea';
 
 export default function TextareaStates() {
   return (

@@ -3,7 +3,7 @@
 A line between groups of content, across or down.
 
 ```ts
-import { Separator } from 'omuk-ui/separator';
+import { Separator } from '@omuk/ui/separator';
 ```
 
 Source: `src/separator.tsx`. Page: https://ui.omuk.dev/docs/separator
@@ -13,7 +13,7 @@ Source: `src/separator.tsx`. Page: https://ui.omuk.dev/docs/separator
 A 1-wide line in the border colour, the full width of its box, between two groups.
 
 ```tsx
-import { Separator } from 'omuk-ui/separator';
+import { Separator } from '@omuk/ui/separator';
 
 export default function SeparatorHorizontal() {
   return (
@@ -39,7 +39,7 @@ export default function SeparatorHorizontal() {
 A vertical separator stretches to the height of its row. Give the row a height, or let its tallest item set one.
 
 ```tsx
-import { Separator } from 'omuk-ui/separator';
+import { Separator } from '@omuk/ui/separator';
 
 export default function SeparatorVertical() {
   return (

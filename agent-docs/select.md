@@ -14,7 +14,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from 'omuk-ui/select';
+} from '@omuk/ui/select';
 ```
 
 Source: `src/select.tsx`. Page: https://ui.omuk.dev/docs/select
@@ -24,14 +24,14 @@ Source: `src/select.tsx`. Page: https://ui.omuk.dev/docs/select
 Give the options to items too: the trigger then shows the chosen option’s label, and typing finds an option by it.
 
 ```tsx
-import { Label } from 'omuk-ui/label';
+import { Label } from '@omuk/ui/label';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from 'omuk-ui/select';
+} from '@omuk/ui/select';
 import { useId, useState } from 'react';
 
 const REGIONS = [
@@ -77,7 +77,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from 'omuk-ui/select';
+} from '@omuk/ui/select';
 
 const ZONES = [
   {

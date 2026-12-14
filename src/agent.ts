@@ -12,7 +12,7 @@
 // carries any code for it. Each action runs inside withSource('agent'):
 // each change callback gets `source: 'agent'` in its details, and can
 // cancel the change. Load it only where an agent works: it is its own
-// export (omuk-ui/agent), in no component's bundle.
+// export (@omuk/ui/agent), in no component's bundle.
 
 import { accessibleName, isHidden } from './a11y';
 import { withSource } from './change';

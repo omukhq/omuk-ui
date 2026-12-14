@@ -1,10 +1,4 @@
-import {
-  ChevronDownIcon,
-  CopyIcon,
-  PencilIcon,
-  Trash2Icon,
-} from 'lucide-react';
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -12,7 +6,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from 'omuk-ui/dropdown-menu';
+} from '@omuk/ui/dropdown-menu';
+import {
+  ChevronDownIcon,
+  CopyIcon,
+  PencilIcon,
+  Trash2Icon,
+} from 'lucide-react';
 
 export default function DropdownMenuActions() {
   return (

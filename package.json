@@ -1,5 +1,5 @@
 {
-  "name": "omuk-ui",
+  "name": "@omuk/ui",
   "version": "1.0.0-alpha.41",
   "license": "MIT",
   "type": "module",

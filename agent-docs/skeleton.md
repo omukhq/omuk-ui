@@ -3,7 +3,7 @@
 The shape of the content while it loads, so the page does not move when it comes.
 
 ```ts
-import { Skeleton } from 'omuk-ui/skeleton';
+import { Skeleton } from '@omuk/ui/skeleton';
 ```
 
 Source: `src/skeleton.tsx`. Page: https://ui.omuk.dev/docs/skeleton
@@ -13,8 +13,8 @@ Source: `src/skeleton.tsx`. Page: https://ui.omuk.dev/docs/skeleton
 Press Reload. Each bar has the size of the text it stands for: h-5 for a line of small text, h-4 for extra small. The card keeps its size, so nothing below it moves when the content comes.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
-import { Skeleton } from 'omuk-ui/skeleton';
+import { Button } from '@omuk/ui/button';
+import { Skeleton } from '@omuk/ui/skeleton';
 import { useState } from 'react';
 
 function wait(ms: number) {
@@ -73,8 +73,8 @@ export default function SkeletonCard() {
 A row keeps its final height, and the bars change width from row to row. Show about as many rows as the page will hold.
 
 ```tsx
-import { Skeleton } from 'omuk-ui/skeleton';
-import { cn } from 'omuk-ui/utils';
+import { Skeleton } from '@omuk/ui/skeleton';
+import { cn } from '@omuk/ui/utils';
 
 // One width for each row's name, so the list does not look like a grid.
 const NAME_WIDTHS = ['w-40', 'w-28', 'w-36'];

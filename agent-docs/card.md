@@ -11,7 +11,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from 'omuk-ui/card';
+} from '@omuk/ui/card';
 ```
 
 Source: `src/card.tsx`. Page: https://ui.omuk.dev/docs/card
@@ -21,7 +21,7 @@ Source: `src/card.tsx`. Page: https://ui.omuk.dev/docs/card
 A settings group: the title and what it changes, the field, and the actions. A footer with border-t keeps a gap to its line.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import {
   Card,
   CardContent,
@@ -29,9 +29,9 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from 'omuk-ui/card';
-import { Input } from 'omuk-ui/input';
-import { Label } from 'omuk-ui/label';
+} from '@omuk/ui/card';
+import { Input } from '@omuk/ui/input';
+import { Label } from '@omuk/ui/label';
 import { useId, useState } from 'react';
 
 export default function CardSettings() {
@@ -72,14 +72,14 @@ export default function CardSettings() {
 CardAction puts something small at the header’s right end: a period, a menu button. The value is large, with tabular digits; the change says in words what it is compared with.
 
 ```tsx
-import { TrendingDownIcon, TrendingUpIcon } from 'lucide-react';
 import {
   Card,
   CardAction,
   CardContent,
   CardHeader,
   CardTitle,
-} from 'omuk-ui/card';
+} from '@omuk/ui/card';
+import { TrendingDownIcon, TrendingUpIcon } from 'lucide-react';
 
 const STATS = [
   { label: 'Visitors', value: '12,480', change: 8, period: 'last week' },

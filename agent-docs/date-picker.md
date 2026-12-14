@@ -3,7 +3,7 @@
 One field for a day, a day and a time, a range or a time. The parts are typed in the language’s order; a calendar opens from the field.
 
 ```ts
-import { DatePicker } from 'omuk-ui/date-picker';
+import { DatePicker } from '@omuk/ui/date-picker';
 ```
 
 Source: `src/date-picker.tsx`. Page: https://ui.omuk.dev/docs/date-picker
@@ -13,7 +13,7 @@ Source: `src/date-picker.tsx`. Page: https://ui.omuk.dev/docs/date-picker
 The value is ISO text, such as 2026-12-04. Type the parts in the language’s order, step them with the arrow keys, or open the calendar from the button in the field.
 
 ```tsx
-import { DatePicker } from 'omuk-ui/date-picker';
+import { DatePicker } from '@omuk/ui/date-picker';
 import { useState } from 'react';
 
 export default function DatePickerDay() {
@@ -35,7 +35,7 @@ export default function DatePickerDay() {
 With granularity set to minute, the field adds the hour and the minute, and the value becomes 2026-12-01T09:30. The calendar stays open after a pick, so the time can follow.
 
 ```tsx
-import { DatePicker } from 'omuk-ui/date-picker';
+import { DatePicker } from '@omuk/ui/date-picker';
 import { useState } from 'react';
 
 export default function DatePickerDayAndTime() {
@@ -67,7 +67,7 @@ import {
   type DatePreset,
   type DateRange,
   useToday,
-} from 'omuk-ui/date-picker';
+} from '@omuk/ui/date-picker';
 import { useState } from 'react';
 
 /** A day as ISO text ("2026-11-18"), in the browser's time zone. */
@@ -125,7 +125,7 @@ export default function DatePickerRange() {
 In time mode, there is no calendar, and the value is 14:30. The hours are 12 or 24 by the language, or as hourCycle says. showClear adds a clear button while there is a value.
 
 ```tsx
-import { DatePicker } from 'omuk-ui/date-picker';
+import { DatePicker } from '@omuk/ui/date-picker';
 import { useState } from 'react';
 
 export default function DatePickerTime() {

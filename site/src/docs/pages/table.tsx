@@ -69,7 +69,7 @@ export default function TablePage() {
       </DocSection>
       <DocSection
         title="useSelection"
-        description="From omuk-ui/selection. It takes the props below and returns props to spread: rowProps(id) on a TableRow, checkboxProps(id) on its Checkbox, allProps() on the head’s Checkbox, statusProps() on the line that counts. It also returns value, count, isSelected(id), selectAll() and clear()."
+        description="From @omuk/ui/selection. It takes the props below and returns props to spread: rowProps(id) on a TableRow, checkboxProps(id) on its Checkbox, allProps() on the head’s Checkbox, statusProps() on the line that counts. It also returns value, count, isSelected(id), selectAll() and clear()."
       >
         <PropsTable
           rows={[

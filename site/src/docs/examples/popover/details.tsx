@@ -1,5 +1,4 @@
-import { InfoIcon } from 'lucide-react';
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import {
   Popover,
   PopoverClose,
@@ -8,7 +7,8 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from 'omuk-ui/popover';
+} from '@omuk/ui/popover';
+import { InfoIcon } from 'lucide-react';
 
 export default function PopoverDetails() {
   return (

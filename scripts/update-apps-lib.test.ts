@@ -16,6 +16,7 @@ describe('an install spec', () => {
       '1.0.0-alpha.18',
     ],
     ['1.0.0-alpha.27', '1.0.0-alpha.27'],
+    ['npm:@omuk/ui@1.0.0-alpha.42', '1.0.0-alpha.42'],
     ['npm:omuk-ui@1.0.0-alpha.31', '1.0.0-alpha.31'],
     ['npm:@omukhq/ui@1.0.0-alpha.30', '1.0.0-alpha.30'],
     ['github:omukhq/omuk-ui', null],
@@ -36,26 +37,38 @@ describe('an install spec', () => {
     ).toBe('git+ssh://git@github.com/omukhq/omuk-ui.git#v1.0.0-alpha.30');
     expect(bumpSpec('1.0.0-alpha.27', '1.0.0-alpha.30')).toBe('1.0.0-alpha.30');
     expect(bumpSpec('workspace:*', '1.0.0-alpha.30')).toBeNull();
-    expect(bumpSpec('npm:omuk-ui@1.0.0-alpha.31', '1.0.0-alpha.32')).toBe(
-      'npm:omuk-ui@1.0.0-alpha.32',
+  });
+
+  test('under @omuk/ui, an alias becomes the plain version', () => {
+    expect(bumpSpec('npm:omuk-ui@1.0.0-alpha.41', '1.0.0-alpha.42')).toBe(
+      '1.0.0-alpha.42',
     );
   });
 
-  test('an alias to the old npm name moves to omuk-ui', () => {
-    expect(bumpSpec('npm:@omukhq/ui@1.0.0-alpha.30', '1.0.0-alpha.31')).toBe(
-      'npm:omuk-ui@1.0.0-alpha.31',
+  test('under an old name, npm specs become the alias to @omuk/ui', () => {
+    expect(bumpSpec('1.0.0-alpha.41', '1.0.0-alpha.42', false, 'omuk-ui')).toBe(
+      'npm:@omuk/ui@1.0.0-alpha.42',
     );
-  });
-
-  test('a GitHub spec becomes the npm alias with --to-npm', () => {
     expect(
       bumpSpec(
-        'git+ssh://git@github.com/omukhq/omuk-ui.git#v1.0.0-alpha.30',
-        '1.0.0-alpha.30',
-        true,
+        'npm:@omuk/ui@1.0.0-alpha.42',
+        '1.0.0-alpha.43',
+        false,
+        'omuk-ui',
       ),
-    ).toBe('npm:omuk-ui@1.0.0-alpha.30');
-    // An npm version or the alias stays as it is.
+    ).toBe('npm:@omuk/ui@1.0.0-alpha.43');
+    expect(
+      bumpSpec('1.0.0-alpha.30', '1.0.0-alpha.42', false, '@omukhq/ui'),
+    ).toBe('npm:@omuk/ui@1.0.0-alpha.42');
+  });
+
+  test('a GitHub spec moves to npm with --to-npm', () => {
+    const github =
+      'git+ssh://git@github.com/omukhq/omuk-ui.git#v1.0.0-alpha.30';
+    expect(bumpSpec(github, '1.0.0-alpha.42', true)).toBe('1.0.0-alpha.42');
+    expect(bumpSpec(github, '1.0.0-alpha.42', true, 'omuk-ui')).toBe(
+      'npm:@omuk/ui@1.0.0-alpha.42',
+    );
     expect(bumpSpec('1.0.0-alpha.30', '1.0.0-alpha.31', true)).toBe(
       '1.0.0-alpha.31',
     );
@@ -83,7 +96,14 @@ describe('a package.json', () => {
     expect(bumpPackageJson(text, '1.0.0-alpha.30')).toBe(
       text
         .replace('#v1.0.0-alpha.22', '#v1.0.0-alpha.30')
-        .replace('"1.0.0-alpha.22"', '"1.0.0-alpha.30"'),
+        .replace('"1.0.0-alpha.22"', '"npm:@omuk/ui@1.0.0-alpha.30"'),
+    );
+  });
+
+  test('an app on omuk-ui moves to the @omuk/ui alias', () => {
+    const app = '{ "dependencies": { "omuk-ui": "1.0.0-alpha.41" } }';
+    expect(bumpPackageJson(app, '1.0.0-alpha.42')).toBe(
+      '{ "dependencies": { "omuk-ui": "npm:@omuk/ui@1.0.0-alpha.42" } }',
     );
   });
 });

@@ -3,7 +3,7 @@
 A short label on a row or a title: a type, a plan, a count.
 
 ```ts
-import { Badge, badgeVariants } from 'omuk-ui/badge';
+import { Badge, badgeVariants } from '@omuk/ui/badge';
 ```
 
 Source: `src/badge.tsx`. Page: https://ui.omuk.dev/docs/badge
@@ -13,7 +13,7 @@ Source: `src/badge.tsx`. Page: https://ui.omuk.dev/docs/badge
 Most badges are neutral: the hover fill and muted text. Plan is the one with colour, for a paid feature. Destructive puts the text in the danger colour.
 
 ```tsx
-import { Badge } from 'omuk-ui/badge';
+import { Badge } from '@omuk/ui/badge';
 
 export default function BadgeVariants() {
   return (
@@ -36,8 +36,8 @@ export default function BadgeVariants() {
 A badge sits beside what it labels: a plan on a heading, a type or a count at the end of a row. An icon in it takes the small size.
 
 ```tsx
+import { Badge } from '@omuk/ui/badge';
 import { LockIcon } from 'lucide-react';
-import { Badge } from 'omuk-ui/badge';
 
 export default function BadgeInContext() {
   return (

@@ -8,7 +8,7 @@ import {
   ButtonGroupSeparator,
   ButtonGroupText,
   buttonGroupVariants,
-} from 'omuk-ui/button-group';
+} from '@omuk/ui/button-group';
 ```
 
 Source: `src/button-group.tsx`. Page: https://ui.omuk.dev/docs/button-group
@@ -18,9 +18,9 @@ Source: `src/button-group.tsx`. Page: https://ui.omuk.dev/docs/button-group
 Outline buttons side by side share their edges: each one after the first moves back by the edge’s width, and only the outer corners stay round.
 
 ```tsx
+import { Button } from '@omuk/ui/button';
+import { ButtonGroup } from '@omuk/ui/button-group';
 import { CopyIcon, DownloadIcon, Share2Icon } from 'lucide-react';
-import { Button } from 'omuk-ui/button';
-import { ButtonGroup } from 'omuk-ui/button-group';
 
 export default function ButtonGroupActions() {
   return (
@@ -47,15 +47,15 @@ export default function ButtonGroupActions() {
 The main action and a menu of the other ways to do it. A separator draws the line between two filled buttons.
 
 ```tsx
-import { ChevronDownIcon } from 'lucide-react';
-import { Button } from 'omuk-ui/button';
-import { ButtonGroup, ButtonGroupSeparator } from 'omuk-ui/button-group';
+import { Button } from '@omuk/ui/button';
+import { ButtonGroup, ButtonGroupSeparator } from '@omuk/ui/button-group';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from 'omuk-ui/dropdown-menu';
+} from '@omuk/ui/dropdown-menu';
+import { ChevronDownIcon } from 'lucide-react';
 
 export default function ButtonGroupSplit() {
   return (
@@ -85,9 +85,9 @@ export default function ButtonGroupSplit() {
 ButtonGroupText is a fixed part, such as a prefix or a unit. An input in the group takes the width that is left.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
-import { ButtonGroup, ButtonGroupText } from 'omuk-ui/button-group';
-import { Input } from 'omuk-ui/input';
+import { Button } from '@omuk/ui/button';
+import { ButtonGroup, ButtonGroupText } from '@omuk/ui/button-group';
+import { Input } from '@omuk/ui/input';
 
 export default function ButtonGroupWithText() {
   return (

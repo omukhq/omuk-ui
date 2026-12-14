@@ -3,7 +3,7 @@
 One choice out of a few, side by side: a view, a period, a theme.
 
 ```ts
-import { Segmented, SegmentedItem } from 'omuk-ui/segmented';
+import { Segmented, SegmentedItem } from '@omuk/ui/segmented';
 ```
 
 Source: `src/segmented.tsx`. Page: https://ui.omuk.dev/docs/segmented
@@ -13,8 +13,8 @@ Source: `src/segmented.tsx`. Page: https://ui.omuk.dev/docs/segmented
 The chosen segment is raised; the others sit on the track. Keep the value in the parent with value and onValueChange.
 
 ```tsx
+import { Segmented, SegmentedItem } from '@omuk/ui/segmented';
 import { CalendarIcon, KanbanIcon, ListIcon } from 'lucide-react';
-import { Segmented, SegmentedItem } from 'omuk-ui/segmented';
 import { useState } from 'react';
 
 export default function SegmentedView() {
@@ -46,7 +46,7 @@ export default function SegmentedView() {
 With defaultValue, the control keeps its value itself. A disabled segment is muted and the arrow keys pass it.
 
 ```tsx
-import { Segmented, SegmentedItem } from 'omuk-ui/segmented';
+import { Segmented, SegmentedItem } from '@omuk/ui/segmented';
 
 export default function SegmentedPeriod() {
   return (

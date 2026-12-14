@@ -14,7 +14,7 @@ import {
   DialogPortal,
   DialogTitle,
   DialogTrigger,
-} from 'omuk-ui/dialog';
+} from '@omuk/ui/dialog';
 ```
 
 Source: `src/dialog.tsx`. Page: https://ui.omuk.dev/docs/dialog
@@ -24,7 +24,7 @@ Source: `src/dialog.tsx`. Page: https://ui.omuk.dev/docs/dialog
 The trigger opens it, DialogClose or Escape closes it, and focus goes back to the trigger. render draws the trigger and the close as Buttons.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import {
   Dialog,
   DialogClose,
@@ -34,7 +34,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from 'omuk-ui/dialog';
+} from '@omuk/ui/dialog';
 
 export default function DialogBasic() {
   return (
@@ -64,7 +64,7 @@ export default function DialogBasic() {
 With open and onOpenChange, the parent decides. For a dialog opened from code and answered with a value, Prompt is shorter.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import {
   Dialog,
   DialogContent,
@@ -72,7 +72,7 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from 'omuk-ui/dialog';
+} from '@omuk/ui/dialog';
 import { useState } from 'react';
 
 export default function DialogControlled() {

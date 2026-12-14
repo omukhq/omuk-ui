@@ -3,7 +3,7 @@
 Several checkboxes with one value, the list of the checked ones, and a box that checks them all.
 
 ```ts
-import { CheckboxGroup, CheckboxGroupContext, parentState } from 'omuk-ui/checkbox-group';
+import { CheckboxGroup, CheckboxGroupContext, parentState } from '@omuk/ui/checkbox-group';
 ```
 
 Source: `src/checkbox-group.tsx`. Page: https://ui.omuk.dev/docs/checkbox-group
@@ -13,9 +13,9 @@ Source: `src/checkbox-group.tsx`. Page: https://ui.omuk.dev/docs/checkbox-group
 Each Checkbox in the group has a value; the group's value is the list of the checked ones. Name the group with aria-labelledby or aria-label.
 
 ```tsx
-import { Checkbox } from 'omuk-ui/checkbox';
-import { CheckboxGroup } from 'omuk-ui/checkbox-group';
-import { Label } from 'omuk-ui/label';
+import { Checkbox } from '@omuk/ui/checkbox';
+import { CheckboxGroup } from '@omuk/ui/checkbox-group';
+import { Label } from '@omuk/ui/label';
 import { useId, useState } from 'react';
 
 const EVENTS = [
@@ -57,9 +57,9 @@ export default function CheckboxGroupBasic() {
 Give the group allValues and add a Checkbox with parent. It is checked when every value is, shows a dash when only some are, and a click checks them all, or clears them.
 
 ```tsx
-import { Checkbox } from 'omuk-ui/checkbox';
-import { CheckboxGroup } from 'omuk-ui/checkbox-group';
-import { Label } from 'omuk-ui/label';
+import { Checkbox } from '@omuk/ui/checkbox';
+import { CheckboxGroup } from '@omuk/ui/checkbox-group';
+import { Label } from '@omuk/ui/label';
 import { useId } from 'react';
 
 const ENVIRONMENTS = [

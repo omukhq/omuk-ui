@@ -3,7 +3,7 @@
 A button in six variants and four sizes. While it loads, it keeps its size: the label stays in the layout, hidden, under a spinner.
 
 ```ts
-import { Button, buttonVariants, OFF_TEXT as buttonOffText } from 'omuk-ui/button';
+import { Button, buttonVariants, OFF_TEXT as buttonOffText } from '@omuk/ui/button';
 ```
 
 Source: `src/button.tsx`. Page: https://ui.omuk.dev/docs/button
@@ -13,7 +13,7 @@ Source: `src/button.tsx`. Page: https://ui.omuk.dev/docs/button
 One primary button for each surface. Outline for the other actions of a form or a dialog, ghost in toolbars and menus. Destructive offers a delete; danger-confirm is only the last step of one.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 
 export default function ButtonVariants() {
   return (
@@ -34,7 +34,7 @@ export default function ButtonVariants() {
 With isLoading, the label stays in the layout, hidden, and a spinner sits over it: the button keeps its exact size. loadingLabel is what a screen reader hears meanwhile. Press Save changes.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import { useState } from 'react';
 
 export default function ButtonLoading() {
@@ -62,8 +62,8 @@ export default function ButtonLoading() {
 32 tall by default, like every field, so a button and an input line up. Large is 36. Extra small (24) is for row actions in a dense table only.
 
 ```tsx
+import { Button } from '@omuk/ui/button';
 import { SettingsIcon } from 'lucide-react';
-import { Button } from 'omuk-ui/button';
 
 export default function ButtonSizes() {
   return (
@@ -91,8 +91,8 @@ export default function ButtonSizes() {
 Mark the icon with data-icon: the padding on that side drops one step, so the text and the icon look centred.
 
 ```tsx
+import { Button } from '@omuk/ui/button';
 import { ChevronDownIcon, PlusIcon } from 'lucide-react';
-import { Button } from 'omuk-ui/button';
 
 export default function ButtonIcons() {
   return (
@@ -115,7 +115,7 @@ export default function ButtonIcons() {
 render draws the button as another element and keeps its look. Set nativeButton to false when that element is not a <button>.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 
 export default function ButtonAsLink() {
   return (

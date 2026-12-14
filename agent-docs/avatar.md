@@ -3,7 +3,7 @@
 A person, an app or a team as a picture or initials, alone or in a stack.
 
 ```ts
-import { Avatar, AvatarCount, AvatarStack, avatarColorClass } from 'omuk-ui/avatar';
+import { Avatar, AvatarCount, AvatarStack, avatarColorClass } from '@omuk/ui/avatar';
 ```
 
 Source: `src/avatar.tsx`. Page: https://ui.omuk.dev/docs/avatar
@@ -13,8 +13,8 @@ Source: `src/avatar.tsx`. Page: https://ui.omuk.dev/docs/avatar
 A person is round; an app and a team are square. Without a picture, a person shows their initials on a colour picked from their userId, so the same person has the same colour everywhere.
 
 ```tsx
+import { Avatar } from '@omuk/ui/avatar';
 import { BoxIcon } from 'lucide-react';
-import { Avatar } from 'omuk-ui/avatar';
 
 export default function AvatarKinds() {
   return (
@@ -47,7 +47,7 @@ export default function AvatarKinds() {
 16, 24, 32, 40 and 48. The smallest holds one letter: it shows the first of the initials.
 
 ```tsx
-import { Avatar } from 'omuk-ui/avatar';
+import { Avatar } from '@omuk/ui/avatar';
 
 export default function AvatarSizes() {
   return (
@@ -77,7 +77,7 @@ export default function AvatarSizes() {
 AvatarStack lays each avatar over the last, with a ring in the page colour between them. AvatarCount ends the stack with how many more there are.
 
 ```tsx
-import { Avatar, AvatarCount, AvatarStack } from 'omuk-ui/avatar';
+import { Avatar, AvatarCount, AvatarStack } from '@omuk/ui/avatar';
 
 const PEOPLE = [
   { id: 'user_ada', name: 'Ada Lovelace', initials: 'AL' },

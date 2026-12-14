@@ -1,5 +1,5 @@
-import { Button } from 'omuk-ui/button';
-import { LoadingBar, whileBusy } from 'omuk-ui/loading-bar';
+import { Button } from '@omuk/ui/button';
+import { LoadingBar, whileBusy } from '@omuk/ui/loading-bar';
 
 function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));

@@ -3,7 +3,7 @@
 One choice out of a few, each with room for a description. Arrow keys move the choice.
 
 ```ts
-import { RadioGroup, RadioGroupItem, moveAndPick } from 'omuk-ui/radio-group';
+import { RadioGroup, RadioGroupItem, moveAndPick } from '@omuk/ui/radio-group';
 ```
 
 Source: `src/radio-group.tsx`. Page: https://ui.omuk.dev/docs/radio-group
@@ -13,8 +13,8 @@ Source: `src/radio-group.tsx`. Page: https://ui.omuk.dev/docs/radio-group
 Each RadioGroupItem has a value and a Label linked with htmlFor. Name the group with aria-labelledby or aria-label. Tab to the group, then use the arrow keys.
 
 ```tsx
-import { Label } from 'omuk-ui/label';
-import { RadioGroup, RadioGroupItem } from 'omuk-ui/radio-group';
+import { Label } from '@omuk/ui/label';
+import { RadioGroup, RadioGroupItem } from '@omuk/ui/radio-group';
 import { useId, useState } from 'react';
 
 const FORMATS = [
@@ -62,8 +62,8 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet,
-} from 'omuk-ui/field';
-import { RadioGroup, RadioGroupItem } from 'omuk-ui/radio-group';
+} from '@omuk/ui/field';
+import { RadioGroup, RadioGroupItem } from '@omuk/ui/radio-group';
 import { useId } from 'react';
 
 const RULES = [
@@ -132,8 +132,8 @@ export default function RadioGroupWithDescription() {
 The group is a grid with gap 3. A flex class lays short choices out in a row; the arrow keys work the same.
 
 ```tsx
-import { Label } from 'omuk-ui/label';
-import { RadioGroup, RadioGroupItem } from 'omuk-ui/radio-group';
+import { Label } from '@omuk/ui/label';
+import { RadioGroup, RadioGroupItem } from '@omuk/ui/radio-group';
 import { useId } from 'react';
 
 const LENGTHS = ['16', '32', '64'];

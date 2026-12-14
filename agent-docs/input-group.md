@@ -10,7 +10,7 @@ import {
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
-} from 'omuk-ui/input-group';
+} from '@omuk/ui/input-group';
 ```
 
 Source: `src/input-group.tsx`. Page: https://ui.omuk.dev/docs/input-group
@@ -20,13 +20,13 @@ Source: `src/input-group.tsx`. Page: https://ui.omuk.dev/docs/input-group
 The group is the field’s box; the input inside it has none. An addon at the start holds the icon. The clear button shows only while there is text. Type a few letters.
 
 ```tsx
-import { SearchIcon, XIcon } from 'lucide-react';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from 'omuk-ui/input-group';
+} from '@omuk/ui/input-group';
+import { SearchIcon, XIcon } from 'lucide-react';
 import { useState } from 'react';
 
 export default function InputGroupSearch() {
@@ -69,8 +69,8 @@ import {
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from 'omuk-ui/input-group';
-import { Label } from 'omuk-ui/label';
+} from '@omuk/ui/input-group';
+import { Label } from '@omuk/ui/label';
 import { useId } from 'react';
 
 export default function InputGroupPrefix() {
@@ -98,14 +98,14 @@ export default function InputGroupPrefix() {
 An icon button in an addon at the end. A press keeps the focus and the caret in the text. aria-pressed tells a screen reader whether the password shows.
 
 ```tsx
-import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from 'omuk-ui/input-group';
-import { Label } from 'omuk-ui/label';
+} from '@omuk/ui/input-group';
+import { Label } from '@omuk/ui/label';
+import { EyeIcon, EyeOffIcon } from 'lucide-react';
 import { useId, useState } from 'react';
 
 export default function InputGroupPassword() {
@@ -150,8 +150,8 @@ import {
   InputGroupAddon,
   InputGroupText,
   InputGroupTextarea,
-} from 'omuk-ui/input-group';
-import { Label } from 'omuk-ui/label';
+} from '@omuk/ui/input-group';
+import { Label } from '@omuk/ui/label';
 import { useId, useState } from 'react';
 
 const LIMIT = 200;

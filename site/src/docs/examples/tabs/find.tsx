@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'omuk-ui/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@omuk/ui/tabs';
 
 // The padding sits on a box inside each panel, not on the panel: a panel
 // that is hidden until found must keep its own box empty of display,

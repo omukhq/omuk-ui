@@ -3,7 +3,7 @@
 A short message at the bottom of the window. Up to three in a stack; an error stays until it is closed.
 
 ```ts
-import { toast, Toaster } from 'omuk-ui/sonner';
+import { toast, Toaster } from '@omuk/ui/sonner';
 ```
 
 Source: `src/sonner.tsx`. Page: https://ui.omuk.dev/docs/toast
@@ -13,7 +13,7 @@ Source: `src/sonner.tsx`. Page: https://ui.omuk.dev/docs/toast
 One Toaster near the root of the app. toast has the same calls as the sonner package, so code written for sonner works as it is.
 
 ```tsx
-import { Toaster } from 'omuk-ui/sonner';
+import { Toaster } from '@omuk/ui/sonner';
 
 // Once, near the root of the app. Then `toast(…)` from anywhere.
 export function AppToaster() {
@@ -26,8 +26,8 @@ export function AppToaster() {
 Six places, from 640 wide up: the top or the bottom, at the left, the centre or the right. At the top the stack grows down. On a phone the toasts are always centred.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
-import { toast } from 'omuk-ui/sonner';
+import { Button } from '@omuk/ui/button';
+import { toast } from '@omuk/ui/sonner';
 import {
   POSITIONS,
   setToastPosition,
@@ -70,8 +70,8 @@ export default function ToastPosition() {
 An icon only where it helps: done, working, failed. An error stays until it is closed; the others leave after four seconds.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
-import { toast } from 'omuk-ui/sonner';
+import { Button } from '@omuk/ui/button';
+import { toast } from '@omuk/ui/sonner';
 
 export default function ToastKinds() {
   return (
@@ -109,8 +109,8 @@ export default function ToastKinds() {
 One action button, such as Undo. toast.promise shows a spinner while the work runs, then turns into the success or the error.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
-import { toast } from 'omuk-ui/sonner';
+import { Button } from '@omuk/ui/button';
+import { toast } from '@omuk/ui/sonner';
 
 export default function ToastAction() {
   function archive() {

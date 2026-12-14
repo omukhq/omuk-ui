@@ -19,7 +19,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from 'omuk-ui/context-menu';
+} from '@omuk/ui/context-menu';
 ```
 
 Source: `src/context-menu.tsx`. Page: https://ui.omuk.dev/docs/context-menu
@@ -29,7 +29,6 @@ Source: `src/context-menu.tsx`. Page: https://ui.omuk.dev/docs/context-menu
 ContextMenuTrigger is the area that answers a right-click. The menu opens at the pointer, or under the focused area from the keyboard. A destructive item comes last, after a separator.
 
 ```tsx
-import { CopyIcon, FileTextIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 import {
   ContextMenu,
   ContextMenuContent,
@@ -37,7 +36,8 @@ import {
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuTrigger,
-} from 'omuk-ui/context-menu';
+} from '@omuk/ui/context-menu';
+import { CopyIcon, FileTextIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 
 export default function ContextMenuActions() {
   return (
@@ -99,7 +99,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from 'omuk-ui/context-menu';
+} from '@omuk/ui/context-menu';
 import { useState } from 'react';
 
 export default function ContextMenuChoices() {

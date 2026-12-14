@@ -3,7 +3,7 @@
 A row in a sidebar or a list: an icon, a name, a count, and the current page marked.
 
 ```ts
-import { ListRow, ListRowMeta } from 'omuk-ui/list-row';
+import { ListRow, ListRowMeta } from '@omuk/ui/list-row';
 ```
 
 Source: `src/list-row.tsx`. Page: https://ui.omuk.dev/docs/list-row
@@ -13,8 +13,8 @@ Source: `src/list-row.tsx`. Page: https://ui.omuk.dev/docs/list-row
 An icon, a name and a count. The current row takes the selected tint at medium weight, and its icon the text colour. ListRowMeta puts small muted text at the row’s end.
 
 ```tsx
+import { ListRow, ListRowMeta } from '@omuk/ui/list-row';
 import { ArchiveIcon, FileTextIcon, InboxIcon, StarIcon } from 'lucide-react';
-import { ListRow, ListRowMeta } from 'omuk-ui/list-row';
 import { useState } from 'react';
 
 const FOLDERS = [
@@ -51,7 +51,7 @@ export default function ListRowSidebar() {
 render draws the row as a link. level steps the content in by 16 for each level, while the fill keeps the row’s full width.
 
 ```tsx
-import { ListRow } from 'omuk-ui/list-row';
+import { ListRow } from '@omuk/ui/list-row';
 import { useState } from 'react';
 
 const HEADINGS = [
@@ -85,12 +85,12 @@ export default function ListRowOutline() {
 
 ## Select many
 
-useSelection (omuk-ui/selection) turns the rows into a listbox of many: listProps(name) on the list, optionProps(id) on each row. A click picks one row, Shift + click a range, Ctrl or Cmd + click one more. Space adds or removes the focused row, and Shift with an arrow key grows the range.
+useSelection (@omuk/ui/selection) turns the rows into a listbox of many: listProps(name) on the list, optionProps(id) on each row. A click picks one row, Shift + click a range, Ctrl or Cmd + click one more. Space adds or removes the focused row, and Shift with an arrow key grows the range.
 
 ```tsx
+import { ListRow, ListRowMeta } from '@omuk/ui/list-row';
+import { useSelection } from '@omuk/ui/selection';
 import { FileTextIcon } from 'lucide-react';
-import { ListRow, ListRowMeta } from 'omuk-ui/list-row';
-import { useSelection } from 'omuk-ui/selection';
 
 const DOCS = [
   { id: 'plan', title: 'Release plan', changed: '2h' },

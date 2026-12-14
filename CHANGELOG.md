@@ -4,6 +4,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Changed (breaking)
+
+- The npm package is `@omuk/ui`. `omuk-ui` gets no new versions. Imports are `@omuk/ui/…` (`@omuk/ui/button`), and
+  CSS paths are `node_modules/@omuk/ui/…`. To update: install `@omuk/ui` at this version and replace `omuk-ui/` with
+  `@omuk/ui/` in imports and CSS paths. To keep the `omuk-ui/…` imports, use an alias:
+  `"omuk-ui": "npm:@omuk/ui@<version>"` (`scripts/update-apps.ts` writes it). Run the CLI as `npx @omuk/ui …`, or
+  `npx omuk …` in an app that has the package. The code is the same as alpha.41.
+
 ## [1.0.0-alpha.41] - 2026-12-14
 
 ### Fixed

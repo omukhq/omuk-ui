@@ -3,7 +3,7 @@
 Work in progress, in a known place: a button, a save state, a block.
 
 ```ts
-import { Spinner } from 'omuk-ui/spinner';
+import { Spinner } from '@omuk/ui/spinner';
 ```
 
 Source: `src/spinner.tsx`. Page: https://ui.omuk.dev/docs/spinner
@@ -13,7 +13,7 @@ Source: `src/spinner.tsx`. Page: https://ui.omuk.dev/docs/spinner
 On its own it is muted and 16 square. A size class makes it bigger, a text colour changes its colour. Its aria-label is what a screen reader hears.
 
 ```tsx
-import { Spinner } from 'omuk-ui/spinner';
+import { Spinner } from '@omuk/ui/spinner';
 
 export default function SpinnerInline() {
   return (
@@ -37,7 +37,7 @@ export default function SpinnerInline() {
 Do not put a Spinner in a button by hand: give the Button isLoading. The label stays in the layout, hidden, and the spinner sits over it, so the button keeps its size.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import { useState } from 'react';
 
 function wait(ms: number) {
@@ -66,7 +66,7 @@ export default function SpinnerButton() {
 The block keeps the height of what will come, and the spinner sits in its middle. When the shape of the content is known, a Skeleton is better.
 
 ```tsx
-import { Spinner } from 'omuk-ui/spinner';
+import { Spinner } from '@omuk/ui/spinner';
 
 export default function SpinnerBlock() {
   return (

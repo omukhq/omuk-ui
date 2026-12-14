@@ -1,6 +1,6 @@
-import { Button } from 'omuk-ui/button';
-import { Checkbox } from 'omuk-ui/checkbox';
-import { useSelection } from 'omuk-ui/selection';
+import { Button } from '@omuk/ui/button';
+import { Checkbox } from '@omuk/ui/checkbox';
+import { useSelection } from '@omuk/ui/selection';
 import {
   Table,
   TableBody,
@@ -8,7 +8,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'omuk-ui/table';
+} from '@omuk/ui/table';
 
 const FILES = [
   { id: 'brief', name: 'Brief.pdf', size: '240 KB', changed: 'Today' },

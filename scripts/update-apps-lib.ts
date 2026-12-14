@@ -6,58 +6,59 @@
 export const PACKAGE_NAMES = ['@omuk/ui', 'omuk-ui', '@omukhq/ui'] as const;
 
 const DEPENDENCY = new RegExp(
-  `("(?:${PACKAGE_NAMES.join('|')})"\\s*:\\s*")([^"]*)(")`,
+  `("(${PACKAGE_NAMES.join('|')})"\\s*:\\s*")([^"]*)(")`,
   'g',
 );
 
-/** The npm package. An app keeps importing `@omuk/ui` through an alias. */
-export const NPM_PACKAGE = 'omuk-ui';
+/** The npm package, from alpha.42. */
+export const NPM_PACKAGE = '@omuk/ui';
 
-/** The npm name up to alpha.30, which an app's alias may still point at. */
-const OLD_NPM_PACKAGE = '@omukhq/ui';
+/** The npm names before it: `@omukhq/ui` up to alpha.30, `omuk-ui` up to alpha.41. */
+const OLD_NPM_PACKAGES = ['omuk-ui', '@omukhq/ui'];
 
 const VERSION = String.raw`\d+\.\d+\.\d+[\w.-]*`;
 
 /**
  * The version an install spec points at, or null for one it does not pin:
  * `github:omukhq/omuk-ui#v1.0.0-alpha.27`, `git+ssh://…/omuk-ui.git#v1.0.0-alpha.18`,
- * `1.0.0-alpha.27` from npm, or the alias `npm:omuk-ui@1.0.0-alpha.31` (or
- * the old `npm:@omukhq/ui@…`, which a bump moves to the new name).
+ * `1.0.0-alpha.27` from npm, or an alias such as `npm:@omuk/ui@1.0.0-alpha.42`
+ * (or the old `npm:omuk-ui@…` and `npm:@omukhq/ui@…`).
  */
 export function versionOf(spec: string): string | null {
   const tag = spec.match(new RegExp(`#v(${VERSION})$`));
   if (tag?.[1]) return tag[1];
-  const alias = spec.match(
-    new RegExp(`^npm:(?:${NPM_PACKAGE}|${OLD_NPM_PACKAGE})@(${VERSION})$`),
-  );
+  const names = [NPM_PACKAGE, ...OLD_NPM_PACKAGES].join('|');
+  const alias = spec.match(new RegExp(`^npm:(?:${names})@(${VERSION})$`));
   if (alias?.[1]) return alias[1];
   const exact = spec.match(new RegExp(`^(${VERSION})$`));
   return exact?.[1] ?? null;
 }
 
 /**
- * The same spec at `version`, in its own form; null when it pins none.
- * With `toNpm`, a GitHub spec becomes the npm alias, so the app's imports
- * (`@omuk/ui/button`) stay as they are.
+ * The same spec at `version`; null when it pins none. `name` is the
+ * dependency's name in the app. Under `@omuk/ui`, an npm spec becomes the
+ * plain version. Under an old name, it becomes the alias
+ * `npm:@omuk/ui@<version>`, so the app's imports (`omuk-ui/button`) stay as
+ * they are. A GitHub spec keeps its form, unless `toNpm` moves it to npm too.
  */
 export function bumpSpec(
   spec: string,
   version: string,
   toNpm = false,
+  name: string = NPM_PACKAGE,
 ): string | null {
   if (versionOf(spec) === null) return null;
-  if (/^npm:/.test(spec)) return `npm:${NPM_PACKAGE}@${version}`;
-  if (/#v[\w.-]+$/.test(spec)) {
-    return toNpm
-      ? `npm:${NPM_PACKAGE}@${version}`
-      : spec.replace(/#v[\w.-]+$/, `#v${version}`);
+  const fromNpm =
+    name === NPM_PACKAGE ? version : `npm:${NPM_PACKAGE}@${version}`;
+  if (/#v[\w.-]+$/.test(spec) && !toNpm) {
+    return spec.replace(/#v[\w.-]+$/, `#v${version}`);
   }
-  return version;
+  return fromNpm;
 }
 
 /** The Omuk UI specs in a package.json's text. */
 export function specsIn(text: string): string[] {
-  return [...text.matchAll(DEPENDENCY)].map((match) => match[2] ?? '');
+  return [...text.matchAll(DEPENDENCY)].map((match) => match[3] ?? '');
 }
 
 /**
@@ -71,8 +72,8 @@ export function bumpPackageJson(
 ): string {
   return text.replace(
     DEPENDENCY,
-    (whole, before: string, spec: string, after: string) => {
-      const next = bumpSpec(spec, version, toNpm);
+    (whole, before: string, name: string, spec: string, after: string) => {
+      const next = bumpSpec(spec, version, toNpm, name);
       return next === null ? whole : `${before}${next}${after}`;
     },
   );

@@ -3,7 +3,7 @@
 Boxes for a one-time code from an app or a text message, with paste and autofill.
 
 ```ts
-import { InputOTP, InputOTPGroup, InputOTPSlot } from 'omuk-ui/input-otp';
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@omuk/ui/input-otp';
 ```
 
 Source: `src/input-otp.tsx`. Page: https://ui.omuk.dev/docs/input-otp
@@ -13,9 +13,9 @@ Source: `src/input-otp.tsx`. Page: https://ui.omuk.dev/docs/input-otp
 One real input under the boxes takes the code, so typing, paste and the phone’s autofill all work. pattern keeps out what does not belong: here, anything but digits.
 
 ```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@omuk/ui/input-otp';
+import { Label } from '@omuk/ui/label';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
-import { InputOTP, InputOTPGroup, InputOTPSlot } from 'omuk-ui/input-otp';
-import { Label } from 'omuk-ui/label';
 import { useId, useState } from 'react';
 
 export default function InputOTPBasic() {
@@ -47,9 +47,9 @@ export default function InputOTPBasic() {
 Split a long code into groups, with a dash between them that a screen reader skips. With letters in the code, set inputMode to text, so a phone shows the full keyboard.
 
 ```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@omuk/ui/input-otp';
+import { Label } from '@omuk/ui/label';
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from 'input-otp';
-import { InputOTP, InputOTPGroup, InputOTPSlot } from 'omuk-ui/input-otp';
-import { Label } from 'omuk-ui/label';
 import { useId } from 'react';
 
 export default function InputOTPGroups() {
@@ -88,9 +88,9 @@ export default function InputOTPGroups() {
 Set aria-invalid on the input and on each slot: the boxes take the red edge. The line below keeps its place while it is empty, so nothing moves when the error shows.
 
 ```tsx
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@omuk/ui/input-otp';
+import { Label } from '@omuk/ui/label';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
-import { InputOTP, InputOTPGroup, InputOTPSlot } from 'omuk-ui/input-otp';
-import { Label } from 'omuk-ui/label';
 import { useId, useState } from 'react';
 
 // The code that the server would accept, for this example only.

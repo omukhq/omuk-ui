@@ -1,6 +1,6 @@
+import { ListRow, ListRowMeta } from '@omuk/ui/list-row';
+import { useSelection } from '@omuk/ui/selection';
 import { FileTextIcon } from 'lucide-react';
-import { ListRow, ListRowMeta } from 'omuk-ui/list-row';
-import { useSelection } from 'omuk-ui/selection';
 
 const DOCS = [
   { id: 'plan', title: 'Release plan', changed: '2h' },

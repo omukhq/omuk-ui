@@ -14,7 +14,7 @@ import {
   FieldSeparator,
   FieldSet,
   FieldTitle,
-} from 'omuk-ui/field';
+} from '@omuk/ui/field';
 ```
 
 Source: `src/field.tsx`. Page: https://ui.omuk.dev/docs/field
@@ -24,8 +24,13 @@ Source: `src/field.tsx`. Page: https://ui.omuk.dev/docs/field
 Field stacks its parts with the form’s spacing: the label above, the hint below. FieldGroup spaces the fields of a form.
 
 ```tsx
-import { Field, FieldDescription, FieldGroup, FieldLabel } from 'omuk-ui/field';
-import { Input } from 'omuk-ui/input';
+import {
+  Field,
+  FieldDescription,
+  FieldGroup,
+  FieldLabel,
+} from '@omuk/ui/field';
+import { Input } from '@omuk/ui/input';
 import { useId } from 'react';
 
 export default function FieldBasic() {
@@ -61,8 +66,8 @@ export default function FieldBasic() {
 FieldError takes the messages of a check and shows one as a line, more as a list. It draws nothing while there are none. Set aria-invalid on the control as well, so its edge turns red. Type a name with no space.
 
 ```tsx
-import { Field, FieldError, FieldLabel } from 'omuk-ui/field';
-import { Input } from 'omuk-ui/input';
+import { Field, FieldError, FieldLabel } from '@omuk/ui/field';
+import { Input } from '@omuk/ui/input';
 import { useId, useState } from 'react';
 
 function errorsFor(name: string) {
@@ -99,7 +104,7 @@ export default function FieldErrorExample() {
 FieldSet and FieldLegend name a group of checkboxes or radios. A horizontal Field puts the control and its label on one line; data-disabled on the Field mutes its label.
 
 ```tsx
-import { Checkbox } from 'omuk-ui/checkbox';
+import { Checkbox } from '@omuk/ui/checkbox';
 import {
   Field,
   FieldDescription,
@@ -107,7 +112,7 @@ import {
   FieldLabel,
   FieldLegend,
   FieldSet,
-} from 'omuk-ui/field';
+} from '@omuk/ui/field';
 import { useId } from 'react';
 
 const ENVIRONMENTS = ['Development', 'Staging', 'Production'];
@@ -152,8 +157,8 @@ import {
   FieldDescription,
   FieldLabel,
   FieldTitle,
-} from 'omuk-ui/field';
-import { RadioGroup, RadioGroupItem } from 'omuk-ui/radio-group';
+} from '@omuk/ui/field';
+import { RadioGroup, RadioGroupItem } from '@omuk/ui/radio-group';
 import { useId } from 'react';
 
 const PLANS = [

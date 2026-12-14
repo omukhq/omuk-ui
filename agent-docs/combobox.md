@@ -23,7 +23,7 @@ import {
   ComboboxTrigger,
   ComboboxValue,
   useComboboxAnchor,
-} from 'omuk-ui/combobox';
+} from '@omuk/ui/combobox';
 ```
 
 Source: `src/combobox.tsx`. Page: https://ui.omuk.dev/docs/combobox
@@ -40,8 +40,8 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
-} from 'omuk-ui/combobox';
-import { Label } from 'omuk-ui/label';
+} from '@omuk/ui/combobox';
+import { Label } from '@omuk/ui/label';
 import { useId, useState } from 'react';
 
 const TIME_ZONES = [
@@ -103,8 +103,8 @@ import {
   ComboboxList,
   ComboboxValue,
   useComboboxAnchor,
-} from 'omuk-ui/combobox';
-import { Label } from 'omuk-ui/label';
+} from '@omuk/ui/combobox';
+import { Label } from '@omuk/ui/label';
 import { useId, useState } from 'react';
 
 const ENVIRONMENTS = [
@@ -174,8 +174,8 @@ import {
   ComboboxLabel,
   ComboboxList,
   ComboboxValue,
-} from 'omuk-ui/combobox';
-import { Label } from 'omuk-ui/label';
+} from '@omuk/ui/combobox';
+import { Label } from '@omuk/ui/label';
 import { useId } from 'react';
 
 type Region = { label: string; items: string[] };

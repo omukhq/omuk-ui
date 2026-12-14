@@ -34,7 +34,7 @@ It follows five promises. Every component keeps them, and a test checks most of 
    open while its action runs, and shows the error there if it fails.
 2. **No number by hand.** Every colour, size, radius and space is a named token. A test fails the moment a component
    writes `13px` or `#eee`. Dark mode, or a new brand colour, is one file.
-3. **A page pays only for what it shows.** There is no index file. `omuk-ui/button` is the button and nothing else,
+3. **A page pays only for what it shows.** There is no index file. `@omuk/ui/button` is the button and nothing else,
    so a sign-in page never downloads a date picker.
 4. **Ours all the way down.** No headless library underneath and no second layer of class names. We started on
    wrappers around one, and every fix waited on code we did not own. Now, when something is wrong, it is our bug, and
@@ -50,15 +50,15 @@ It runs our apps in production. We made it public, under the MIT license, so tha
 Install from npm with an exact version:
 
 ```bash
-bun add omuk-ui@1.0.0-alpha.32
+bun add @omuk/ui@1.0.0-alpha.42
 ```
 
 - Pin the exact version: until `1.0.0`, any alpha can break the API. See [Versions](#versions).
-- The package is `omuk-ui`, and the imports use the same name (`omuk-ui/button`).
-- The `@omuk` scope on npm is not ours, so never install `@omuk/ui`.
-- Versions up to alpha.30 were briefly on npm as `@omukhq/ui`. That name is gone.
-- An older app that imports `@omuk/ui/…` can keep those imports while it moves: install it as
-  `"@omuk/ui": "npm:omuk-ui@<version>"`.
+- The package is `@omuk/ui`, and the imports use the same name (`@omuk/ui/button`).
+- Up to alpha.41, the package was on npm as `omuk-ui` (and up to alpha.30 as `@omukhq/ui`). Those names get no
+  new versions.
+- An older app that imports `omuk-ui/…` can keep those imports while it moves: install it as
+  `"omuk-ui": "npm:@omuk/ui@<version>"`.
 - Peer dependencies: `react` 19, `react-dom` 19 and `tailwindcss` 4.
 - The package is TypeScript source. Vite and Astro compile it as is. In Next.js, add it to `transpilePackages`.
 - A GitHub tag works too: `bun add github:omukhq/omuk-ui#v1.0.0-alpha.32`.
@@ -69,15 +69,15 @@ Then load the tokens and fonts in your stylesheet ([Tokens and fonts](#tokens-an
 
 The `omuk` command copies a component into your app as source files that you own. It also copies the files that
 the component imports, and installs its npm packages. You can then change the files as you like. It comes with the
-`omuk-ui` package:
+`@omuk/ui` package:
 
 ```bash
-npx omuk-ui init          # omuk.json, and the tokens and fonts
-npx omuk-ui add button    # button.tsx and the files it needs
-npx omuk-ui list          # every component; yours are marked
+npx @omuk/ui init          # omuk.json, and the tokens and fonts
+npx @omuk/ui add button    # button.tsx and the files it needs
+npx @omuk/ui list          # every component; yours are marked
 ```
 
-- In a project that has `omuk-ui` installed, `npx omuk add button` works too.
+- In a project that has `@omuk/ui` installed, `npx omuk add button` works too.
 
 - `init` puts the files in `src/components/ui` (or `components/ui`). Use `--dir <folder>` for another folder. It
   prints two `@import` lines for your stylesheet.
@@ -96,8 +96,8 @@ want to own and change the code.
 Import each component from its own path:
 
 ```tsx
-import { Button } from 'omuk-ui/button';
-import { toast } from 'omuk-ui/sonner';
+import { Button } from '@omuk/ui/button';
+import { toast } from '@omuk/ui/sonner';
 
 <Button isLoading={saving} loadingLabel="Saving" onClick={save}>
   Save
@@ -112,10 +112,10 @@ The package has short docs for AI agents in `agent-docs/`: one file for each com
 props, keys and notes. The files match the installed version. Add this line to your `AGENTS.md` (or `CLAUDE.md`):
 
 ```md
-Omuk UI: read node_modules/omuk-ui/agent-docs/index.md, then the file of each component you use.
+Omuk UI: read node_modules/@omuk/ui/agent-docs/index.md, then the file of each component you use.
 ```
 
-- An app that copies components with `omuk add` has no `node_modules/omuk-ui`. Point the agent to
+- An app that copies components with `omuk add` has no `node_modules/@omuk/ui`. Point the agent to
   `https://ui.omuk.dev/llms.txt` instead. `omuk init` prints the line.
 - The files come from the site's component pages (`site/scripts/agent-docs.ts`). Run `bun run agent-docs` after you
   change a page. `bun run test` fails when a file is out of date, when a page is missing, or when a props table names
@@ -123,11 +123,11 @@ Omuk UI: read node_modules/omuk-ui/agent-docs/index.md, then the file of each co
 
 ### Let an AI agent use the page
 
-`omuk-ui/agent` lets an agent read the controls on the page and act on them, with no screenshots and no clicks by
+`@omuk/ui/agent` lets an agent read the controls on the page and act on them, with no screenshots and no clicks by
 position. Load it only where an agent works: it is not in any component's bundle (3 KB compressed).
 
 ```ts
-import { createAgent } from 'omuk-ui/agent';
+import { createAgent } from '@omuk/ui/agent';
 
 const agent = createAgent({
   // The app decides: return false to refuse a step.
@@ -164,11 +164,11 @@ await agent.undo(); // puts back the last value the agent changed
 
 ### Check your own parts
 
-`omuk-ui/a11y` has the checks that the kit runs on each component. Use them in your tests on the parts that you
+`@omuk/ui/a11y` has the checks that the kit runs on each component. Use them in your tests on the parts that you
 build from the components. They need a DOM (for example happy-dom):
 
 ```tsx
-import { checkA11y, checkKeys } from 'omuk-ui/a11y';
+import { checkA11y, checkKeys } from '@omuk/ui/a11y';
 import { act } from 'react';
 
 expect(checkA11y(document.body)).toEqual([]);
@@ -195,11 +195,11 @@ expect(await checkKeys(document.body, { act })).toEqual([]);
 
 ### Prompts: alerts, modals and drawers from code
 
-`omuk-ui/prompt` opens a prompt from any handler and gives its answer as a promise. Put one `<PromptProvider />` in
+`@omuk/ui/prompt` opens a prompt from any handler and gives its answer as a promise. Put one `<PromptProvider />` in
 the app, inside the providers that the prompts' content needs.
 
 ```tsx
-import { PromptProvider, usePrompt } from 'omuk-ui/prompt';
+import { PromptProvider, usePrompt } from '@omuk/ui/prompt';
 
 const prompt = usePrompt();
 
@@ -237,7 +237,7 @@ const name = await prompt.open<string>({
 One component for a day, a day and a time, a range or a time. The value is ISO text, and its type follows `mode`:
 
 ```tsx
-import { DatePicker } from 'omuk-ui/date-picker';
+import { DatePicker } from '@omuk/ui/date-picker';
 
 <DatePicker value={day} onChange={setDay} />                                 // "2026-11-18"
 <DatePicker granularity="minute" value={at} onChange={setAt} />              // "2026-11-18T14:30"
@@ -250,7 +250,7 @@ import { DatePicker } from 'omuk-ui/date-picker';
 - Options: `minValue`, `maxValue`, `isDateUnavailable`, `visibleMonths`, `firstDayOfWeek`, `timeZone` (for "today"),
   `locale`, `hourCycle`, `validate`, `name` (`startName`, `endName` for a range), `size`.
 - For a filter: `placeholder` (shown until the field is used), `prefix` ("Updated:") and `showClear`.
-- `omuk-ui/calendar` is the calendar alone, for one day or a range.
+- `@omuk/ui/calendar` is the calendar alone, for one day or a range.
 - Gregorian only; no time zone in the value; no seconds.
 
 ## Tokens and fonts
@@ -260,9 +260,9 @@ relative to the stylesheet:
 
 ```css
 @import "tailwindcss";
-@import "../node_modules/omuk-ui/src/design/theme.css";
-@import "../node_modules/omuk-ui/src/design/fonts.css";
-@source "../node_modules/omuk-ui/src";
+@import "../node_modules/@omuk/ui/src/design/theme.css";
+@import "../node_modules/@omuk/ui/src/design/fonts.css";
+@source "../node_modules/@omuk/ui/src";
 ```
 
 - `theme.css` holds every token: colours for light and dark mode, sizes, radii, shadows.

@@ -3,7 +3,7 @@
 Alerts, dialogs and drawers opened from code. `open` gives the answer as a promise, and an alert stays open while its action runs.
 
 ```ts
-import { preloadPrompts, PromptProvider } from 'omuk-ui/prompt';
+import { preloadPrompts, PromptProvider } from '@omuk/ui/prompt';
 ```
 
 Source: `src/prompt.tsx`. Page: https://ui.omuk.dev/docs/prompt
@@ -13,7 +13,7 @@ Source: `src/prompt.tsx`. Page: https://ui.omuk.dev/docs/prompt
 Put one PromptProvider in the app. Then any handler opens a prompt with usePrompt, or with prompt outside a component. No open state in the caller.
 
 ```tsx
-import { PromptProvider } from 'omuk-ui/prompt';
+import { PromptProvider } from '@omuk/ui/prompt';
 
 // Once, near the root of the app, inside the providers that the prompts'
 // content needs (a router, a query client). The alert, dialog and drawer
@@ -33,8 +33,8 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
 open gives true for the action, false for Cancel, Escape or a click outside.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
-import { usePrompt } from 'omuk-ui/prompt';
+import { Button } from '@omuk/ui/button';
+import { usePrompt } from '@omuk/ui/prompt';
 import { useState } from 'react';
 
 export default function PromptAlert() {
@@ -69,8 +69,8 @@ export default function PromptAlert() {
 With onAction, the alert stays open while the work runs: its button keeps its size and shows a spinner. If the work throws, the message shows in the alert, and the person can try again. Press Delete twice: the first try fails.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
-import { usePrompt } from 'omuk-ui/prompt';
+import { Button } from '@omuk/ui/button';
+import { usePrompt } from '@omuk/ui/prompt';
 
 /** Fails the first time, so the example shows the error in the alert. */
 let tries = 0;
@@ -110,10 +110,10 @@ export default function PromptAction() {
 type: 'modal' takes any content. close(value) closes it, and open gives that value; Escape gives null.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
-import { Input } from 'omuk-ui/input';
-import { Label } from 'omuk-ui/label';
-import { usePrompt } from 'omuk-ui/prompt';
+import { Button } from '@omuk/ui/button';
+import { Input } from '@omuk/ui/input';
+import { Label } from '@omuk/ui/label';
+import { usePrompt } from '@omuk/ui/prompt';
 import { useId, useState } from 'react';
 
 function RenameForm({
@@ -176,8 +176,8 @@ export default function PromptModal() {
 type: 'drawer' slides in from an edge: right by default, or left, top, bottom.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
-import { usePrompt } from 'omuk-ui/prompt';
+import { Button } from '@omuk/ui/button';
+import { usePrompt } from '@omuk/ui/prompt';
 
 const EVENTS = [
   'Secret DATABASE_URL changed',

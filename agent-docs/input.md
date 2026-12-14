@@ -3,7 +3,7 @@
 A text field, 32 tall, with one edge, one focus ring and a red edge when it is invalid.
 
 ```ts
-import { Input } from 'omuk-ui/input';
+import { Input } from '@omuk/ui/input';
 ```
 
 Source: `src/input.tsx`. Page: https://ui.omuk.dev/docs/input
@@ -13,8 +13,8 @@ Source: `src/input.tsx`. Page: https://ui.omuk.dev/docs/input
 A Label above, linked with htmlFor. The field is 32 tall: the same as a default button, so they line up in a row.
 
 ```tsx
-import { Input } from 'omuk-ui/input';
-import { Label } from 'omuk-ui/label';
+import { Input } from '@omuk/ui/input';
+import { Label } from '@omuk/ui/label';
 import { useId } from 'react';
 
 export default function InputWithLabel() {
@@ -33,8 +33,8 @@ export default function InputWithLabel() {
 Set aria-invalid, not a class: the edge turns red, and a screen reader says the field is invalid. Link the message with aria-describedby.
 
 ```tsx
-import { Input } from 'omuk-ui/input';
-import { Label } from 'omuk-ui/label';
+import { Input } from '@omuk/ui/input';
+import { Label } from '@omuk/ui/label';
 import { useId } from 'react';
 
 export default function InputInvalid() {
@@ -63,7 +63,7 @@ export default function InputInvalid() {
 Disabled is a state, not a fade: the hover fill, a thin edge and muted text.
 
 ```tsx
-import { Input } from 'omuk-ui/input';
+import { Input } from '@omuk/ui/input';
 
 export default function InputStates() {
   return (

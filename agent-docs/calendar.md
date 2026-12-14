@@ -3,7 +3,7 @@
 A month grid to pick a day or a range, with the keyboard or the pointer.
 
 ```ts
-import { Calendar } from 'omuk-ui/calendar';
+import { Calendar } from '@omuk/ui/calendar';
 ```
 
 Source: `src/calendar.tsx`. Page: https://ui.omuk.dev/docs/calendar
@@ -13,7 +13,7 @@ Source: `src/calendar.tsx`. Page: https://ui.omuk.dev/docs/calendar
 The value is ISO text, such as 2026-11-23. minValue stops the past; isDateUnavailable crosses out the days that cannot be chosen, here the weekends.
 
 ```tsx
-import { Calendar, useToday } from 'omuk-ui/calendar';
+import { Calendar, useToday } from '@omuk/ui/calendar';
 import { useState } from 'react';
 
 /** Saturdays and Sundays: the office is closed. */
@@ -48,7 +48,7 @@ export default function CalendarDay() {
 In range mode, the first click sets one end and the second the other; the days between fill as the pointer moves. The value is { start, end }, always in order.
 
 ```tsx
-import { Calendar, type DateRange } from 'omuk-ui/calendar';
+import { Calendar, type DateRange } from '@omuk/ui/calendar';
 import { useState } from 'react';
 
 export default function CalendarRange() {

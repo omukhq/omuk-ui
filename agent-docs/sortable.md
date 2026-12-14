@@ -3,7 +3,7 @@
 A short list that the person puts in order, by dragging a handle or with the arrow keys.
 
 ```ts
-import { Sortable, SortableHandle, SortableItem } from 'omuk-ui/sortable';
+import { Sortable, SortableHandle, SortableItem } from '@omuk/ui/sortable';
 ```
 
 Source: `src/sortable.tsx`. Page: https://ui.omuk.dev/docs/sortable
@@ -13,7 +13,7 @@ Source: `src/sortable.tsx`. Page: https://ui.omuk.dev/docs/sortable
 Drag an item by its handle, or focus the handle, press Space, then press Up or Down. The items it passes slide aside; on the drop, onValueChange gets the new order.
 
 ```tsx
-import { Sortable, SortableHandle, SortableItem } from 'omuk-ui/sortable';
+import { Sortable, SortableHandle, SortableItem } from '@omuk/ui/sortable';
 import { useState } from 'react';
 
 const COLUMNS: Record<string, string> = {
@@ -52,7 +52,7 @@ export default function SortableColumns() {
 An item is a row: put anything beside the handle. Here the order is a list of records, rebuilt from the values that onValueChange gives back.
 
 ```tsx
-import { Sortable, SortableHandle, SortableItem } from 'omuk-ui/sortable';
+import { Sortable, SortableHandle, SortableItem } from '@omuk/ui/sortable';
 import { useState } from 'react';
 
 const STEPS = [

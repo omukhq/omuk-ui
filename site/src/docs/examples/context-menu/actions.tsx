@@ -1,4 +1,3 @@
-import { CopyIcon, FileTextIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 import {
   ContextMenu,
   ContextMenuContent,
@@ -6,7 +5,8 @@ import {
   ContextMenuSeparator,
   ContextMenuShortcut,
   ContextMenuTrigger,
-} from 'omuk-ui/context-menu';
+} from '@omuk/ui/context-menu';
+import { CopyIcon, FileTextIcon, PencilIcon, Trash2Icon } from 'lucide-react';
 
 export default function ContextMenuActions() {
   return (

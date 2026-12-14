@@ -3,7 +3,7 @@
 Views of one thing, one at a time. Arrow keys move between the tabs.
 
 ```ts
-import { Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants } from 'omuk-ui/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger, tabsListVariants } from '@omuk/ui/tabs';
 ```
 
 Source: `src/tabs.tsx`. Page: https://ui.omuk.dev/docs/tabs
@@ -13,7 +13,7 @@ Source: `src/tabs.tsx`. Page: https://ui.omuk.dev/docs/tabs
 The design system’s tabs: muted labels on a line, the selected one in the text colour over an accent underline. Only the colour changes, so nothing moves.
 
 ```tsx
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'omuk-ui/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@omuk/ui/tabs';
 
 export default function TabsLine() {
   return (
@@ -43,7 +43,7 @@ export default function TabsLine() {
 The default variant puts the tabs on a grey track and raises the selected one. Here the parent keeps the value, and a disabled tab is muted.
 
 ```tsx
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'omuk-ui/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@omuk/ui/tabs';
 import { useState } from 'react';
 
 const SNIPPETS: Record<string, string> = {
@@ -87,7 +87,7 @@ export default function TabsTrack() {
 With hiddenUntilFound, the browser’s Find in page searches the panels that are not selected, and a match selects its tab. Try ⌘F or Ctrl+F for a city named in the Regions tab. In Safari, which cannot do this yet, the panels stay hidden as usual.
 
 ```tsx
-import { Tabs, TabsContent, TabsList, TabsTrigger } from 'omuk-ui/tabs';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@omuk/ui/tabs';
 
 // The padding sits on a box inside each panel, not on the panel: a panel
 // that is hidden until found must keep its own box empty of display,

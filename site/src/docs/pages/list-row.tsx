@@ -34,7 +34,7 @@ export default function ListRowPage() {
       </DocSection>
       <DocSection
         title="Select many"
-        description="useSelection (omuk-ui/selection) turns the rows into a listbox of many: listProps(name) on the list, optionProps(id) on each row. A click picks one row, Shift + click a range, Ctrl or Cmd + click one more. Space adds or removes the focused row, and Shift with an arrow key grows the range."
+        description="useSelection (@omuk/ui/selection) turns the rows into a listbox of many: listProps(name) on the list, optionProps(id) on each row. A click picks one row, Shift + click a range, Ctrl or Cmd + click one more. Space adds or removes the focused row, and Shift with an arrow key grows the range."
       >
         <Example source={selectManySource}>
           <SelectMany />

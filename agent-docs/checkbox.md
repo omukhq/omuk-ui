@@ -3,7 +3,7 @@
 On or off, or partly on for a group. The whole row with its label is the target.
 
 ```ts
-import { Checkbox } from 'omuk-ui/checkbox';
+import { Checkbox } from '@omuk/ui/checkbox';
 ```
 
 Source: `src/checkbox.tsx`. Page: https://ui.omuk.dev/docs/checkbox
@@ -13,8 +13,8 @@ Source: `src/checkbox.tsx`. Page: https://ui.omuk.dev/docs/checkbox
 A Label after the box, linked with htmlFor: a press on the label toggles the box too. The box’s own target reaches past its edge, so a small box is still easy to hit.
 
 ```tsx
-import { Checkbox } from 'omuk-ui/checkbox';
-import { Label } from 'omuk-ui/label';
+import { Checkbox } from '@omuk/ui/checkbox';
+import { Label } from '@omuk/ui/label';
 import { useId, useState } from 'react';
 
 export default function CheckboxBasic() {
@@ -36,13 +36,13 @@ export default function CheckboxBasic() {
 In a horizontal Field, the box sits on the first line of its label, and the description runs below.
 
 ```tsx
-import { Checkbox } from 'omuk-ui/checkbox';
+import { Checkbox } from '@omuk/ui/checkbox';
 import {
   Field,
   FieldContent,
   FieldDescription,
   FieldLabel,
-} from 'omuk-ui/field';
+} from '@omuk/ui/field';
 import { useId } from 'react';
 
 export default function CheckboxWithDescription() {
@@ -72,8 +72,8 @@ export default function CheckboxWithDescription() {
 indeterminate draws a dash for a box over a group when only some of the group are on. Work it out from the group on each render; a press on it then turns them all off or on.
 
 ```tsx
-import { Checkbox } from 'omuk-ui/checkbox';
-import { Label } from 'omuk-ui/label';
+import { Checkbox } from '@omuk/ui/checkbox';
+import { Label } from '@omuk/ui/label';
 import { useId, useState } from 'react';
 
 const SECRETS = ['DATABASE_URL', 'STRIPE_KEY', 'MAIL_PASSWORD'];
@@ -121,8 +121,8 @@ export default function CheckboxIndeterminate() {
 Disabled has the hover fill and a thin edge, and a Label after it turns muted. aria-invalid gives the box a red edge.
 
 ```tsx
-import { Checkbox } from 'omuk-ui/checkbox';
-import { Label } from 'omuk-ui/label';
+import { Checkbox } from '@omuk/ui/checkbox';
+import { Label } from '@omuk/ui/label';
 import { useId } from 'react';
 
 export default function CheckboxStates() {

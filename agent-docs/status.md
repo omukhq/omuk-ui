@@ -3,7 +3,7 @@
 A word and a dot in one colour: live, check this, failed.
 
 ```ts
-import { Status } from 'omuk-ui/status';
+import { Status } from '@omuk/ui/status';
 ```
 
 Source: `src/status.tsx`. Page: https://ui.omuk.dev/docs/status
@@ -13,7 +13,7 @@ Source: `src/status.tsx`. Page: https://ui.omuk.dev/docs/status
 Success for live, done or connected. Warning for something to check. Danger for a failure. Muted, the default, for a state that needs nothing.
 
 ```tsx
-import { Status } from 'omuk-ui/status';
+import { Status } from '@omuk/ui/status';
 
 export default function StatusTones() {
   return (
@@ -32,7 +32,7 @@ export default function StatusTones() {
 At the end of a row, the status says the state in one or two words. The row’s second line says why.
 
 ```tsx
-import { Status } from 'omuk-ui/status';
+import { Status } from '@omuk/ui/status';
 
 const ENVIRONMENTS = [
   {

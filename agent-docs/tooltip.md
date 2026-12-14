@@ -3,7 +3,7 @@
 A short name for a control with no text, shown on hover and on keyboard focus.
 
 ```ts
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from 'omuk-ui/tooltip';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@omuk/ui/tooltip';
 ```
 
 Source: `src/tooltip.tsx`. Page: https://ui.omuk.dev/docs/tooltip
@@ -13,14 +13,14 @@ Source: `src/tooltip.tsx`. Page: https://ui.omuk.dev/docs/tooltip
 Each icon button has an aria-label, and the tooltip shows the same name, with its shortcut in a kbd. In a TooltipProvider, one tooltip shows at a time: slide along the row, and the next name shows at once.
 
 ```tsx
-import { BoldIcon, ItalicIcon, LinkIcon, UnderlineIcon } from 'lucide-react';
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from 'omuk-ui/tooltip';
+} from '@omuk/ui/tooltip';
+import { BoldIcon, ItalicIcon, LinkIcon, UnderlineIcon } from 'lucide-react';
 
 const TOOLS = [
   { name: 'Bold', keys: '⌘B', Icon: BoldIcon },
@@ -57,13 +57,13 @@ export default function TooltipToolbar() {
 side picks where it opens. With no room there, it takes the other side. This provider has no delay, so each name shows as soon as the pointer is over its button.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from 'omuk-ui/tooltip';
+} from '@omuk/ui/tooltip';
 
 const SIDES = [
   { side: 'top', label: 'Top' },

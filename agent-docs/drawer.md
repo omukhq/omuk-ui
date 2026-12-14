@@ -14,7 +14,7 @@ import {
   DrawerPortal,
   DrawerTitle,
   DrawerTrigger,
-} from 'omuk-ui/drawer';
+} from '@omuk/ui/drawer';
 ```
 
 Source: `src/drawer.tsx`. Page: https://ui.omuk.dev/docs/drawer
@@ -24,7 +24,7 @@ Source: `src/drawer.tsx`. Page: https://ui.omuk.dev/docs/drawer
 The header and the footer stay in place, and the fields between them scroll. Save closes the drawer from state; DrawerClose closes it with no change.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import {
   Drawer,
   DrawerClose,
@@ -34,9 +34,9 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from 'omuk-ui/drawer';
-import { Input } from 'omuk-ui/input';
-import { Label } from 'omuk-ui/label';
+} from '@omuk/ui/drawer';
+import { Input } from '@omuk/ui/input';
+import { Label } from '@omuk/ui/label';
 import { type FormEvent, useState } from 'react';
 
 export default function DrawerEdit() {
@@ -88,7 +88,7 @@ export default function DrawerEdit() {
 direction picks the edge. A side drawer is three quarters of the width, up to a limit; a top or a bottom one is the full width, up to four fifths of the height.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import {
   Drawer,
   DrawerClose,
@@ -98,7 +98,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from 'omuk-ui/drawer';
+} from '@omuk/ui/drawer';
 
 const DIRECTIONS = [
   { direction: 'left', label: 'From the left' },

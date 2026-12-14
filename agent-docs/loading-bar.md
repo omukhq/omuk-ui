@@ -3,7 +3,7 @@
 A thin bar at the window’s top while a click waits: a link to a page, a menu item, a key.
 
 ```ts
-import { barProgress, isBusy, LoadingBar, useLoadingBar, whileBusy } from 'omuk-ui/loading-bar';
+import { barProgress, isBusy, LoadingBar, useLoadingBar, whileBusy } from '@omuk/ui/loading-bar';
 ```
 
 Source: `src/loading-bar.tsx`. Page: https://ui.omuk.dev/docs/loading-bar
@@ -13,8 +13,8 @@ Source: `src/loading-bar.tsx`. Page: https://ui.omuk.dev/docs/loading-bar
 Press a button and watch the window's top. The bar starts at a tenth, creeps toward nine tenths, then fills and fades when the wait ends. A wait under 150 ms shows nothing.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
-import { LoadingBar, whileBusy } from 'omuk-ui/loading-bar';
+import { Button } from '@omuk/ui/button';
+import { LoadingBar, whileBusy } from '@omuk/ui/loading-bar';
 
 function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -53,7 +53,7 @@ export default function LoadingBarMenuItem() {
 The app's Link starts the bar on a plain click. The bar ends when the router says the new page shows. A click with a key held (a new tab) starts nothing.
 
 ```tsx
-import { whileBusy } from 'omuk-ui/loading-bar';
+import { whileBusy } from '@omuk/ui/loading-bar';
 
 // In Next.js: a promise the next page's commit resolves.
 // In TanStack Router: router.load().

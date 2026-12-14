@@ -3,7 +3,7 @@
 The name of a field, linked to it, in the form’s type.
 
 ```ts
-import { Label } from 'omuk-ui/label';
+import { Label } from '@omuk/ui/label';
 ```
 
 Source: `src/label.tsx`. Page: https://ui.omuk.dev/docs/label
@@ -13,8 +13,8 @@ Source: `src/label.tsx`. Page: https://ui.omuk.dev/docs/label
 A medium-weight label, linked to its field with htmlFor. A press on the label puts the focus in the field.
 
 ```tsx
-import { Input } from 'omuk-ui/input';
-import { Label } from 'omuk-ui/label';
+import { Input } from '@omuk/ui/input';
+import { Label } from '@omuk/ui/label';
 import { useId } from 'react';
 
 export default function LabelBasic() {
@@ -33,9 +33,9 @@ export default function LabelBasic() {
 After a checkbox or a switch, with the normal weight. A press on the label toggles the control. When the control before it is disabled, the label turns muted on its own.
 
 ```tsx
-import { Checkbox } from 'omuk-ui/checkbox';
-import { Label } from 'omuk-ui/label';
-import { Switch } from 'omuk-ui/switch';
+import { Checkbox } from '@omuk/ui/checkbox';
+import { Label } from '@omuk/ui/label';
+import { Switch } from '@omuk/ui/switch';
 import { useId } from 'react';
 
 export default function LabelWithControl() {
@@ -64,8 +64,8 @@ export default function LabelWithControl() {
 The label is a row with gap 2, so a muted note such as “Optional” can sit beside the name, inside the label.
 
 ```tsx
-import { Input } from 'omuk-ui/input';
-import { Label } from 'omuk-ui/label';
+import { Input } from '@omuk/ui/input';
+import { Label } from '@omuk/ui/label';
 import { useId } from 'react';
 
 export default function LabelWithHint() {

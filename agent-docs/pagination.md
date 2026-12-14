@@ -11,7 +11,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from 'omuk-ui/pagination';
+} from '@omuk/ui/pagination';
 ```
 
 Source: `src/pagination.tsx`. Page: https://ui.omuk.dev/docs/pagination
@@ -29,7 +29,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from 'omuk-ui/pagination';
+} from '@omuk/ui/pagination';
 import { type MouseEvent, useState } from 'react';
 
 const LAST_PAGE = 12;
@@ -101,7 +101,7 @@ import {
   PaginationItem,
   PaginationNext,
   PaginationPrevious,
-} from 'omuk-ui/pagination';
+} from '@omuk/ui/pagination';
 import { type MouseEvent, useState } from 'react';
 
 const TOTAL = 134;

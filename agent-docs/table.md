@@ -12,7 +12,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'omuk-ui/table';
+} from '@omuk/ui/table';
 ```
 
 Source: `src/table.tsx`. Page: https://ui.omuk.dev/docs/table
@@ -22,16 +22,15 @@ Source: `src/table.tsx`. Page: https://ui.omuk.dev/docs/table
 Numbers sit on the right, in mono at the extra-small size, so the digits line up. A row’s actions go in a menu behind an extra-small ghost button at the row’s end.
 
 ```tsx
-import { MoreHorizontalIcon } from 'lucide-react';
-import { Badge } from 'omuk-ui/badge';
-import { Button } from 'omuk-ui/button';
+import { Badge } from '@omuk/ui/badge';
+import { Button } from '@omuk/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from 'omuk-ui/dropdown-menu';
+} from '@omuk/ui/dropdown-menu';
 import {
   Table,
   TableBody,
@@ -39,7 +38,8 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'omuk-ui/table';
+} from '@omuk/ui/table';
+import { MoreHorizontalIcon } from 'lucide-react';
 
 const INVOICES = [
   {
@@ -134,7 +134,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'omuk-ui/table';
+} from '@omuk/ui/table';
 
 const USAGE = [
   { service: 'Web app', requests: 1284330, errors: 212 },
@@ -191,9 +191,9 @@ export default function TableTotals() {
 useSelection selects as a file manager does: a click picks one row, Shift + click a range, Ctrl or Cmd + click one more. Each row’s checkbox adds or removes it, and Shift + click on a checkbox fills the range. The status line is read out as it changes.
 
 ```tsx
-import { Button } from 'omuk-ui/button';
-import { Checkbox } from 'omuk-ui/checkbox';
-import { useSelection } from 'omuk-ui/selection';
+import { Button } from '@omuk/ui/button';
+import { Checkbox } from '@omuk/ui/checkbox';
+import { useSelection } from '@omuk/ui/selection';
 import {
   Table,
   TableBody,
@@ -201,7 +201,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from 'omuk-ui/table';
+} from '@omuk/ui/table';
 
 const FILES = [
   { id: 'brief', name: 'Brief.pdf', size: '240 KB', changed: 'Today' },
@@ -279,7 +279,7 @@ The parts are the table’s own elements: Table, TableHeader, TableBody, TableFo
 
 ## useSelection
 
-From omuk-ui/selection. It takes the props below and returns props to spread: rowProps(id) on a TableRow, checkboxProps(id) on its Checkbox, allProps() on the head’s Checkbox, statusProps() on the line that counts. It also returns value, count, isSelected(id), selectAll() and clear().
+From @omuk/ui/selection. It takes the props below and returns props to spread: rowProps(id) on a TableRow, checkboxProps(id) on its Checkbox, allProps() on the head’s Checkbox, statusProps() on the line that counts. It also returns value, count, isSelected(id), selectAll() and clear().
 
 | Prop | Type | Default | What it does |
 |---|---|---|---|

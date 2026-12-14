@@ -19,7 +19,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from 'omuk-ui/dropdown-menu';
+} from '@omuk/ui/dropdown-menu';
 ```
 
 Source: `src/dropdown-menu.tsx`. Page: https://ui.omuk.dev/docs/dropdown-menu
@@ -29,13 +29,7 @@ Source: `src/dropdown-menu.tsx`. Page: https://ui.omuk.dev/docs/dropdown-menu
 An icon at the start of each item, a shortcut at the end. A destructive item comes last, after a separator.
 
 ```tsx
-import {
-  ChevronDownIcon,
-  CopyIcon,
-  PencilIcon,
-  Trash2Icon,
-} from 'lucide-react';
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -43,7 +37,13 @@ import {
   DropdownMenuSeparator,
   DropdownMenuShortcut,
   DropdownMenuTrigger,
-} from 'omuk-ui/dropdown-menu';
+} from '@omuk/ui/dropdown-menu';
+import {
+  ChevronDownIcon,
+  CopyIcon,
+  PencilIcon,
+  Trash2Icon,
+} from 'lucide-react';
 
 export default function DropdownMenuActions() {
   return (
@@ -87,8 +87,7 @@ export default function DropdownMenuActions() {
 Radio items pick one value, a checkbox item turns a setting on or off. A tick marks the current value, at the start of the row.
 
 ```tsx
-import { ChevronDownIcon } from 'lucide-react';
-import { Button } from 'omuk-ui/button';
+import { Button } from '@omuk/ui/button';
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -101,7 +100,8 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from 'omuk-ui/dropdown-menu';
+} from '@omuk/ui/dropdown-menu';
+import { ChevronDownIcon } from 'lucide-react';
 import { useState } from 'react';
 
 export default function DropdownMenuChoices() {

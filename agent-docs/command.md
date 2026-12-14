@@ -3,7 +3,7 @@
 A search field over a list of commands, for ⌘K: type to narrow it, the arrow keys to move, Enter to run.
 
 ```ts
-import { Command, CommandDialog } from 'omuk-ui/command';
+import { Command, CommandDialog } from '@omuk/ui/command';
 ```
 
 Source: `src/command.tsx`. Page: https://ui.omuk.dev/docs/command
@@ -13,9 +13,9 @@ Source: `src/command.tsx`. Page: https://ui.omuk.dev/docs/command
 CommandDialog is the menu for ⌘K. Bind the key in your app and pass open. A chosen command closes the dialog, then runs. Groups keep the order of their first command; type “api” to find Access tokens by a keyword.
 
 ```tsx
+import { Button } from '@omuk/ui/button';
+import { CommandDialog, type CommandItem } from '@omuk/ui/command';
 import { FolderIcon, KeyRoundIcon, MoonIcon, SunIcon } from 'lucide-react';
-import { Button } from 'omuk-ui/button';
-import { CommandDialog, type CommandItem } from 'omuk-ui/command';
 import { useState } from 'react';
 
 export default function CommandDialogExample() {
@@ -78,7 +78,7 @@ export default function CommandDialogExample() {
 Command is the same menu without the dialog, on any surface. A disabled command shows, but the keys skip it.
 
 ```tsx
-import { Command, type CommandItem } from 'omuk-ui/command';
+import { Command, type CommandItem } from '@omuk/ui/command';
 import { useState } from 'react';
 
 const FRUITS = ['Apple', 'Banana', 'Cherry', 'Mango', 'Orange', 'Pear'];

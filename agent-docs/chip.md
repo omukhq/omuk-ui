@@ -3,7 +3,7 @@
 A small removable token: a filter that is on, an email in a list of invites.
 
 ```ts
-import { Chip } from 'omuk-ui/chip';
+import { Chip } from '@omuk/ui/chip';
 ```
 
 Source: `src/chip.tsx`. Page: https://ui.omuk.dev/docs/chip
@@ -13,7 +13,7 @@ Source: `src/chip.tsx`. Page: https://ui.omuk.dev/docs/chip
 With onRemove, the chip draws a remove button at its end. Give each one a removeLabel that names what it removes.
 
 ```tsx
-import { Chip } from 'omuk-ui/chip';
+import { Chip } from '@omuk/ui/chip';
 import { useState } from 'react';
 
 const INVITES = [
@@ -59,7 +59,7 @@ export default function ChipInvites() {
 Without onRemove, a chip is a plain token: a tag on a record that the person cannot change here.
 
 ```tsx
-import { Chip } from 'omuk-ui/chip';
+import { Chip } from '@omuk/ui/chip';
 
 export default function ChipTags() {
   return (

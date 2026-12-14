@@ -16,7 +16,7 @@ import {
   AlertDialogPortal,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from 'omuk-ui/alert-dialog';
+} from '@omuk/ui/alert-dialog';
 ```
 
 Source: `src/alert-dialog.tsx`. Page: https://ui.omuk.dev/docs/alert-dialog
@@ -36,8 +36,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from 'omuk-ui/alert-dialog';
-import { Button } from 'omuk-ui/button';
+} from '@omuk/ui/alert-dialog';
+import { Button } from '@omuk/ui/button';
 import { useState } from 'react';
 
 function wait(ms: number) {
@@ -96,7 +96,6 @@ export default function AlertDialogDelete() {
 size: 'sm' is a narrow dialog whose two buttons share the width. AlertDialogMedia holds an icon above the title.
 
 ```tsx
-import { FileXIcon } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -108,8 +107,9 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from 'omuk-ui/alert-dialog';
-import { Button } from 'omuk-ui/button';
+} from '@omuk/ui/alert-dialog';
+import { Button } from '@omuk/ui/button';
+import { FileXIcon } from 'lucide-react';
 import { useState } from 'react';
 
 export default function AlertDialogDiscard() {
