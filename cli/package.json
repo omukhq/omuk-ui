@@ -1,9 +1,10 @@
 {
-  "name": "omuk",
-  "version": "1.0.0-alpha.32",
-  "private": true,
+  "name": "@omuk/cli",
+  "version": "1.0.0-alpha.42",
   "description": "Add Omuk UI components to your app, one at a time, as files you own.",
   "license": "MIT",
+  "homepage": "https://ui.omuk.dev",
+  "author": "Omuk",
   "type": "module",
   "bin": {
     "omuk": "dist/omuk.js"

@@ -4,6 +4,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Added
+
+- The `omuk` command is on npm on its own as `@omuk/cli`, at the kit's version: `npx @omuk/cli add button` (or
+  `init`, `list`). It still ships inside `@omuk/ui`, so `npx omuk …` works in an app that has the package.
+  `@omukhq/cli` gets no new versions.
+
+### Fixed
+
+- Site, Install: the `omuk` command lines lost the space after the package name in alpha.42
+  (`npx @omuk/uiinit`). They are now `npx @omuk/cli init`, `add` and `list`.
+
 ## [1.0.0-alpha.42] - 2026-12-14
 
 ### Changed (breaking)

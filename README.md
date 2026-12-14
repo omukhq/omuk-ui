@@ -69,12 +69,12 @@ Then load the tokens and fonts in your stylesheet ([Tokens and fonts](#tokens-an
 
 The `omuk` command copies a component into your app as source files that you own. It also copies the files that
 the component imports, and installs its npm packages. You can then change the files as you like. It comes with the
-`@omuk/ui` package:
+`@omuk/cli` package (and inside `@omuk/ui`):
 
 ```bash
-npx @omuk/ui init          # omuk.json, and the tokens and fonts
-npx @omuk/ui add button    # button.tsx and the files it needs
-npx @omuk/ui list          # every component; yours are marked
+npx @omuk/cli init          # omuk.json, and the tokens and fonts
+npx @omuk/cli add button    # button.tsx and the files it needs
+npx @omuk/cli list          # every component; yours are marked
 ```
 
 - In a project that has `@omuk/ui` installed, `npx omuk add button` works too.
@@ -299,13 +299,13 @@ To release:
 
 1. Write the release's notes under `## [Unreleased]` in `CHANGELOG.md`, and commit them.
 2. Run `bun run release <version>` on `main` (for example `bun run release 1.0.0-alpha.36`). It sets the version
-   in `package.json`, moves the Unreleased notes under the version, makes the agent docs again, runs
+   in `package.json` and `cli/package.json`, moves the Unreleased notes under the version, makes the agent docs again, runs
    `bun run check`, commits, tags `v<version>` and pushes (`scripts/release.ts`).
 3. GitHub publishes the tag to npm (`.github/workflows/publish.yml`, the Actions tab shows the run). It uses npm
    Trusted Publishing: npm trusts that workflow (the package's settings on npmjs.com), so no npm token is kept
    anywhere, and the package gets a provenance statement. It publishes with the `alpha` dist-tag
    (`publishConfig` in `package.json`). It builds the `omuk` command first (`prepublishOnly`), which ships inside
-   the package; `cli/` is not published on its own (`"private": true`).
+   the package. Then it publishes `cli/` on its own as `@omuk/cli`, at the same version.
 4. Run `bun scripts/update-apps.ts` to move the apps that use Omuk UI to the new version. Run it with `--dry-run`
    first to see what it will do. For each app's repo, it:
    - makes a branch;
