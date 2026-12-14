@@ -5,6 +5,16 @@
   "license": "MIT",
   "homepage": "https://ui.omuk.dev",
   "author": "Omuk",
+  "bugs": "https://github.com/omukhq/omuk-ui/issues",
+  "keywords": [
+    "omuk",
+    "react",
+    "ui",
+    "components",
+    "cli",
+    "tailwindcss",
+    "shadcn"
+  ],
   "type": "module",
   "bin": {
     "omuk": "dist/omuk.js"
