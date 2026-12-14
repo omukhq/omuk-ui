@@ -60,7 +60,14 @@ function DialogContent({
       <DialogOverlay />
       <ModalPopup
         data-slot="dialog-content"
-        className={cn(MODAL, 'max-w-lg', className)}
+        className={cn(
+          MODAL,
+          'max-w-lg',
+          // The header keeps clear of the close button (16 in, 32 wide),
+          // so a long title wraps before it.
+          showCloseButton && '*:data-[slot=dialog-header]:pr-8',
+          className,
+        )}
         {...props}
       >
         {children}
