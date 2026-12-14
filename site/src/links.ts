@@ -12,9 +12,14 @@ export const DESIGN_URL = `${REPO_URL}/blob/main/docs/DESIGN.md`;
 export const NPM_PACKAGE = '@omuk/ui';
 export const INSTALL_LINE = `bun add ${NPM_PACKAGE}@${version}`;
 
+/** A file of the repo on GitHub, by its path from the repo's root. */
+export function repoUrl(path: string) {
+  return `${REPO_URL}/blob/main/${path}`;
+}
+
 /** A component's source file on GitHub. */
 export function sourceUrl(file: string) {
-  return `${REPO_URL}/blob/main/src/${file}`;
+  return repoUrl(`src/${file}`);
 }
 
 /** The home page's parts, in order: the header links to each. */

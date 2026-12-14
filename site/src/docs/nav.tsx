@@ -10,8 +10,8 @@ import { Link } from '../router';
 import { DOCS_BY_NAME, preloadPage } from './registry';
 
 /**
- * Every component, A to Z, with a search that narrows the list as you
- * type. The current page is marked. `onNavigate` closes the phone's drawer
+ * The guides (the omuk command), then every component, A to Z, with a
+ * search that narrows the list as you type. The current page is marked. `onNavigate` closes the phone's drawer
  * after a pick.
  */
 export function DocsNav({

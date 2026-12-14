@@ -12,16 +12,17 @@ import {
   useState,
 } from 'react';
 import { setDocsNavOpener } from '../docs-nav-store';
-import { DESIGN_URL, sourceUrl } from '../links';
+import { DESIGN_URL, repoUrl, sourceUrl } from '../links';
 import { Link } from '../router';
 import { ImportLine } from './blocks';
 import { DocsNav } from './nav';
 import {
   DOCS_BY_NAME,
-  type DocEntry,
   docFor,
   importLine,
+  isGuide,
   loadedPage,
+  type Page,
   preloadPage,
 } from './registry';
 
@@ -37,7 +38,7 @@ const pages = new Map<string, LazyExoticComponent<ComponentType>>();
  * until the code comes, and can hold it for up to 300 ms even when the
  * code is quick.
  */
-function pageFor(entry: DocEntry): ComponentType | null {
+function pageFor(entry: Page): ComponentType | null {
   const ready = loadedPage(entry.slug);
   if (ready) return ready;
   if (!entry.load) return null;
@@ -58,7 +59,7 @@ function NotWritten() {
 }
 
 /** Starts a page's code on hover; a failed load waits for the click. */
-function preload(entry: DocEntry) {
+function preload(entry: Page) {
   preloadPage(entry).catch(() => {});
 }
 
@@ -121,7 +122,8 @@ function PhoneNav({ current }: { current: string }) {
 
 type Heading = { id: string; title: string };
 
-function DocPage({ entry }: { entry: DocEntry }) {
+function DocPage({ entry }: { entry: Page }) {
+  const guide = isGuide(entry);
   // Picked once for the visit: if the lazy one is showing when the code
   // lands, a swap to the ready one would mount the page again.
   const [Page] = useState(() => pageFor(entry));
@@ -170,20 +172,28 @@ function DocPage({ entry }: { entry: DocEntry }) {
         </p>
         <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3">
           <div className="w-full sm:w-auto sm:min-w-80">
-            <ImportLine code={importLine(entry)} />
+            {guide ? (
+              <ImportLine code={entry.line} label="Copy the command" />
+            ) : (
+              <ImportLine code={importLine(entry)} />
+            )}
           </div>
           <a
-            href={sourceUrl(`${entry.file}.tsx`)}
+            href={
+              guide ? repoUrl(entry.source) : sourceUrl(`${entry.file}.tsx`)
+            }
             className="rounded-sm text-sm text-foreground underline-offset-4 hover:underline focus-visible:focus-ring"
           >
             Source
           </a>
-          <a
-            href={DESIGN_URL}
-            className="rounded-sm text-sm text-foreground underline-offset-4 hover:underline focus-visible:focus-ring"
-          >
-            Design rules
-          </a>
+          {!guide && (
+            <a
+              href={DESIGN_URL}
+              className="rounded-sm text-sm text-foreground underline-offset-4 hover:underline focus-visible:focus-ring"
+            >
+              Design rules
+            </a>
+          )}
         </div>
         {Page ? (
           <Suspense fallback={<PageSkeleton />}>

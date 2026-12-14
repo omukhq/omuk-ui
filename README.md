@@ -88,6 +88,8 @@ npx @omuk/cli list          # every component; yours are marked
   you changed. Use `--overwrite` to replace those files too.
 - `omuk.json` records each component, its version and each file that omuk wrote.
 
+The full guide to the command is at [ui.omuk.dev/docs/cli](https://ui.omuk.dev/docs/cli).
+
 Both ways come from the same source files. Use the package if you want updates by version, and the command if you
 want to own and change the code.
 

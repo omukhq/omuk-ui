@@ -1,7 +1,8 @@
 import type { ComponentType } from 'react';
 
-// Every component's page, in the README's groups. The sidebar, the home
-// page's index, the page titles and the sitemap all read this list.
+// Every component's page, in the README's groups, and the guides (GUIDES:
+// the omuk command). The sidebar, the home page's index, the page titles
+// and the sitemap all read these lists.
 //
 // `load` imports the page's code: each page is a chunk of its own, so a
 // visit to /docs/button never downloads the date picker. A page that is not
@@ -9,6 +10,7 @@ import type { ComponentType } from 'react';
 // so and links to the source.
 
 export type DocGroup =
+  | 'Get started'
   | 'Actions'
   | 'Forms'
   | 'Dates'
@@ -29,6 +31,22 @@ export type DocEntry = {
   imports?: string;
   load?: () => Promise<{ default: ComponentType }>;
 };
+
+/**
+ * A page that is not a component (the omuk command): no import line and no
+ * props check. `line` takes the import line's place, `source` is the file
+ * the Source link opens, from the repo's root.
+ */
+export type GuideEntry = Omit<DocEntry, 'file' | 'imports'> & {
+  line: string;
+  source: string;
+};
+
+export type Page = DocEntry | GuideEntry;
+
+export function isGuide(entry: Page): entry is GuideEntry {
+  return 'line' in entry;
+}
 
 /** The import line a page shows: `import { Button } from '@omuk/ui/button';`. */
 export function importLine(entry: DocEntry) {
@@ -435,15 +453,36 @@ export const DOCS: DocEntry[] = [
   },
 ];
 
+/** The pages that are not a component, in their order. */
+export const GUIDES: GuideEntry[] = [
+  {
+    slug: 'cli',
+    name: 'The omuk command',
+    group: 'Get started',
+    line: 'npx @omuk/cli add button',
+    source: 'cli/src/main.ts',
+    load: () => import('./pages/cli'),
+    description:
+      'Copies components into your app as source files you own, with the files they import and their npm packages. Run it again to update.',
+  },
+];
+
+/** Every page: the guides, then the components. */
+export const PAGES: Page[] = [...GUIDES, ...DOCS];
+
 /** The entry for a slug, or undefined. */
-export function docFor(slug: string) {
-  return DOCS.find((entry) => entry.slug === slug);
+export function docFor(slug: string): Page | undefined {
+  return PAGES.find((entry) => entry.slug === slug);
 }
 
-/** Every page by name, A to Z: the sidebar's order, and previous and next. */
-export const DOCS_BY_NAME = [...DOCS].sort((a, b) =>
-  a.name.localeCompare(b.name),
-);
+/**
+ * The sidebar's order, and previous and next: the guides first, then every
+ * component by name, A to Z.
+ */
+export const DOCS_BY_NAME: Page[] = [
+  ...GUIDES,
+  ...[...DOCS].sort((a, b) => a.name.localeCompare(b.name)),
+];
 
 /** The first page of the docs, where /docs leads. */
 export const FIRST_DOC = DOCS[0];
@@ -454,7 +493,7 @@ const loaded = new Map<string, ComponentType>();
  * Loads a page's code and keeps its component. A link calls it on hover
  * and on focus, so a click on it usually finds the page ready.
  */
-export function preloadPage(entry: DocEntry) {
+export function preloadPage(entry: Page) {
   const load = entry.load;
   if (!load || loaded.has(entry.slug)) return Promise.resolve();
   return load().then((module) => {

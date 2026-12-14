@@ -5,7 +5,8 @@ One file below for each component: its import, examples, props, keys and notes.
 
 ## Set up
 
-Install the package (`bun add @omuk/ui@1.0.0-alpha.42`), or copy components into the app with `npx @omuk/cli add <name>`.
+Install the package (`bun add @omuk/ui@1.0.0-alpha.42`), or copy components into the app with `npx @omuk/cli add <name>`
+([The omuk command](cli.md)).
 Load the tokens and fonts in the main stylesheet:
 
 ```css

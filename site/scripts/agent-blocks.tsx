@@ -17,9 +17,16 @@ function md(text: string) {
 /** A description or a note as Markdown: `<code>` becomes backticks. */
 function text(node: ReactNode) {
   if (typeof node === 'string') return node;
+  // The markup's entities go back to text: the block draws this text again,
+  // and agent-docs.ts decodes it once, so `'` would stay `&#x27;`.
   return renderToStaticMarkup(node)
     .replace(/<code[^>]*>(.*?)<\/code>/g, '`$1`')
-    .replace(/<[^>]+>/g, '');
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;/g, "'")
+    .replace(/&amp;/g, '&');
 }
 
 function cell(value: string) {
@@ -51,8 +58,14 @@ export function Example({ source }: { source: string; children?: ReactNode }) {
   return md(`\n\n\`\`\`tsx\n${source.trim()}\n\`\`\``);
 }
 
-export function CodeView({ code }: { code: string }) {
-  return md(`\n\n\`\`\`tsx\n${code.trim()}\n\`\`\``);
+export function CodeView({
+  code,
+  lang = 'tsx',
+}: {
+  code: string;
+  lang?: string;
+}) {
+  return md(`\n\n\`\`\`${lang}\n${code.trim()}\n\`\`\``);
 }
 
 /** The props each page's tables name, for agent-docs.ts to check. */

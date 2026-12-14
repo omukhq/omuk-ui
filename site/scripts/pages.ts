@@ -12,7 +12,7 @@
 // (a slow phone: about a second sooner), and the script takes it over.
 
 import { join } from 'node:path';
-import { DOCS, FIRST_DOC } from '../src/docs/registry';
+import { FIRST_DOC, PAGES } from '../src/docs/registry';
 import { HOME_DESCRIPTION, HOME_TITLE } from '../src/page-meta';
 
 const SITE = 'https://ui.omuk.dev';
@@ -64,7 +64,7 @@ function pageHtml(title: string, description: string, url: string) {
   return html;
 }
 
-for (const entry of DOCS) {
+for (const entry of PAGES) {
   const url = `${SITE}/docs/${entry.slug}`;
   const html = pageHtml(`${entry.name}: Omuk UI`, entry.description, url);
   await Bun.write(
@@ -90,7 +90,10 @@ await Bun.write(
 await Bun.write(join(dist, 'index.html'), await withApp(home, '/'));
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = [`${SITE}/`, ...DOCS.map((entry) => `${SITE}/docs/${entry.slug}`)];
+const urls = [
+  `${SITE}/`,
+  ...PAGES.map((entry) => `${SITE}/docs/${entry.slug}`),
+];
 await Bun.write(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
@@ -100,4 +103,4 @@ ${urls.map((url) => `  <url><loc>${url}</loc><lastmod>${today}</lastmod></url>`)
 `,
 );
 
-console.log(`pages: ${DOCS.length + 1} docs pages and the sitemap`);
+console.log(`pages: ${PAGES.length + 1} docs pages and the sitemap`);

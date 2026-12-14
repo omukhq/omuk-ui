@@ -54,6 +54,7 @@ The same components are on npm as [`@omuk/ui`](https://www.npmjs.com/package/@om
 updates by version. Use the command if you want to own and change the code. In an app that has `@omuk/ui`
 installed, `npx omuk add button` works too.
 
+- Full guide to the command: [ui.omuk.dev/docs/cli](https://ui.omuk.dev/docs/cli)
 - Docs: [ui.omuk.dev](https://ui.omuk.dev)
 - Docs for AI agents: [ui.omuk.dev/llms.txt](https://ui.omuk.dev/llms.txt)
 - Source: [github.com/omukhq/omuk-ui](https://github.com/omukhq/omuk-ui)

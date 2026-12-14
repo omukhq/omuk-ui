@@ -1,4 +1,4 @@
-import { DOCS, FIRST_DOC } from './docs/registry';
+import { FIRST_DOC, PAGES } from './docs/registry';
 
 // Each page's title and description, in one place: the browser tab reads
 // the title, and the build writes both into each page's own HTML file
@@ -14,6 +14,6 @@ export const HOME_DESCRIPTION =
 export function titleFor(path: string) {
   const slug = path.replace(/^\/docs\/?/, '').replace(/\/$/, '');
   if (!path.startsWith('/docs')) return HOME_TITLE;
-  const entry = DOCS.find((each) => each.slug === (slug || FIRST_DOC.slug));
+  const entry = PAGES.find((each) => each.slug === (slug || FIRST_DOC.slug));
   return entry ? `${entry.name}: Omuk UI` : 'Not found: Omuk UI';
 }

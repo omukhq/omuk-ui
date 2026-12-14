@@ -99,8 +99,12 @@ function Highlighted({ code }: { code: string }) {
   );
 }
 
-/** A file's code, scrolling inside its frame, with a copy button. */
-export function CodeView({ code }: { code: string }) {
+/**
+ * A file's code, scrolling inside its frame, with a copy button. `lang`
+ * names the language for the agent docs (bash, json); the page colours all
+ * code the same way.
+ */
+export function CodeView({ code }: { code: string; lang?: string }) {
   return (
     <div className="relative rounded-xl bg-panel">
       <pre className="max-h-128 overflow-auto p-5 pr-12 font-mono text-xs/5 text-foreground scrollbar-subtle">
@@ -197,14 +201,20 @@ export function Notes({ items }: { items: ReactNode[] }) {
   );
 }
 
-/** One import line, with a copy button. */
-export function ImportLine({ code }: { code: string }) {
+/** One import line (or one command), with a copy button. */
+export function ImportLine({
+  code,
+  label = 'Copy the import',
+}: {
+  code: string;
+  label?: string;
+}) {
   return (
     <div className="flex max-w-full items-center gap-2 rounded-lg py-1 pr-1 pl-4 inset-ring inset-ring-border">
       <span className="min-w-0 flex-1 truncate font-mono text-xs text-foreground">
         <Highlighted code={code} />
       </span>
-      <CopyButton text={code} label="Copy the import" />
+      <CopyButton text={code} label={label} />
     </div>
   );
 }

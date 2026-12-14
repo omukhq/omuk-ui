@@ -73,7 +73,7 @@ plugin({
   },
 });
 
-const { DOCS, importLine } = await import('../src/docs/registry');
+const { DOCS, GUIDES, importLine } = await import('../src/docs/registry');
 const blocks = await import('./agent-blocks');
 
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
@@ -209,6 +209,17 @@ for (const entry of DOCS) {
   }
 }
 
+// A guide (the omuk command) has no import and no props to check.
+for (const entry of GUIDES) {
+  if (!entry.load) {
+    problems.push(`${entry.slug}: no page, so no agent docs`);
+    continue;
+  }
+  const body = await pageText(entry.load);
+  const head = `# ${entry.name}\n\n${entry.description}\n\n\`\`\`bash\n${entry.line}\n\`\`\`\n\nSource: \`${entry.source}\`. Page: ${SITE}/docs/${entry.slug}`;
+  files.set(`${entry.slug}.md`, `${head}${body}\n`);
+}
+
 const groups = [...new Set(DOCS.map((entry) => entry.group))];
 const token = tokens();
 const index = `# Omuk UI, for agents
@@ -218,7 +229,8 @@ One file below for each component: its import, examples, props, keys and notes.
 
 ## Set up
 
-Install the package (\`bun add @omuk/ui@${pkg.version}\`), or copy components into the app with \`npx @omuk/cli add <name>\`.
+Install the package (\`bun add @omuk/ui@${pkg.version}\`), or copy components into the app with \`npx @omuk/cli add <name>\`
+(${GUIDES.map((entry) => `[${entry.name}](${entry.slug}.md)`).join(', ')}).
 Load the tokens and fonts in the main stylesheet:
 
 \`\`\`css

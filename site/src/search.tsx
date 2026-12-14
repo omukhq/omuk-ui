@@ -1,6 +1,6 @@
 import { CommandDialog, type CommandItem } from '@omuk/ui/command';
 import { MoonIcon, SunIcon } from 'lucide-react';
-import { DOCS_BY_NAME, preloadPage } from './docs/registry';
+import { DOCS_BY_NAME, isGuide, preloadPage } from './docs/registry';
 import { navigate } from './router';
 import { setTheme } from './theme';
 
@@ -13,7 +13,7 @@ const COMMANDS: CommandItem[] = [
   ...DOCS_BY_NAME.map((entry) => ({
     id: entry.slug,
     label: entry.name,
-    group: 'Components',
+    group: isGuide(entry) ? 'Get started' : 'Components',
     description: entry.description,
     onSelect: () => {
       // The page shows at once when its code is in: start it first.
