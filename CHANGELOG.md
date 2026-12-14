@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+## [1.0.0-alpha.43] - 2026-12-14
+
 ### Added
 
 - The `omuk` command is on npm on its own as `@omuk/cli`, at the kit's version: `npx @omuk/cli add button` (or

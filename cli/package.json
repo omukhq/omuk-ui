@@ -1,6 +1,6 @@
 {
   "name": "@omuk/cli",
-  "version": "1.0.0-alpha.42",
+  "version": "1.0.0-alpha.43",
   "description": "Add Omuk UI components to your app, one at a time, as files you own.",
   "license": "MIT",
   "homepage": "https://ui.omuk.dev",
