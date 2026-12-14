@@ -305,8 +305,9 @@ To release:
    `bun run check`, commits, tags `v<version>` and pushes (`scripts/release.ts`).
 3. GitHub publishes the tag to npm (`.github/workflows/publish.yml`, the Actions tab shows the run). It uses npm
    Trusted Publishing: npm trusts that workflow (the package's settings on npmjs.com), so no npm token is kept
-   anywhere, and the package gets a provenance statement. It publishes with the `alpha` dist-tag
-   (`publishConfig` in `package.json`). It builds the `omuk` command first (`prepublishOnly`), which ships inside
+   anywhere, and the package gets a provenance statement. It publishes with the `latest` dist-tag
+   (`publishConfig` in `package.json`), so each release is the one `npm install` gets. Before a beta or a release
+   candidate, change it to `next`, so that `latest` stays on the stable version. It builds the `omuk` command first (`prepublishOnly`), which ships inside
    the package. Then it publishes `cli/` on its own as `@omuk/cli`, at the same version.
 4. Run `bun scripts/update-apps.ts` to move the apps that use Omuk UI to the new version. Run it with `--dry-run`
    first to see what it will do. For each app's repo, it:

@@ -51,7 +51,7 @@
   ],
   "publishConfig": {
     "access": "public",
-    "tag": "alpha"
+    "tag": "latest"
   },
   "exports": {
     "./a11y": "./src/a11y.ts",
