@@ -1,7 +1,8 @@
 'use client';
 
-import type { ComponentProps } from 'react';
+import type { ComponentProps, MouseEvent } from 'react';
 import { type RenderProps, useRender } from './render';
+import { Spinner } from './spinner';
 import { cn } from './utils';
 
 // DESIGN.md, section 3, List row: the sidebar's docs, the outline's
@@ -45,29 +46,70 @@ type ListRowProps = RenderProps<'button'> & {
   current?: boolean | 'page' | 'location' | 'step' | 'date' | 'time';
   /** How deep in the tree the row is (0 at the top). */
   level?: number;
+  /**
+   * When true, the row's leading icon turns into a spinner in the same
+   * place, and a click does nothing. The label stays in view and the row
+   * keeps its size (a loading state must not change the size). Sets
+   * `data-loading` and `aria-busy`. For a row whose click waits and which
+   * stays on screen (it opens a view in the same list, say).
+   */
+  isLoading?: boolean;
+  /** What a screen reader hears while loading, e.g. "Opening Trash". */
+  loadingLabel?: string;
 };
+
+/**
+ * Where the leading icon is at each level, for the spinner over it: the
+ * padding (`px-3`) and the level's step in (`4` each).
+ */
+const ICON_AT = ['left-3', 'left-7', 'left-11', 'left-15', 'left-19'];
 
 function ListRow({
   className,
   current = false,
   level = 0,
+  isLoading = false,
+  loadingLabel = 'Loading',
   render,
+  children,
+  onClick,
   ...props
 }: ListRowProps) {
+  const depth = Math.min(level, LEVELS.length - 1);
   return useRender(
     'button',
     {
       type: render ? undefined : 'button',
       'aria-current': current === true ? 'true' : current || undefined,
+      'aria-busy': isLoading || undefined,
       'data-slot': 'list-row',
+      'data-loading': isLoading || undefined,
+      // Blocked, not disabled: the row keeps the focus while it waits.
+      onClick: isLoading
+        ? (event: MouseEvent<HTMLElement>) => event.preventDefault()
+        : onClick,
       className: cn(
         "flex h-8 w-full min-w-0 items-center gap-2 rounded-md px-3 text-left text-sm text-foreground outline-none transition-colors select-none hover:bg-hover focus-visible:focus-ring disabled:text-muted [&_svg]:shrink-0 [&_svg]:text-muted [&_svg:not([class*='size-'])]:size-4",
         CURRENT_ROW,
         SELECTED_ROW,
-        LEVELS[Math.min(level, LEVELS.length - 1)],
+        LEVELS[depth],
+        // The icon keeps its place, hidden; the spinner sits over it.
+        isLoading && 'relative [&>svg:first-of-type]:invisible',
         className,
       ),
       ...props,
+      children: isLoading ? (
+        <>
+          {children}
+          <Spinner
+            role="img"
+            aria-label={loadingLabel}
+            className={cn('absolute inset-y-0 my-auto', ICON_AT[depth])}
+          />
+        </>
+      ) : (
+        children
+      ),
     },
     render,
   );

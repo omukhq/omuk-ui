@@ -4,6 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Added
+
+- `ListRow` takes `isLoading` and `loadingLabel`, as `Button` does: the row's leading icon turns into a spinner in
+  the same place, the label stays, the row keeps its size, and a click does nothing until it ends (`aria-busy`,
+  `data-loading`). For a row whose click waits and which stays on screen.
+
 ## [1.0.0-alpha.43] - 2026-12-14
 
 ### Added
