@@ -4,6 +4,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+## [1.0.0-alpha.41] - 2026-12-14
+
 ### Fixed
 
 - Dialog: a long title no longer runs under the close button. With the close button shown, the dialog's header
