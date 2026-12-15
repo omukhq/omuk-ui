@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The
 
 ## [Unreleased]
 
+### Changed
+
+- Each release is published under the npm `latest` dist-tag, not `alpha`: `npm install @omuk/ui` and
+  `npx @omuk/cli` get the newest version. The `alpha` tag stays on 1.0.0-alpha.44.
+
 ## [1.0.0-alpha.44] - 2026-12-14
 
 ### Added
